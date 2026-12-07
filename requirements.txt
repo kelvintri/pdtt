@@ -1,0 +1,47 @@
+# PyTorch CUDA 12.8 wheels (also supports standard PyPI packages via default index)
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# Deep Learning & Audio Processing
+torch>=2.6.0
+torchaudio>=2.6.0
+librosa>=0.11.0
+soundfile>=0.13.0
+pydub>=0.25.1
+audioop-lts>=0.2.1; python_version >= "3.13"
+
+# Scientific Computing & Classical ML
+numpy>=2.0.0
+scipy>=1.14.0
+pandas>=2.2.0
+scikit-learn>=1.6.0
+joblib>=1.4.0
+
+# Visualization
+matplotlib>=3.9.0
+seaborn>=0.13.2
+pillow>=11.0.0
+
+# Backend API & NoSQL Persistence
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+python-multipart>=0.0.20
+pydantic>=2.10.0
+pymongo>=4.10.0
+mongomock>=4.3.0
+httpx>=0.28.0
+
+# Testing & Data Sourcing
+pytest>=8.3.0
+datasets>=3.2.0
+huggingface_hub>=0.28.0
+pyarrow>=18.0.0
+requests>=2.32.0
+tqdm>=4.67.0
+
+# Notebooks & Document Deliverables
+jupyter>=1.1.1
+ipykernel>=6.29.0
+nbformat>=5.10.0
+nbconvert>=7.16.0
+python-pptx>=1.0.2
+pypdf>=5.1.0

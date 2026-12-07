@@ -1,0 +1,62 @@
+{
+  "num_classes": 6,
+  "class_names": [
+    "car_horn",
+    "siren",
+    "engine_idling",
+    "street_music",
+    "jackhammer",
+    "children_playing"
+  ],
+  "id_to_class": {
+    "0": "car_horn",
+    "1": "siren",
+    "2": "engine_idling",
+    "3": "street_music",
+    "4": "jackhammer",
+    "5": "children_playing"
+  },
+  "class_to_id": {
+    "car_horn": 0,
+    "siren": 1,
+    "engine_idling": 2,
+    "street_music": 3,
+    "jackhammer": 4,
+    "children_playing": 5
+  },
+  "id_to_label_id": {
+    "0": "Klakson Kendaraan",
+    "1": "Sirene Darurat",
+    "2": "Mesin Kendaraan",
+    "3": "Musik Jalanan",
+    "4": "Alat Berat / Konstruksi",
+    "5": "Keramaian / Pengunjung"
+  },
+  "class_labels_id": {
+    "car_horn": "Klakson Kendaraan",
+    "siren": "Sirene Darurat",
+    "engine_idling": "Mesin Kendaraan",
+    "street_music": "Musik Jalanan",
+    "jackhammer": "Alat Berat / Konstruksi",
+    "children_playing": "Keramaian / Pengunjung"
+  },
+  "kepmenlh_thresholds_db": {
+    "pasar": 70.0,
+    "terminal": 70.0,
+    "kawasan_wisata": 70.0
+  },
+  "audio_contract": {
+    "sample_rate": 22050,
+    "window_sec": 4.0,
+    "window_samples": 88200,
+    "sliding_hop_sec": 1.0,
+    "n_mfcc": 40,
+    "mfcc_dim": 244,
+    "n_mels": 128,
+    "mel_shape": [
+      128,
+      173
+    ],
+    "calibration_offset_db": 94.0
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "pdtt-tests",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "End-to-end Playwright browser tests for SiBising Kota",
+  "dependencies": {
+    "playwright-core": "^1.52.0"
+  }
+}

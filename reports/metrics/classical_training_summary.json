@@ -1,0 +1,30 @@
+{
+  "feature_extraction_time_sec": 66.21258900000248,
+  "train_samples": 3892,
+  "val_samples": 473,
+  "test_samples": 990,
+  "rf": {
+    "model_path": "D:\\Project\\pdtt\\models\\rf_mfcc.joblib",
+    "best_params": {
+      "n_estimators": 200,
+      "max_depth": 30,
+      "min_samples_leaf": 1,
+      "max_features": 0.25
+    },
+    "train_time_sec": 2.1471934000001056,
+    "val_accuracy": 0.7315010570824524,
+    "val_macro_f1": 0.723528821188632,
+    "tuning_time_sec": 49.67753869999797
+  },
+  "svm": {
+    "model_path": "D:\\Project\\pdtt\\models\\svm_mfcc.joblib",
+    "best_params": {
+      "C": 3.0,
+      "gamma": 0.003
+    },
+    "train_time_sec": 2.3791616999988037,
+    "val_accuracy": 0.7991543340380549,
+    "val_macro_f1": 0.8031019469113846,
+    "tuning_time_sec": 53.69952159999957
+  }
+}

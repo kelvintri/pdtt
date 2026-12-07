@@ -1,0 +1,38 @@
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+
+# Raw UrbanSound8K audio dataset (too large for git) & runtime uploads
+data/urbansound8k/audio/
+data/urbansound8k/_cache/
+data/urbansound8k/*.tar.gz
+backend/uploads/
+reports/_audit*/
+
+# LaTeX intermediate build artifacts
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex*
+*.nav
+*.snm
+*.vrb
+
+# OS artifacts
+.DS_Store
+Thumbs.db

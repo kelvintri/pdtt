@@ -1,0 +1,1684 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SiBising Kota API",
+    "description": "REST API Klasifikasi Sumber Kebisingan Kota & Estimasi Baku Mutu dB(A) (KepmenLH No. 48 Tahun 1996) untuk Satpol PP dan Dinas Lingkungan Hidup.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "SiBising Kota API v1"
+        ],
+        "summary": "Health Check",
+        "description": "Report service status, NoSQL database backend, and loaded ML model readiness.",
+        "operationId": "health_check_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/locations": {
+      "get": {
+        "tags": [
+          "SiBising Kota API v1"
+        ],
+        "summary": "List Locations",
+        "description": "List registered urban monitoring locations.",
+        "operationId": "list_locations_api_v1_locations_get",
+        "parameters": [
+          {
+            "name": "zone_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter zona: pasar|terminal|kawasan_wisata",
+              "title": "Zone Type"
+            },
+            "description": "Filter zona: pasar|terminal|kawasan_wisata"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SiBising Kota API v1"
+        ],
+        "summary": "Create Location",
+        "description": "Register a new noise monitoring location with KepmenLH No. 48/1996 threshold.",
+        "operationId": "create_location_api_v1_locations_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocationCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyze": {
+      "post": {
+        "tags": [
+          "SiBising Kota API v1"
+        ],
+        "summary": "Analyze Audio",
+        "description": "Analyze an uploaded audio clip: classify dominant noise source, measure dB(A), and persist.",
+        "operationId": "analyze_audio_api_v1_analyze_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_analyze_audio_api_v1_analyze_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recordings": {
+      "get": {
+        "tags": [
+          "SiBising Kota API v1"
+        ],
+        "summary": "List Recordings",
+        "description": "List analyzed recordings with optional filtering and pagination.",
+        "operationId": "list_recordings_api_v1_recordings_get",
+        "parameters": [
+          {
+            "name": "location_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location Id"
+            }
+          },
+          {
+            "name": "zone_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Zone Type"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "predicted_class",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Predicted Class"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Skip"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recordings/{recording_id}": {
+      "get": {
+        "tags": [
+          "SiBising Kota API v1"
+        ],
+        "summary": "Get Recording",
+        "description": "Fetch a single recording's metadata and analysis output.",
+        "operationId": "get_recording_api_v1_recordings__recording_id__get",
+        "parameters": [
+          {
+            "name": "recording_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Recording Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "SiBising Kota API v1"
+        ],
+        "summary": "Delete Recording",
+        "description": "Delete a recording record and clean up its uploaded audio/spectrogram files.",
+        "operationId": "delete_recording_api_v1_recordings__recording_id__delete",
+        "parameters": [
+          {
+            "name": "recording_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Recording Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteRecordingResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recordings/{recording_id}/audio": {
+      "get": {
+        "tags": [
+          "SiBising Kota API v1"
+        ],
+        "summary": "Get Recording Audio",
+        "description": "Serve normalized WAV audio file for HTML5 playback.",
+        "operationId": "get_recording_audio_api_v1_recordings__recording_id__audio_get",
+        "parameters": [
+          {
+            "name": "recording_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Recording Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recordings/{recording_id}/spectrogram": {
+      "get": {
+        "tags": [
+          "SiBising Kota API v1"
+        ],
+        "summary": "Get Recording Spectrogram",
+        "description": "Serve Mel-Spectrogram PNG image for a recording.",
+        "operationId": "get_recording_spectrogram_api_v1_recordings__recording_id__spectrogram_get",
+        "parameters": [
+          {
+            "name": "recording_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Recording Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard/summary": {
+      "get": {
+        "tags": [
+          "SiBising Kota API v1"
+        ],
+        "summary": "Get Dashboard Summary",
+        "description": "Return global/zone KPIs, per-location peak-hour & dominant-source cards, 24h curve, and source breakdown.",
+        "operationId": "get_dashboard_summary_api_v1_dashboard_summary_get",
+        "parameters": [
+          {
+            "name": "zone_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional zone filter",
+              "title": "Zone Type"
+            },
+            "description": "Optional zone filter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardSummaryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard/location/{location_id}": {
+      "get": {
+        "tags": [
+          "SiBising Kota API v1"
+        ],
+        "summary": "Get Dashboard Location",
+        "description": "Return 24h noise analytics, peak hour, dominant source, and bising alerts for a location.",
+        "operationId": "get_dashboard_location_api_v1_dashboard_location__location_id__get",
+        "parameters": [
+          {
+            "name": "location_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Location Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardLocationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models/metrics": {
+      "get": {
+        "tags": [
+          "SiBising Kota API v1"
+        ],
+        "summary": "Get Models Metrics",
+        "description": "Return RF vs SVM vs 2D-CNN benchmark metrics from model_evaluations collection.",
+        "operationId": "get_models_metrics_api_v1_models_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelMetricsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "tags": [
+          "Root"
+        ],
+        "summary": "Root",
+        "description": "Root metadata pointing to Swagger UI and health endpoint.",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Root  Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Body_analyze_audio_api_v1_analyze_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "description": "Audio file (.wav, .mp3, .ogg, .m4a, .webm)"
+          },
+          "location_id": {
+            "type": "string",
+            "title": "Location Id",
+            "description": "ID lokasi pemantauan"
+          },
+          "location_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Name",
+            "description": "Nama lokasi (opsional)"
+          },
+          "zone_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zone Type",
+            "description": "pasar | terminal | kawasan_wisata"
+          },
+          "recorded_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recorded At",
+            "description": "Timestamp ISO-8601"
+          },
+          "model_type": {
+            "type": "string",
+            "title": "Model Type",
+            "description": "Model klasifikasi: cnn | svm | rf",
+            "default": "cnn"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "location_id"
+        ],
+        "title": "Body_analyze_audio_api_v1_analyze_post"
+      },
+      "DashboardKpis": {
+        "properties": {
+          "total_recordings": {
+            "type": "integer",
+            "title": "Total Recordings"
+          },
+          "total_locations": {
+            "type": "integer",
+            "title": "Total Locations"
+          },
+          "bising_count": {
+            "type": "integer",
+            "title": "Bising Count"
+          },
+          "normal_count": {
+            "type": "integer",
+            "title": "Normal Count"
+          },
+          "bising_ratio_pct": {
+            "type": "number",
+            "title": "Bising Ratio Pct"
+          },
+          "avg_db_spl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Db Spl"
+          },
+          "max_db_spl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Db Spl"
+          },
+          "peak_hour": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peak Hour"
+          },
+          "peak_hour_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peak Hour Label"
+          },
+          "peak_hour_avg_db": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peak Hour Avg Db"
+          },
+          "dominant_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dominant Source"
+          },
+          "dominant_source_label_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dominant Source Label Id"
+          },
+          "dominant_source_count": {
+            "type": "integer",
+            "title": "Dominant Source Count",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_recordings",
+          "total_locations",
+          "bising_count",
+          "normal_count",
+          "bising_ratio_pct"
+        ],
+        "title": "DashboardKpis",
+        "description": "Top-level dashboard KPI summary."
+      },
+      "DashboardLocationResponse": {
+        "properties": {
+          "location": {
+            "$ref": "#/components/schemas/LocationResponse"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/LocationSummaryCard"
+          },
+          "hourly_curve": {
+            "items": {
+              "$ref": "#/components/schemas/HourlyPoint"
+            },
+            "type": "array",
+            "title": "Hourly Curve"
+          },
+          "source_distribution": {
+            "items": {
+              "$ref": "#/components/schemas/SourceStat"
+            },
+            "type": "array",
+            "title": "Source Distribution"
+          },
+          "status_counts": {
+            "$ref": "#/components/schemas/StatusCounts"
+          },
+          "recent_bising_alerts": {
+            "items": {
+              "$ref": "#/components/schemas/RecordingDetail"
+            },
+            "type": "array",
+            "title": "Recent Bising Alerts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "location",
+          "summary",
+          "hourly_curve",
+          "source_distribution",
+          "status_counts",
+          "recent_bising_alerts"
+        ],
+        "title": "DashboardLocationResponse",
+        "description": "Response schema for GET /api/v1/dashboard/location/{location_id}."
+      },
+      "DashboardSummaryResponse": {
+        "properties": {
+          "zone_filter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zone Filter"
+          },
+          "kpis": {
+            "$ref": "#/components/schemas/DashboardKpis"
+          },
+          "locations": {
+            "items": {
+              "$ref": "#/components/schemas/LocationSummaryCard"
+            },
+            "type": "array",
+            "title": "Locations"
+          },
+          "hourly_curve": {
+            "items": {
+              "$ref": "#/components/schemas/HourlyPoint"
+            },
+            "type": "array",
+            "title": "Hourly Curve"
+          },
+          "source_breakdown": {
+            "items": {
+              "$ref": "#/components/schemas/SourceStat"
+            },
+            "type": "array",
+            "title": "Source Breakdown"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kpis",
+          "locations",
+          "hourly_curve",
+          "source_breakdown"
+        ],
+        "title": "DashboardSummaryResponse",
+        "description": "Response schema for GET /api/v1/dashboard/summary."
+      },
+      "DeleteRecordingResponse": {
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "title": "Deleted"
+          },
+          "recording_id": {
+            "type": "string",
+            "title": "Recording Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "deleted",
+          "recording_id"
+        ],
+        "title": "DeleteRecordingResponse",
+        "description": "Delete recording confirmation."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "ok"
+          },
+          "app_name": {
+            "type": "string",
+            "title": "App Name",
+            "default": "SiBising Kota API"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version",
+            "default": "1.0.0"
+          },
+          "db_backend": {
+            "type": "string",
+            "title": "Db Backend"
+          },
+          "db_connected": {
+            "type": "boolean",
+            "title": "Db Connected"
+          },
+          "models_loaded": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object",
+            "title": "Models Loaded"
+          },
+          "locations_count": {
+            "type": "integer",
+            "title": "Locations Count"
+          },
+          "recordings_count": {
+            "type": "integer",
+            "title": "Recordings Count"
+          },
+          "timestamp": {
+            "type": "string",
+            "title": "Timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "db_backend",
+          "db_connected",
+          "models_loaded",
+          "locations_count",
+          "recordings_count",
+          "timestamp"
+        ],
+        "title": "HealthResponse",
+        "description": "Health check response schema."
+      },
+      "HourlyPoint": {
+        "properties": {
+          "hour": {
+            "type": "integer",
+            "maximum": 23.0,
+            "minimum": 0.0,
+            "title": "Hour"
+          },
+          "hour_label": {
+            "type": "string",
+            "title": "Hour Label"
+          },
+          "avg_db_spl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Db Spl"
+          },
+          "max_db_spl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Db Spl"
+          },
+          "recordings_count": {
+            "type": "integer",
+            "title": "Recordings Count",
+            "default": 0
+          },
+          "bising_count": {
+            "type": "integer",
+            "title": "Bising Count",
+            "default": 0
+          },
+          "threshold_db": {
+            "type": "number",
+            "title": "Threshold Db",
+            "default": 70.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "hour",
+          "hour_label"
+        ],
+        "title": "HourlyPoint",
+        "description": "Single 24-hour bucket aggregation point."
+      },
+      "LocationCreate": {
+        "properties": {
+          "location_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Id",
+            "description": "Slug identifier unik lokasi (otomatis dibuat dari location_name jika kosong)."
+          },
+          "location_name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Location Name"
+          },
+          "zone_type": {
+            "type": "string",
+            "title": "Zone Type",
+            "description": "pasar | terminal | kawasan_wisata"
+          },
+          "noise_threshold_db": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 120.0,
+                "minimum": 30.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Noise Threshold Db",
+            "description": "Ambang batas Baku Tingkat Kebisingan KepmenLH No. 48/1996 dB(A)."
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          }
+        },
+        "type": "object",
+        "required": [
+          "location_name",
+          "zone_type"
+        ],
+        "title": "LocationCreate",
+        "description": "Payload to register a new monitoring location."
+      },
+      "LocationListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/LocationResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "LocationListResponse",
+        "description": "Paginated/listed locations response."
+      },
+      "LocationResponse": {
+        "properties": {
+          "location_id": {
+            "type": "string",
+            "title": "Location Id"
+          },
+          "location_name": {
+            "type": "string",
+            "title": "Location Name"
+          },
+          "zone_type": {
+            "type": "string",
+            "title": "Zone Type"
+          },
+          "zone_label_id": {
+            "type": "string",
+            "title": "Zone Label Id"
+          },
+          "kepmenlh_category": {
+            "type": "string",
+            "title": "Kepmenlh Category"
+          },
+          "noise_threshold_db": {
+            "type": "number",
+            "title": "Noise Threshold Db"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "location_id",
+          "location_name",
+          "zone_type",
+          "zone_label_id",
+          "kepmenlh_category",
+          "noise_threshold_db",
+          "created_at"
+        ],
+        "title": "LocationResponse",
+        "description": "Location document returned by API."
+      },
+      "LocationSummaryCard": {
+        "properties": {
+          "location_id": {
+            "type": "string",
+            "title": "Location Id"
+          },
+          "location_name": {
+            "type": "string",
+            "title": "Location Name"
+          },
+          "zone_type": {
+            "type": "string",
+            "title": "Zone Type"
+          },
+          "zone_label_id": {
+            "type": "string",
+            "title": "Zone Label Id"
+          },
+          "noise_threshold_db": {
+            "type": "number",
+            "title": "Noise Threshold Db"
+          },
+          "total_recordings": {
+            "type": "integer",
+            "title": "Total Recordings"
+          },
+          "bising_count": {
+            "type": "integer",
+            "title": "Bising Count"
+          },
+          "normal_count": {
+            "type": "integer",
+            "title": "Normal Count"
+          },
+          "avg_db_spl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Db Spl"
+          },
+          "max_db_spl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Db Spl"
+          },
+          "peak_hour": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peak Hour"
+          },
+          "peak_hour_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peak Hour Label"
+          },
+          "peak_hour_avg_db": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peak Hour Avg Db"
+          },
+          "dominant_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dominant Source"
+          },
+          "dominant_source_label_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dominant Source Label Id"
+          },
+          "dominant_source_count": {
+            "type": "integer",
+            "title": "Dominant Source Count",
+            "default": 0
+          },
+          "status_summary": {
+            "type": "string",
+            "title": "Status Summary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "location_id",
+          "location_name",
+          "zone_type",
+          "zone_label_id",
+          "noise_threshold_db",
+          "total_recordings",
+          "bising_count",
+          "normal_count",
+          "status_summary"
+        ],
+        "title": "LocationSummaryCard",
+        "description": "Per-location KPI and peak/dominant summary card."
+      },
+      "ModelMetricsResponse": {
+        "properties": {
+          "active_model": {
+            "type": "string",
+            "title": "Active Model",
+            "default": "cnn"
+          },
+          "best_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Model"
+          },
+          "dataset_info": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Dataset Info"
+          },
+          "models": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Models"
+          },
+          "comparison_table": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Comparison Table"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "ModelMetricsResponse",
+        "description": "Response schema for GET /api/v1/models/metrics."
+      },
+      "RecordingDetail": {
+        "properties": {
+          "recording_id": {
+            "type": "string",
+            "title": "Recording Id"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "original_filename": {
+            "type": "string",
+            "title": "Original Filename"
+          },
+          "location_id": {
+            "type": "string",
+            "title": "Location Id"
+          },
+          "location_name": {
+            "type": "string",
+            "title": "Location Name"
+          },
+          "zone_type": {
+            "type": "string",
+            "title": "Zone Type"
+          },
+          "zone_label_id": {
+            "type": "string",
+            "title": "Zone Label Id"
+          },
+          "recorded_at": {
+            "type": "string",
+            "title": "Recorded At"
+          },
+          "recorded_hour": {
+            "type": "integer",
+            "maximum": 23.0,
+            "minimum": 0.0,
+            "title": "Recorded Hour"
+          },
+          "duration_sec": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Duration Sec"
+          },
+          "sample_rate": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Sample Rate"
+          },
+          "model_type": {
+            "type": "string",
+            "title": "Model Type"
+          },
+          "predicted_class": {
+            "type": "string",
+            "title": "Predicted Class"
+          },
+          "predicted_class_id": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Predicted Class Id"
+          },
+          "predicted_label_id": {
+            "type": "string",
+            "title": "Predicted Label Id"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "probabilities": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Probabilities"
+          },
+          "db_spl_avg": {
+            "type": "number",
+            "title": "Db Spl Avg"
+          },
+          "db_spl_peak": {
+            "type": "number",
+            "title": "Db Spl Peak"
+          },
+          "noise_threshold_db": {
+            "type": "number",
+            "title": "Noise Threshold Db"
+          },
+          "exceedance_db": {
+            "type": "number",
+            "title": "Exceedance Db"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "bising"
+            ],
+            "title": "Status"
+          },
+          "audio_url": {
+            "type": "string",
+            "title": "Audio Url"
+          },
+          "spectrogram_url": {
+            "type": "string",
+            "title": "Spectrogram Url"
+          },
+          "source_type": {
+            "type": "string",
+            "title": "Source Type",
+            "default": "upload"
+          },
+          "true_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "True Class"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "recording_id",
+          "filename",
+          "original_filename",
+          "location_id",
+          "location_name",
+          "zone_type",
+          "zone_label_id",
+          "recorded_at",
+          "recorded_hour",
+          "duration_sec",
+          "sample_rate",
+          "model_type",
+          "predicted_class",
+          "predicted_class_id",
+          "predicted_label_id",
+          "confidence",
+          "probabilities",
+          "db_spl_avg",
+          "db_spl_peak",
+          "noise_threshold_db",
+          "exceedance_db",
+          "status",
+          "audio_url",
+          "spectrogram_url",
+          "created_at"
+        ],
+        "title": "RecordingDetail",
+        "description": "Analyzed audio recording metadata, acoustic SPL, and classification result."
+      },
+      "RecordingListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RecordingDetail"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "skip": {
+            "type": "integer",
+            "title": "Skip"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "skip"
+        ],
+        "title": "RecordingListResponse",
+        "description": "Filtered recording list response."
+      },
+      "SourceStat": {
+        "properties": {
+          "class_name": {
+            "type": "string",
+            "title": "Class Name"
+          },
+          "label_id": {
+            "type": "string",
+            "title": "Label Id"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "percentage": {
+            "type": "number",
+            "title": "Percentage"
+          },
+          "avg_db_spl": {
+            "type": "number",
+            "title": "Avg Db Spl"
+          }
+        },
+        "type": "object",
+        "required": [
+          "class_name",
+          "label_id",
+          "count",
+          "percentage",
+          "avg_db_spl"
+        ],
+        "title": "SourceStat",
+        "description": "Aggregated noise source class statistics."
+      },
+      "StatusCounts": {
+        "properties": {
+          "normal": {
+            "type": "integer",
+            "title": "Normal"
+          },
+          "bising": {
+            "type": "integer",
+            "title": "Bising"
+          }
+        },
+        "type": "object",
+        "required": [
+          "normal",
+          "bising"
+        ],
+        "title": "StatusCounts",
+        "description": "Normal vs bising recording counts."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

@@ -1,0 +1,659 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- XeLaTeX Fonts & Typography (Wajib Times New Roman 12pt, spasi 1.15) ---
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\newfontfamily\monoFont{Consolas}[Scale=0.88]
+\renewcommand{\ttdefault}{lmtt}
+\setmonofont{Consolas}[Scale=0.83]
+
+\usepackage[indonesian]{babel}
+\addto\captionsindonesian{\renewcommand{\refname}{Daftar Pustaka}}
+\usepackage{setspace}
+\setstretch{1.15}
+
+\usepackage[a4paper,top=1.9cm,bottom=1.9cm,left=2.4cm,right=2.0cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+\urlstyle{tt}
+
+% --- Metadata & Empirical Macros ---
+\input{../shared/metadata.tex}
+\input{../shared/results_macros.tex}
+
+% --- Colors & Styling ---
+\definecolor{NavyPrimary}{HTML}{0F172A}
+\definecolor{TealAccent}{HTML}{0D9488}
+\definecolor{SlateMuted}{HTML}{475569}
+\definecolor{CodeBg}{HTML}{F8FAFC}
+\definecolor{CodeBorder}{HTML}{CBD5E1}
+
+\captionsetup{font={small,rm},labelfont=bf,justification=centering,skip=4pt}
+\setlength{\parindent}{0.9cm}
+\setlength{\parskip}{1.5pt}
+\setlength{\floatsep}{6pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{8pt}
+
+% --- Section Headings ---
+\titleformat{\section}{\normalfont\fontsize{13}{15}\bfseries\color{NavyPrimary}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\fontsize{12}{14}\bfseries\color{NavyPrimary}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\fontsize{12}{14}\itshape\bfseries\color{SlateMuted}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+% --- Code & JSON Listings ---
+\lstset{
+  backgroundcolor=\color{CodeBg},
+  frame=single,
+  rulecolor=\color{CodeBorder},
+  basicstyle=\fontsize{9.5}{11.5}\ttfamily,
+  breaklines=true,
+  columns=flexible,
+  keepspaces=true,
+  showstringspaces=false,
+  aboveskip=8pt,
+  belowskip=8pt
+}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9.5}{11}\selectfont\color{SlateMuted}\ProjectCode{} --- \SystemName{}}
+\fancyhead[R]{\fontsize{9.5}{11}\selectfont\color{SlateMuted}Klasifikasi dan Pemantauan Kebisingan Kota}
+\fancyfoot[C]{\fontsize{10}{12}\selectfont\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Safe Figure Helper (Draft-aware; uses real figures when present) ---
+\newcommand{\SmartFigure}[4]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#1}{%
+      \includegraphics[width=#4]{#1}%
+    }{%
+      \fbox{\parbox{0.85\textwidth}{\centering\vspace{0.45cm}
+      \textbf{[Draft Placeholder Gambar: \detokenize{#1}]}\\[0.2cm]
+      \small\textit{Gambar nyata akan terpasang otomatis setelah pipeline selesai dijalankan.}
+      \vspace{0.45cm}}}%
+    }%
+    \caption{#2}
+    \label{#3}
+  \end{figure}
+}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ============================================================================
+% HALAMAN SAMPUL (COVER PAGE)
+% ============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{0.5cm}
+  {\fontsize{13}{16}\bfseries LAPORAN AKHIR PROYEK\\\NamaMataKuliah{}\par}
+  \vspace{1.2cm}
+  {\fontsize{16}{21}\bfseries\color{NavyPrimary} \JudulLaporan{}\par}
+  \vspace{0.5cm}
+  {\fontsize{12}{15}\itshape\color{TealAccent} Implementasi Sistem \SystemName{} untuk Pemantauan Kebisingan Kawasan Pasar, Terminal, dan Kawasan Wisata Berbasis KepmenLH No. 48 Tahun 1996\par}
+
+  \vspace{1.6cm}
+  \rule{0.75\textwidth}{0.8pt}\\[0.4cm]
+  {\bfseries Disusun oleh Kelompok \ProjectCode{}}\\[0.3cm]
+  \begin{tabular}{ll}
+    \AnggotaSatuNama{} & (\AnggotaSatuNIM{}) \\
+    \AnggotaDuaNama{} & (\AnggotaDuaNIM{}) \\
+    \AnggotaTigaNama{} & (\AnggotaTigaNIM{}) \\
+    \AnggotaEmpatNama{} & (\AnggotaEmpatNIM{}) \\
+  \end{tabular}\\[0.4cm]
+  \rule{0.75\textwidth}{0.8pt}
+
+  \vspace{1.5cm}
+  {\bfseries Dosen Pengampu:}\\
+  \DosenPengampu{}\\[0.8cm]
+
+  {\bfseries Repositori Proyek:}\\
+  \url{\GitHubURL}
+
+  \vfill
+  {\fontsize{12}{15}\bfseries
+  \ProgramStudi{}\\
+  \Fakultas{}\\
+  \Universitas{}\\
+  \KotaInstitusi{} --- \TanggalDokumen{}
+  \par}
+\end{center}
+\end{titlepage}
+
+% ============================================================================
+% RINGKASAN EKSEKUTIF & DAFTAR ISI
+% ============================================================================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\section*{Ringkasan Eksekutif}
+\addcontentsline{toc}{section}{Ringkasan Eksekutif}
+
+Polusi suara perkotaan merupakan salah satu persoalan lingkungan strategis yang berdampak langsung terhadap kesehatan masyarakat, kualitas ruang publik, serta kepatuhan tata ruang kota. Instansi penegak ketertiban dan pengawas lingkungan hidup daerah, seperti Satuan Polisi Pamong Praja (Satpol PP) dan Dinas Lingkungan Hidup (DLH), membutuhkan perangkat pemantauan yang tidak hanya mencatat tingkat kebisingan dalam satuan desibel terbobot-A atau dB(A), tetapi juga mampu mengidentifikasi sumber penyebab kebisingan secara otomatis dari rekaman audio tidak terstruktur.
+
+Laporan ini memaparkan perancangan, implementasi, serta evaluasi sistem \textbf{\SystemName{}}, sebuah sistem klasifikasi dan pemantauan kebisingan kota berbasis pembelajaran mesin, pemrosesan sinyal audio digital, dan basis data NoSQL berorientasi dokumen. Korpus pelatihan disusun dari subset enam kelas relevan pada dataset UrbanSound8K (\USKTotal{} klip) dengan skema pembagian bebas kebocoran data (\textit{leak-free fold partition}): \textit{fold} 1--7 untuk pelatihan (\USKTrainCount{} klip), \textit{fold} 8 untuk validasi (\USKValCount{} klip), dan \textit{fold} 9--10 untuk pengujian (\USKTestCount{} klip). Untuk menguji ketangguhan pada kondisi nyata di Indonesia, sistem turut dievaluasi menggunakan \FieldTotal{} klip rekaman lapangan berdurasi 5,0 detik yang merepresentasikan tiga zona peruntukan utama---pasar, terminal, dan kawasan wisata---pada berbagai jam pengamatan 24 jam.
+
+Pada tingkat pemodelan, laporan ini membandingkan dua pendekatan klasik berbasis vektor fitur MFCC 244-dimensi (\textit{Random Forest} dan \textit{Support Vector Machine} kernel RBF) melawan arsitektur \textit{2D Convolutional Neural Network} (2D-CNN) empat blok konvolusi dengan input \textit{Mel-Spectrogram} $(128 \times 173)$ serta augmentasi \textit{SpecAugment}. Tingkat kebisingan diestimasi menggunakan filter digital IIR pembobotan frekuensi A sesuai standar IEC 61672-1 untuk menghitung nilai ekuivalen $L_{eq}$ dB(A) dan membandingkannya secara otomatis terhadap baku mutu 70,0 dB(A) menurut KepmenLH No. 48 Tahun 1996. Seluruh riwayat rekaman, metadata lokasi, dan hasil evaluasi model disimpan ke dalam tiga koleksi NoSQL MongoDB (\texttt{locations}, \texttt{recordings}, dan \texttt{model\_evaluations}) yang diekspos melalui API FastAPI dan divisualisasikan pada aplikasi web React untuk mendeteksi jam paling bising serta sumber kebisingan dominan pada setiap lokasi.
+
+\newpage
+\tableofcontents
+\vspace{0.2cm}
+{\small\listoftables\vspace{0.15cm}\listoffigures}
+\newpage
+
+% ============================================================================
+% ISI UTAMA LAPORAN
+% ============================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ----------------------------------------------------------------------------
+% BAB 1: PENDAHULUAN
+% ----------------------------------------------------------------------------
+\section{Pendahuluan}
+\label{sec:pendahuluan}
+
+\subsection{Latar Belakang}
+Pertumbuhan urbanisasi dan intensitas aktivitas ekonomi di kawasan perkotaan Indonesia memicu peningkatan paparan kebisingan lingkungan dari sektor transportasi, perdagangan, konstruksi, dan hiburan publik. Organisasi Kesehatan Dunia (WHO) dalam panduan \textit{Environmental Noise Guidelines} menekankan bahwa paparan kebisingan kronis berkorelasi dengan gangguan tidur, stres kardiovaskular, penurunan fungsi kognitif, serta turunnya kenyamanan ruang kota \cite{who2018environmental}. Pada tingkat regulasi nasional, pemerintah Indonesia menetapkan Keputusan Menteri Negara Lingkungan Hidup Nomor: KEP-48/MENLH/11/1996 tentang Baku Tingkat Kebisingan yang membatasi tingkat tekanan suara terbobot-A ($L_{eq}$ dalam satuan dB(A)) sesuai peruntukan kawasan \cite{kepmenlh1996baku}.
+
+Di lapangan, satuan tugas pengawasan daerah seperti Satpol PP dan Dinas Lingkungan Hidup (DLH) kerap menghadapi dua kendala operasional saat menangani aduan kebisingan di titik keramaian publik seperti pasar tradisional, terminal angkutan umum, dan kawasan wisata. Pertama, penggunaan alat ukur \textit{Sound Level Meter} (SLM) konvensional atau catatan inspeksi manual hanya menghasilkan angka agregat amplitudo tanpa memberikan informasi mengenai jenis sumber suara dominan yang memicu pelanggaran baku mutu---apakah berasal dari klakson kendaraan, sirene darurat, mesin kendaraan stasioner, musik jalanan, pekerjaan alat berat, atau keramaian pengunjung. Kedua, rekaman audio lapangan berbentuk data tidak terstruktur (\textit{unstructured audio data}) sulit diindeks, dicari kembali menurut waktu dan lokasi, maupun dianalisis secara agregat lintas periode 24 jam tanpa infrastruktur manajemen data dan kecerdasan buatan yang terintegrasi.
+
+Perkembangan pemrosesan sinyal akustik dan pembelajaran mendalam (\textit{deep learning}) memungkinkan konversi gelombang suara mentah menjadi representasi waktu-frekuensi seperti \textit{Mel-Frequency Cepstral Coefficients} (MFCC) \cite{davis1980comparison} dan \textit{Mel-Spectrogram}, yang selanjutnya dapat diklasifikasikan secara otomatis menggunakan model klasik maupun \textit{Convolutional Neural Network} (CNN) \cite{piczak2015environmental, zaman2023survey}. Sementara itu, ketersediaan dataset beranotasi seperti UrbanSound8K \cite{salamon2014dataset} memberi fondasi pelatihan model yang terstandardisasi, meski penerapan di lingkungan kota nyata tetap menuntut pengujian lintas-domain (\textit{domain-shift}) terhadap rekaman lapangan dengan karakteristik akustik bervariasi \cite{picaut2021smartphone}.
+
+Berangkat dari kebutuhan tersebut, proyek Kasus 6 ini mengembangkan sistem terpadu \textbf{\SystemName{}} yang menggabungkan klasifikasi sumber kebisingan enam kelas berbasis 2D-CNN, estimasi tingkat tekanan suara dB(A) sesuai standar IEC 61672-1 \cite{iec2013sound}, evaluasi kepatuhan otomatis terhadap KepmenLH No. 48 Tahun 1996, serta penyimpanan fleksibel pada basis data NoSQL berorientasi dokumen yang terhubung dengan dasbor pemantauan web interaktif.
+
+\subsection{Rumusan Masalah}
+Berdasarkan uraian latar belakang di atas, rumusan masalah dalam pengembangan sistem ini adalah sebagai berikut:
+\begin{enumerate}[leftmargin=1.5em]
+  \item Bagaimana merancang pipeline prapemrosesan dan ekstraksi fitur audio tidak terstruktur (MFCC 244-dimensi dan \textit{Mel-Spectrogram} $128\times173$) serta estimasi tingkat kebisingan dB(A) berbasis filter digital IEC 61672-1 untuk klip pendek maupun rekaman lapangan berdurasi lebih dari 4 detik?
+  \item Bagaimana membandingkan kinerja klasifikasi enam sumber kebisingan kota antara pendekatan pembelajaran mesin klasik (\textit{Random Forest} dan \textit{SVM-RBF}) dan model \textit{2D-CNN} dengan \textit{SpecAugment} pada skema pembagian \textit{leak-free} UrbanSound8K maupun uji \textit{domain-shift} rekaman lapangan?
+  \item Bagaimana merancang skema koleksi NoSQL, layanan REST API, dan antarmuka dasbor analitik yang mampu menyajikan status kepatuhan baku mutu (NORMAL/BISING), jam paling bising, dan sumber suara dominan per lokasi secara waktu-nyata?
+\end{enumerate}
+
+\subsection{Tujuan Proyek}
+Tujuan yang ingin dicapai melalui pelaksanaan proyek ini meliputi:
+\begin{enumerate}[leftmargin=1.5em]
+  \item Membangun korpus pelatihan enam kelas kebisingan kota dari UrbanSound8K dengan pemisahan lipatan resmi bebas kebocoran data serta korpus evaluasi lapangan sebanyak \FieldTotal{} klip lintas zona pasar, terminal, dan kawasan wisata.
+  \item Mengimplementasikan dan mengevaluasi tiga model klasifikasi sumber suara (\textit{Random Forest}, \textit{SVM-RBF}, dan \textit{2D-CNN}) beserta modul estimasi dB(A) $L_{eq}$ dan klasifikasi status baku mutu KepmenLH No. 48 Tahun 1996.
+  \item Mengembangkan aplikasi web \textit{full-stack} \SystemName{} berbasis FastAPI, MongoDB/NoSQL, dan React TypeScript yang menyediakan fitur unggah audio untuk analisis instan serta dasbor agregasi lokasi (jam paling bising dan sumber suara dominan).
+\end{enumerate}
+
+\subsection{Ruang Lingkup dan Batasan}
+Sistem ini difokuskan pada enam kategori sumber suara perkotaan dari taksonomi UrbanSound8K \cite{salamon2014dataset} yang relevan dengan pengawasan ruang publik di Indonesia: \texttt{car\_horn} (Klakson Kendaraan), \texttt{siren} (Sirene Darurat), \texttt{engine\_idling} (Mesin Kendaraan), \texttt{street\_music} (Musik Jalanan), \texttt{jackhammer} (Alat Berat / Konstruksi), dan \texttt{children\_playing} (Keramaian / Pengunjung). Pengukuran dB(A) pada rekaman digital menggunakan konstanta kalibrasi perangkat lunak (\path{CALIBRATION_OFFSET_DB} $= 94{,}0$) terhadap sinyal terbobot-A sebagai estimasi relatif yang memetakan variasi kenyaringan secara monotonik, sedangkan implementasi operasional penuh di lapangan tetap memerlukan kalibrasi silang terhadap SLM fisik Kelas 1 atau Kelas 2.
+
+% ----------------------------------------------------------------------------
+% BAB 2: TINJAUAN SINGKAT METODE
+% ----------------------------------------------------------------------------
+\section{Tinjauan Singkat Metode}
+\label{sec:metode}
+
+\subsection{Regulasi Baku Tingkat Kebisingan (KepmenLH No. 48/1996 dan WHO 2018)}
+Keputusan Menteri Negara Lingkungan Hidup Nomor: KEP-48/MENLH/11/1996 mendefinisikan kebisingan sebagai bunyi yang tidak diinginkan dari usaha atau kegiatan dalam tingkat dan waktu tertentu yang dapat menimbulkan gangguan kesehatan manusia serta kenyamanan lingkungan \cite{kepmenlh1996baku}. Lampiran I regulasi tersebut menetapkan nilai baku tingkat kebisingan maksimal dalam satuan dB(A) berdasarkan peruntukan kawasan atau lingkungan kegiatan sebagaimana dirangkum pada Tabel~\ref{tab:kepmenlh}. Di tingkat internasional, WHO menekankan pentingnya pengendalian kebisingan lalu lintas jalan raya ($L_{den}$ di bawah 53 dB) dan aktivitas rekreasi untuk mencegah risiko kesehatan jangka panjang \cite{who2018environmental}.
+
+\begin{table}[H]
+\centering
+\caption{Baku Tingkat Kebisingan menurut Lampiran I KepmenLH No. 48 Tahun 1996 dan Pemetaan Zona Proyek \SystemName{}}
+\label{tab:kepmenlh}
+\small
+\begin{tabularx}{\textwidth}{@{}l Y c c@{}}
+\toprule
+\textbf{Kelompok} & \textbf{Peruntukan Kawasan / Lingkungan Kegiatan} & \textbf{Baku Mutu dB(A)} & \textbf{Pemetaan Zona Proyek} \\
+\midrule
+Kawasan Umum & Perumahan dan Pemukiman & 55 & --- \\
+Kawasan Umum & Perdagangan dan Jasa & 70 & \texttt{pasar}, \texttt{terminal} \\
+Kawasan Umum & Perkantoran dan Perdagangan & 65 & --- \\
+Kawasan Umum & Ruang Terbuka Hijau (RTH) & 50 & --- \\
+Kawasan Umum & Industri & 70 & --- \\
+Kawasan Umum & Pemerintahan dan Fasilitas Umum & 60 & --- \\
+Kawasan Umum & Rekreasi & 70 & \texttt{kawasan\_wisata} \\
+\midrule
+Kawasan Khusus & Bandar Udara / Stasiun Kereta Api & *Ketentuan Menhub & --- \\
+Kawasan Khusus & Pelabuhan Laut & 70 & --- \\
+Kawasan Khusus & Cagar Budaya & 60 & --- \\
+Lingkungan Kegiatan & Rumah Sakit, Sekolah, Tempat Ibadah & 55 & --- \\
+\bottomrule
+\end{tabularx}
+\\[4pt]
+\footnotesize\textit{Catatan: Untuk seluruh tiga zona operasional dalam proyek (\texttt{pasar}, \texttt{terminal}, \texttt{kawasan\_wisata}), ambang batas evaluasi per klip ditetapkan konsisten sebesar 70,0 dB(A). Status \texttt{bising} diberikan apabila $L_{eq} > 70{,}0$ dB(A), selain itu \texttt{normal}.}
+\end{table}
+
+\subsection{Pembobotan Frekuensi A dan Tingkat Tekanan Suara Ekuivalen \texorpdfstring{($L_{eq}$)}{(Leq)}}
+Telinga manusia tidak memiliki kepekaan seragam di seluruh spektrum frekuensi; sensitivitas pendengaran menurun tajam pada frekuensi sangat rendah ($< 500$ Hz) maupun sangat tinggi ($> 10$ kHz). Standar internasional IEC 61672-1:2013 mendefinisikan kurva pembobotan frekuensi A (\textit{A-weighting}) untuk merepresentasikan persepsi kenyaringan manusia dalam pengukuran \textit{Sound Level Meter} \cite{iec2013sound}. Fungsi transfer analog filter pembobotan-A dirumuskan dalam domain Laplace $s$ pada Persamaan~(\ref{eq:aweight}):
+\begin{equation}
+\label{eq:aweight}
+H_A(s) = \frac{k_A \cdot s^4}{(s + 2\pi f_1)^2 (s + 2\pi f_2)(s + 2\pi f_3)(s + 2\pi f_4)^2}
+\end{equation}
+dengan frekuensi sudut karakteristik $f_1 = 20{,}598997$ Hz, $f_2 = 107{,}65265$ Hz, $f_3 = 737{,}86223$ Hz, dan $f_4 = 12194{,}217$ Hz, serta konstanta penguatan $k_A$ yang menormalkan respons magnitudo tepat sebesar $0{,}0$ dB pada frekuensi referensi 1000 Hz.
+
+Dari sinyal terbobot-A diskrit $y_A[n]$ yang terbagi atas $M$ bingkai pendek (\textit{frames}), nilai energi rata-rata kuadrat (\textit{Root Mean Square}, RMS) tiap bingkai dikonversi menjadi tingkat tekanan suara ekuivalen kontinu ($L_{eq}$) menggunakan rata-rata logaritmik energi pada Persamaan~(\ref{eq:leq}):
+\begin{equation}
+\label{eq:leq}
+L_{eq} = 10 \log_{10} \left( \frac{1}{M} \sum_{m=1}^{M} 10^{\,L_{A,m} / 10} \right), \quad L_{A,m} = \text{clip}\!\left(20\log_{10}(\text{RMS}_{A,m} + \varepsilon) + C_{\text{cal}},\, 30,\, 115\right)
+\end{equation}
+di mana $C_{\text{cal}} = 94{,}0$ dB adalah offset kalibrasi digital dan $\varepsilon = 10^{-10}$ mencegah singularitas logaritma.
+
+\subsection{Representasi Fitur Audio: MFCC dan Mel-Spectrogram}
+Ekstraksi fitur audio bertujuan memadatkan sinyal gelombang berdimensi tinggi menjadi representasi akustik yang diskriminatif. \textit{Mel-Frequency Cepstral Coefficients} (MFCC) yang diperkenalkan oleh Davis dan Mermelstein \cite{davis1980comparison} memproyeksikan spektrum daya hasil \textit{Short-Time Fourier Transform} (STFT) melalui bank filter segitiga berskala Mel yang meniru persepsi nada non-linear koklea manusia, dilanjutkan transformasi logaritmik dan \textit{Discrete Cosine Transform} (DCT). Penambahan turunan orde pertama ($\Delta$) dan orde kedua ($\Delta^2$) menangkap dinamika temporal suara seperti letupan klakson atau modulasi sirene, sementara fitur spektral pelengkap (\textit{spectral centroid}, \textit{spectral rolloff}, \textit{zero-crossing rate}, dan RMS) memperkaya diskriminasi tekstur suara stasioner seperti mesin kendaraan dan alat berat \cite{mcfee2015librosa, ali2022machine}.
+
+Berbeda dengan statistik ringkasan MFCC yang menghilangkan struktur dua dimensi, \textit{log-Mel-Spectrogram} mempertahankan matriks koefisien energi pada sumbu frekuensi Mel dan sumbu waktu secara utuh. Representasi citra spektro-temporal ini terbukti sangat efektif ketika diproses sebagai input dua dimensi oleh jaringan konvolusional dalam klasifikasi suara lingkungan \cite{piczak2015environmental, ozseven2023investigation}.
+
+\subsection{Algoritma Klasifikasi dan Augmentasi Spektral}
+Tiga paradigma pemodelan dievaluasi secara sistematis dalam proyek ini:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Random Forest (RF):} Metode ansambel berbasis \textit{bagging} sejumlah pohon keputusan acak yang memilih subset fitur secara stokastik di setiap percabangan simpul untuk menekan varians dan risiko \textit{overfitting} \cite{breiman2001random}.
+  \item \textbf{Support Vector Machine (SVM-RBF):} Pengklasifikasi margin maksimum yang memetakan vektor fitur ke ruang berdimensi tinggi melalui kernel \textit{Radial Basis Function} (RBF) guna memisahkan kelas suara yang tidak terpisah secara linear \cite{cortes1995support}, dilengkapi kalibrasi probabilitas Platt untuk menghasilkan distribusi kepercayaan antar kelas.
+  \item \textbf{2D Convolutional Neural Network (2D-CNN) dengan SpecAugment:} Arsitektur konvolusi dua dimensi mengekstraksi pola lokal vertikal (harmonik frekuensi) dan horizontal (pola ritmis/impulsif waktu) langsung dari \textit{Mel-Spectrogram} \cite{piczak2015environmental, mushtaq2020environmental, zhang2023automatic}. Untuk meningkatkan generalisasi pada kondisi kebisingan dunia nyata, pelatihan memanfaatkan teknik \textit{SpecAugment} berupa penutupan acak pita frekuensi (\textit{frequency masking}) dan segmen waktu (\textit{time masking}) \cite{park2019specaugment}, sejalan dengan temuan studi terkini mengenai efektivitas arsitektur CNN ringan maupun gabungan fitur waktu-frekuensi \cite{bansal2024robust, xu2024lightweight}.
+\end{enumerate}
+
+\subsection{Basis Data NoSQL Berorientasi Dokumen}
+Berbeda dengan skema relasional kaku, basis data NoSQL berorientasi dokumen seperti MongoDB menyimpan setiap entitas rekaman audio beserta vektor probabilitas enam kelas, metadata lokasi, indikator kepatuhan KepmenLH, dan penanda waktu ISO-8601 sebagai dokumen BSON/JSON mandiri. Desain ini sangat sesuai untuk pengolahan data tidak terstruktur karena mendukung evolusi atribut metadata sensor, pengindeksan majemuk lintas lokasi-waktu, serta pipeline agregasi cepat untuk mengekstrak metrik dasbor seperti jam paling bising dan sumber suara dominan.
+
+% ----------------------------------------------------------------------------
+% BAB 3: DATA DAN PREPROCESSING
+% ----------------------------------------------------------------------------
+\section{Data dan Preprocessing}
+\label{sec:data}
+
+\subsection{Kurasi Dataset Pelatihan UrbanSound8K (6 Kelas Target)}
+Korpus utama pelatihan dan pengujian standar diambil dari dataset terbuka UrbanSound8K yang dihimpun dari rekaman lapangan nyata arsip Freesound dengan 10 kelas suara perkotaan berdurasi hingga 4 detik \cite{salamon2014dataset}. Mengacu pada kebutuhan pemantauan ketertiban dan lingkungan ruang publik dalam Kasus 6, dipilih enam kelas relevan sebagaimana dirinci pada Tabel~\ref{tab:us8k_classes}.
+
+\begin{table}[H]
+\centering
+\caption{Pemetaan Enam Kelas Sumber Kebisingan pada Dataset UrbanSound8K}
+\label{tab:us8k_classes}
+\small
+\begin{tabularx}{\textwidth}{@{}c l Y c c@{}}
+\toprule
+\textbf{ID Proyek} & \textbf{Nama Kelas} & \textbf{Label Bahasa Indonesia} & \textbf{ID Asli US8K} & \textbf{Jumlah Klip} \\
+\midrule
+0 & \texttt{car\_horn} & Klakson Kendaraan & 1 & \USKCountCarHorn{} \\
+1 & \texttt{siren} & Sirene Darurat & 8 & \USKCountSiren{} \\
+2 & \texttt{engine\_idling} & Mesin Kendaraan & 5 & \USKCountEngine{} \\
+3 & \texttt{street\_music} & Musik Jalanan & 9 & \USKCountMusic{} \\
+4 & \texttt{jackhammer} & Alat Berat / Konstruksi & 7 & \USKCountJackhammer{} \\
+5 & \texttt{children\_playing} & Keramaian / Pengunjung & 2 & \USKCountChildren{} \\
+\midrule
+\multicolumn{4}{r}{\textbf{Total Klip Enam Kelas UrbanSound8K}} & \textbf{\USKTotal{}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Salamon dkk. \cite{salamon2014dataset} menegaskan bahwa pembagian acak antar potongan audio (\textit{slices}) yang berasal dari rekaman sumber yang sama (\texttt{fsID}) akan menyebabkan kebocoran data (\textit{data leakage}) dan menghasilkan akurasi evaluasi yang terlalu optimistis secara semu. Oleh karena itu, seluruh eksperimen dalam proyek ini menerapkan protokol partisi bebas kebocoran data secara ketat berdasarkan kolom resmi \texttt{fold} (1--10) sekaligus mengecualikan 3 potongan duplikat lintas-partisi pada \textit{fold} 8 (\texttt{fsID=106905}) yang juga muncul di \textit{fold} 1 sehingga tumpang tindih \texttt{fsID} antar himpunan bernilai nol mutlak:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Set Pelatihan (\textit{Training}):} \textit{Fold} 1 hingga 7 (\USKTrainCount{} klip).
+  \item \textbf{Set Validasi (\textit{Validation}):} \textit{Fold} 8 (\USKValCount{} klip) untuk pemilihan hyperparameter dan kriteria \textit{early stopping}.
+  \item \textbf{Set Pengujian Standar (\textit{Test}):} \textit{Fold} 9 dan 10 (\USKTestCount{} klip) yang sepenuhnya terisolasi selama proses pelatihan.
+\end{itemize}
+
+\subsection{Akuisisi Data Lapangan Nyata (60 Klip Lintas Zona)}
+Untuk menjembatani kesenjangan antara korpus laboratorium/benchmark dan skenario pemantauan Satpol PP/DLH di Indonesia, dikumpulkan pula korpus evaluasi lapangan sebanyak \FieldTotal{} klip audio berlisensi terbuka (CC0/CC-BY dan ESC-50 \cite{piczak2015esc}) yang berdurasi tepat 5,0 detik per klip pada frekuensi pencuplikan 22.050 Hz mono. Seluruh rekaman dipetakan secara berimbang ke tiga zona peruntukan (masing-masing 20 klip untuk zona \texttt{pasar}, \texttt{terminal}, dan \texttt{kawasan\_wisata}) yang mencakup enam lokasi pengamatan spesifik: \texttt{pasar-besar}, \texttt{pasar-baru}, \texttt{terminal-induk}, \texttt{terminal-kota}, \texttt{wisata-alun-alun}, dan \texttt{wisata-pantai}.
+
+Setiap rekaman lapangan diberi stempel waktu 24 jam realistis yang mencerminkan jam sibuk masing-masing zona (pasar pada pukul 07.00--10.00, terminal pada pukul 07.00--09.00 dan 16.00--19.00, serta kawasan wisata pada pukul 16.00--21.00) tanpa normalisasi puncak seragam ke 0 dBFS agar variasi tingkat kebisingan alami tetap terjaga. Seluruh jejak asal sumber audio, URL, dan lisensi tercatat di \path{data/sources_manifest.json}, serta dilengkapi panduan teknis rekaman ponsel lapangan pada \path{data/field_recordings/README_REKAM_PONSEL.md} untuk penambahan data lapangan mahasiswa secara berkelanjutan.
+
+\SmartFigure{../../reports/figures/fig01_class_distribution.png}{Distribusi jumlah sampel per kelas dan partisi lipatan bebas kebocoran data pada dataset UrbanSound8K serta distribusi zona korpus lapangan.}{fig:class_dist}{0.76\textwidth}
+
+\subsection{Pipeline Standardisasi Audio dan Sliding Window}
+Seluruh berkas audio input---baik berkas WAV pelatihan maupun unggahan pengguna dalam format \texttt{.wav}, \texttt{.mp3}, \texttt{.ogg}, \texttt{.m4a}, dan \texttt{.webm} melalui antarmuka web---diproses melalui modul terpadu \texttt{ml/features.py} dengan tahapan berikut:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Dekode dan Resampling:} Audio dibaca menggunakan \texttt{soundfile} dengan mekanisme cadangan \texttt{librosa} dan \texttt{pydub}/FFmpeg, dikonversi menjadi sinyal satu kanal (\textit{mono}) berformat \texttt{float32}, serta di-\textit{resample} ke frekuensi seragam $f_s = 22.050$ Hz.
+  \item \textbf{Penanganan Durasi dengan \textit{Sliding Window}:} Jendela standar model ditetapkan tepat $T_w = 4{,}0$ detik ($88.200$ sampel). Klip yang lebih pendek dari $4{,}0$ detik diberi \textit{zero-padding} di sisi kanan. Klip yang lebih panjang dari $4{,}0$ detik (seperti klip lapangan 5,0 detik atau rekaman ponsel) dipotong menggunakan jendela geser 4,0 detik dengan langkah geser (\textit{hop}) $1{,}0$ detik ($22.050$ sampel), ditambah satu jendela ekor apabila sisa sampel $\geq 0{,}25$ detik. Probabilitas prediksi kelas dari seluruh jendela dirata-ratakan pada tahap inferensi.
+  \item \textbf{Pembersihan Numerik dan Estimasi dB(A):} Sebelum ekstraksi fitur, nilai \texttt{NaN}/\texttt{Inf} dibersihkan dan sinyal utuh dilewatkan ke filter digital IIR SOS pembobotan-A IEC 61672-1 untuk menghitung tingkat kebisingan rata-rata $L_{eq}$, puncak (\textit{peak}), dan persentil ke-95 dalam satuan dB(A).
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+% BAB 4: EKSTRAKSI FITUR DAN PEMODELAN
+% ----------------------------------------------------------------------------
+\section{Ekstraksi Fitur dan Pemodelan}
+\label{sec:pemodelan}
+
+\subsection{Ekstraksi Vektor Fitur MFCC 244-Dimensi}
+Untuk model berbasis vektor tabular (\textit{Random Forest} dan \textit{SVM-RBF}), setiap jendela sinyal 4,0 detik diproses dengan panjang jendela STFT $N_{\text{FFT}} = 2048$ sampel ($\approx 92{,}9$ ms) dan pergeseran bingkai $H = 512$ sampel ($\approx 23{,}2$ ms). Sebanyak 40 koefisien MFCC diekstraksi bersama turunan orde pertama ($\Delta$) dan orde kedua ($\Delta^2$). Masing-masing deret koefisien dirangkum sepanjang sumbu waktu melalui nilai rata-rata (\textit{mean}) dan simpangan baku (\textit{std}), menghasilkan $40 \times 2 \times 3 = 240$ fitur cepstral. Vektor ini digabungkan dengan empat deskriptor akustik global---rata-rata \textit{spectral centroid}, \textit{spectral rolloff}, \textit{zero-crossing rate} (ZCR), dan energi RMS---sehingga membentuk vektor berdimensi tetap $D = 244$.
+
+\subsection{Representasi Tensor Log-Mel-Spectrogram \texorpdfstring{$(128 \times 173)$}{(128 x 173)}}
+Untuk arsitektur 2D-CNN, sinyal 4,0 detik ditransformasikan menjadi spektrogram daya berbank filter $N_{\text{mel}} = 128$ pada rentang frekuensi $f_{\min} = 20$ Hz hingga $f_{\max} = 8000$ Hz dengan $N_{\text{FFT}} = 2048$ dan $H = 512$. Nilai daya spektral dikonversi ke skala logaritmik desibel relatif terhadap energi maksimum jendela ($\text{ref}=\max$), serta dipastikan berdimensi tetap tepat $(128 \times 173)$ bingkai waktu dengan pemotongan atau \textit{padding} nilai minimum apabila terjadi variasi satu kolom akibat pembulatan STFT. Visualisasi gelombang, vektor MFCC, dan \textit{Mel-Spectrogram} lintas kelas ditampilkan pada Gambar~\ref{fig:waveform_mel}.
+
+\SmartFigure{../../reports/figures/fig02_waveform_mfcc_melspec.png}{Perbandingan bentuk gelombang waktu, profil koefisien MFCC, dan representasi Log-Mel-Spectrogram (128$\times$173) untuk kelas kebisingan kota.}{fig:waveform_mel}{0.80\textwidth}
+
+\subsection{Arsitektur Model dan Strategi Pelatihan}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Random Forest} (\texttt{rf\_mfcc.joblib}): Dilatih dengan pembobotan kelas seimbang (\texttt{class\_weight = 'balanced'}) serta optimasi hyperparameter pada \textit{Fold} 8: \RFBestParams{}.
+  \item \textbf{SVM RBF} (\texttt{svm\_mfcc.joblib}): Dibangun dalam \textit{pipeline} \texttt{StandardScaler} yang dihitung murni pada data pelatihan (tanpa kebocoran statistik validasi/uji) diikuti \texttt{SVC} dengan konfigurasi terbaik \SVMBestParams{}.
+  \item \textbf{2D-CNN dengan SpecAugment} (\texttt{cnn\_melspec.pt}): Memproses tensor ternormalisasi menggunakan empat blok konvolusi berurutan, masing-masing terdiri atas lapisan \texttt{Conv2d} ($3\times3$, \textit{padding}=1), \texttt{BatchNorm2d}, aktivasi \texttt{ReLU}, \texttt{MaxPool2d}($2\times2$), dan \texttt{Dropout2d} dengan jumlah kanal bertahap $32 \rightarrow 64 \rightarrow 128 \rightarrow 256$. Peta fitur dirangkum melalui \texttt{AdaptiveAvgPool2d(1,1)} menuju kepala klasifikasi linear ber-\textit{dropout}. Pelatihan dijalankan pada GPU \CNNDevice{} dengan pengoptimal \texttt{AdamW}, penjadwalan \texttt{CosineAnnealingLR}, fungsi kerugian \textit{Cross-Entropy} terbobot kelas, augmentasi \textit{SpecAugment}, serta \textit{early stopping} berdasarkan Macro-F1 tertinggi pada \textit{Fold} 8 (berhenti pada \textit{epoch} terbaik ke-\CNNBestEpoch{} dari \CNNEpochsTrained{} \textit{epoch}, dengan jumlah parameter \CNNParamCount{}).
+\end{enumerate}
+
+\SmartFigure{../../reports/figures/fig03_cnn_learning_curves.png}{Kurva pembelajaran (\textit{training/validation loss} serta akurasi dan Macro-F1 validasi Fold 8) selama pelatihan model 2D-CNN pada GPU.}{fig:cnn_curves}{0.76\textwidth}
+
+\subsection{Tabel Perbandingan Model}
+Tabel~\ref{tab:model_comparison} menyajikan perbandingan komprehensif seluruh model pada tiga skenario evaluasi: validasi \textit{Fold} 8, pengujian standar \textit{Fold} 9--10, serta evaluasi \textit{domain-shift} pada \FieldTotal{} klip rekaman lapangan nyata, beserta tolok ukur kecepatan inferensi dan ukuran berkas model.
+
+\begin{table}[H]
+\centering
+\caption{Perbandingan Kinerja Model Random Forest, SVM (RBF), dan 2D-CNN}
+\label{tab:model_comparison}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{2.9cm} Y >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.1cm}@{}}
+\toprule
+\textbf{Kelompok} & \textbf{Metrik Evaluasi} & \textbf{Random Forest (MFCC)} & \textbf{SVM RBF (MFCC)} & \textbf{2D-CNN (Mel-Spec)} \\
+\midrule
+Validasi (Fold 8) & Akurasi (\%) & \RFValAcc{}\% & \SVMValAcc{}\% & \CNNValAcc{}\% \\
+Validasi (Fold 8) & Macro-F1 (\%) & \RFValFOne{}\% & \SVMValFOne{}\% & \CNNValFOne{}\% \\
+\midrule
+Uji Standar (Fold 9--10) & Akurasi (\%) & \RFTestAcc{}\% & \SVMTestAcc{}\% & \CNNTestAcc{}\% \\
+Uji Standar (Fold 9--10) & Precision Macro (\%) & \RFTestPrec{}\% & \SVMTestPrec{}\% & \CNNTestPrec{}\% \\
+Uji Standar (Fold 9--10) & Recall Macro (\%) & \RFTestRec{}\% & \SVMTestRec{}\% & \CNNTestRec{}\% \\
+Uji Standar (Fold 9--10) & Macro-F1 (\%) & \RFTestFOne{}\% & \SVMTestFOne{}\% & \CNNTestFOne{}\% \\
+Uji Standar (Fold 9--10) & Weighted-F1 (\%) & \RFTestWFOne{}\% & \SVMTestWFOne{}\% & \CNNTestWFOne{}\% \\
+\midrule
+Uji Lapangan (\FieldTotal{} Klip) & Akurasi Domain-Shift (\%) & \RFFieldAcc{}\% & \SVMFieldAcc{}\% & \CNNFieldAcc{}\% \\
+Uji Lapangan (\FieldTotal{} Klip) & Macro-F1 Domain-Shift (\%) & \RFFieldFOne{}\% & \SVMFieldFOne{}\% & \CNNFieldFOne{}\% \\
+\midrule
+Efisiensi & Waktu Latih (detik) & \RFTrainTime{} & \SVMTrainTime{} & \CNNTrainTime{} \\
+Efisiensi & Latensi Inferensi (ms/klip) & \RFInfMs{} & \SVMInfMs{} & \CNNInfMs{} \\
+Efisiensi & Ukuran Model (MB) & \RFSizeMB{} & \SVMSizeMB{} & \CNNSizeMB{} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\SmartFigure{../../reports/figures/fig05_model_comparison.png}{Visualisasi perbandingan metrik akurasi, Macro-F1, uji lapangan, dan latensi inferensi antara Random Forest, SVM-RBF, dan 2D-CNN.}{fig:model_comp}{0.76\textwidth}
+
+% ----------------------------------------------------------------------------
+% BAB 5: DESAIN DAN IMPLEMENTASI SISTEM
+% ----------------------------------------------------------------------------
+\section{Desain dan Implementasi Sistem}
+\label{sec:desain_sistem}
+
+\subsection{Arsitektur Sistem \texorpdfstring{\SystemName{}}{SiBising Kota}}
+Sistem \SystemName{} dirancang dengan arsitektur berlapis (\textit{three-tier modular architecture}) yang memisahkan antarmuka presentasi web, layanan inferensi serta API REST, dan lapisan persistensi NoSQL. Alur kerja sistem diilustrasikan pada Gambar~\ref{fig:sys_arch}. Ketika petugas Satpol PP/DLH mengunggah rekaman audio melalui browser beserta lokasi, zona peruntukan, dan waktu pengamatan, berkas diterima oleh endpoint \texttt{POST /api/v1/analyze} pada FastAPI, didekodekan dan distandardisasi oleh modul bersama \texttt{ml/features.py}, dianalisis secara paralel untuk klasifikasi sumber suara (CNN/SVM/RF) serta estimasi tingkat kebisingan dB(A) $L_{eq}$, dibandingkan terhadap ambang batas KepmenLH 70,0 dB(A), dan disimpan beserta spectrogram PNG ke penyimpanan NoSQL dan berkas lokal.
+
+\SmartFigure{../../reports/figures/fig08_system_architecture.png}{Diagram arsitektur end-to-end sistem \SystemName{} mulai dari akuisisi audio lapangan, pipeline ekstraksi fitur dan 2D-CNN, persistensi NoSQL, hingga dasbor web.}{fig:sys_arch}{0.80\textwidth}
+
+\subsection{Desain Koleksi Basis Data NoSQL (MongoDB)}
+Lapisan persistensi menggunakan PyMongo yang mendukung koneksi langsung ke MongoDB 7 (melalui \texttt{docker-compose.yml}) maupun mode cadangan persisten berbasis \texttt{mongomock} tersinkronisasi ke berkas JSON (\texttt{backend/data/nosql\_store.json}) agar sistem tetap portabel pada lingkungan tanpa daemon MongoDB. Terdapat tiga koleksi utama sebagai berikut:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Koleksi \texttt{locations}:} Menyimpan profil titik pemantauan resmi di kota, kategori zona peruntukan, ambang batas baku mutu KepmenLH, serta koordinat geografis. Indeks unik diterapkan pada \path{location_id} dan indeks filter pada \path{zone_type}.
+  \item \textbf{Koleksi \texttt{recordings}:} Menyimpan setiap rekaman audio yang dianalisis beserta hasil klasifikasi, vektor probabilitas 6 kelas, metrik $L_{eq}$ dan puncak dB(A), selisih pelanggaran (\path{exceedance_db}), status kepatuhan (\path{normal} / \path{bising}), jam pengamatan (\path{recorded_hour}), serta tautan audio dan citra \textit{Mel-Spectrogram}. Indeks majemuk dibuat pada \path{(location_id, recorded_hour)}, \path{zone_type}, \path{status}, dan \path{predicted_class}.
+  \item \textbf{Koleksi \texttt{model\_evaluations}:} Menyimpan ringkasan metrik pelatihan, evaluasi uji standar, dan uji lapangan dari \path{reports/metrics/model_comparison.json} untuk disajikan melalui endpoint perbandingan model.
+\end{enumerate}
+
+Contoh struktur dokumen JSON pada koleksi \texttt{recordings} serta skema pipeline agregasi MongoDB yang digunakan untuk menghitung jam paling bising (\texttt{peak\_hour}) per lokasi ditunjukkan pada Cuplikan Kode~\ref{lst:nosql_schema}.
+
+\begin{lstlisting}[caption={Skema Dokumen NoSQL Koleksi \texttt{recordings} dan Pipeline Agregasi \texttt{peak\_hour}},label={lst:nosql_schema}]
+// 1. Dokumen contoh pada koleksi 'recordings'
+{
+  "recording_id": "rec_field_pasar_besar_001",
+  "location_id": "pasar-besar",
+  "location_name": "Pasar Besar",
+  "zone_type": "pasar",
+  "recorded_at": "2026-11-12T08:15:00+07:00",
+  "recorded_hour": 8,
+  "duration_sec": 5.0,
+  "sample_rate": 22050,
+  "model_type": "cnn",
+  "predicted_class": "car_horn",
+  "predicted_label_id": "Klakson Kendaraan",
+  "confidence": 0.9142,
+  "db_spl_avg": 74.82,
+  "db_spl_peak": 81.35,
+  "noise_threshold_db": 70.0,
+  "exceedance_db": 4.82,
+  "status": "bising"
+}
+
+// 2. Pipeline agregasi MongoDB untuk jam paling bising (peak_hour)
+[
+  { "$match": { "location_id": "pasar-besar" } },
+  { "$group": {
+      "_id": "$recorded_hour",
+      "avg_db": { "$avg": "$db_spl_avg" },
+      "max_db": { "$max": "$db_spl_peak" },
+      "count":  { "$sum": 1 }
+  }},
+  { "$sort": { "avg_db": -1, "max_db": -1, "_id": 1 } },
+  { "$limit": 1 }
+]
+\end{lstlisting}
+
+\subsection{Daftar Endpoint REST API Backend (FastAPI)}
+Layanan backend dibangun menggunakan FastAPI dengan validasi skema Pydantic dan dokumentasi OpenAPI otomatis pada \path{/docs}. Daftar lengkap endpoint REST API versi 1 (\path{/api/v1}) dirangkum pada Tabel~\ref{tab:api_endpoints}.
+
+\begin{table}[H]
+\centering
+\caption{Spesifikasi Daftar Endpoint REST API \SystemName{} (\texttt{/api/v1})}
+\label{tab:api_endpoints}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l p{4.2cm} Y Y@{}}
+\toprule
+\textbf{Metode} & \textbf{Path Endpoint} & \textbf{Parameter / Payload} & \textbf{Fungsi \& Respons Utama} \\
+\midrule
+\texttt{GET} & \path{/api/v1/health} & --- & Status layanan, backend NoSQL, status muat model (CNN/SVM/RF), jumlah lokasi \& rekaman \\
+\texttt{GET} & \path{/api/v1/locations} & Query: \path{zone_type} & Daftar seluruh lokasi pantau terstruktur dan baku mutu zona \\
+\texttt{POST} & \path{/api/v1/locations} & JSON \path{LocationCreate} & Menambahkan lokasi pantau baru beserta koordinat \& zona \\
+\texttt{POST} & \path{/api/v1/analyze} & Multipart: \path{file}, \path{location_id}, \path{zone_type}, \path{recorded_at}, \path{model_type} & Dekode audio, inferensi kelas suara, estimasi dB(A) $L_{eq}$, evaluasi KepmenLH, simpan ke NoSQL \\
+\texttt{GET} & \path{/api/v1/recordings} & Query: \path{location_id}, \path{zone_type}, \path{status}, \path{predicted_class}, \path{limit}, \path{skip} & Daftar riwayat rekaman terfilter dengan paginasi \\
+\texttt{GET} & \path{/api/v1/recordings/{id}} & Path: \path{recording_id} & Detail lengkap satu rekaman beserta distribusi probabilitas 6 kelas \\
+\texttt{DELETE} & \path{/api/v1/recordings/{id}} & Path: \path{recording_id} & Menghapus dokumen rekaman dan berkas artefak terkait \\
+\texttt{GET} & \path{/api/v1/recordings/{id}/audio} & Path: \path{recording_id} & Mengalirkan audio WAV (\path{audio/wav}) untuk pemutar HTML5 \\
+\texttt{GET} & \path{/api/v1/recordings/{id}/spectrogram} & Path: \path{recording_id} & Mengambil citra Mel-Spectrogram (\path{image/png}) \\
+\texttt{GET} & \path{/api/v1/dashboard/summary} & Query: \path{zone_type} & KPI global, kartu per lokasi (\path{peak_hour} \& \path{dominant_source}), kurva 24 jam, komposisi sumber \\
+\texttt{GET} & \path{/api/v1/dashboard/location/{id}} & Path: \path{location_id} & Kurva 24 jam lokasi, jam paling bising, sumber dominan, dan peringatan \path{bising} terbaru \\
+\texttt{GET} & \path{/api/v1/models/metrics} & --- & Mengembalikan tolok ukur performa RF, SVM, dan 2D-CNN dari koleksi \path{model_evaluations} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Implementasi Tampilan Aplikasi Web}
+Antarmuka pengguna dibangun menggunakan React, TypeScript, Tailwind CSS, pustaka grafik Recharts, dan ikon Lucide. Aplikasi menyajikan empat modul utama berbahasa Indonesia yang ditujukan untuk operator Satpol PP dan DLH:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Dasbor Lokasi:} Menampilkan kartu KPI ringkas, filter berdasarkan zona peruntukan (Pasar, Terminal, Kawasan Wisata), sorotan otomatis \textit{Jam Paling Bising} dan \textit{Sumber Suara Dominan}, kurva kebisingan 24 jam beserta garis referensi baku mutu 70,0 dB(A), serta rincian tiap lokasi.
+  \item \textbf{Unggah \& Analisis Audio:} Formulir \textit{drag-and-drop} untuk mengunggah berkas audio lapangan beserta pemilihan lokasi, waktu pengamatan, dan model (CNN/SVM/RF), yang langsung menampilkan kelas prediksi, meteran dB(A) rata-rata dan puncak, lencana status \texttt{NORMAL}/\texttt{BISING}, grafik batang probabilitas enam kelas, citra \textit{Mel-Spectrogram}, dan pemutar audio.
+  \item \textbf{Riwayat Rekaman:} Tabel terfilter untuk menelusuri seluruh rekaman di NoSQL, memutar ulang audio, melihat pratinjau spectrogram, serta menghapus rekaman.
+  \item \textbf{Perbandingan Model:} Halaman evaluasi teknis yang membandingkan akurasi, Macro-F1, uji lapangan, dan kecepatan inferensi antara Random Forest, SVM-RBF, dan 2D-CNN secara langsung dari API.
+\end{enumerate}
+
+\SmartFigure{../screenshots/01_dashboard_overview.png}{Tampilan utama Dasbor Pemantauan Kebisingan \SystemName{} yang menampilkan KPI keseluruhan, grafik 24 jam dB(A) terhadap ambang KepmenLH, dan ringkasan lokasi.}{fig:ui_dash}{0.76\textwidth}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \IfFileExists{../screenshots/02_dashboard_location_detail.png}{\includegraphics[width=\textwidth]{../screenshots/02_dashboard_location_detail.png}}{\fbox{\parbox{0.9\textwidth}{\centering\vspace{1.2cm}\small [Placeholder Detail Lokasi]\vspace{1.2cm}}}}
+    \caption{Detail Lokasi (\textit{Jam Paling Bising} \& Sumber Dominan)}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \IfFileExists{../screenshots/03_upload_analysis_result.png}{\includegraphics[width=\textwidth]{../screenshots/03_upload_analysis_result.png}}{\fbox{\parbox{0.9\textwidth}{\centering\vspace{1.2cm}\small [Placeholder Unggah \& Analisis]\vspace{1.2cm}}}}
+    \caption{Hasil Analisis Audio Instan \& Spectrogram}
+  \end{subfigure}
+  \caption{Tampilan antarmuka analitik lokasi dan fitur unggah analisis suara pada aplikasi web \SystemName{}.}
+  \label{fig:ui_detail_upload}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \IfFileExists{../screenshots/04_recordings_history.png}{\includegraphics[width=\textwidth]{../screenshots/04_recordings_history.png}}{\fbox{\parbox{0.9\textwidth}{\centering\vspace{1.2cm}\small [Placeholder Riwayat Rekaman]\vspace{1.2cm}}}}
+    \caption{Riwayat Rekaman \& Pemutar Audio}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \IfFileExists{../screenshots/05_model_comparison.png}{\includegraphics[width=\textwidth]{../screenshots/05_model_comparison.png}}{\fbox{\parbox{0.9\textwidth}{\centering\vspace{1.2cm}\small [Placeholder Perbandingan Model]\vspace{1.2cm}}}}
+    \caption{Halaman Benchmark Perbandingan Model}
+  \end{subfigure}
+  \caption{Tampilan modul riwayat rekaman berbasis NoSQL dan halaman perbandingan metrik model pada aplikasi web.}
+  \label{fig:ui_history_models}
+\end{figure}
+
+% ----------------------------------------------------------------------------
+% BAB 6: HASIL UJI COBA DAN ANALISIS
+% ----------------------------------------------------------------------------
+\section{Hasil Uji Coba dan Analisis}
+\label{sec:hasil_analisis}
+
+\subsection{Analisis Kinerja Klasifikasi dan Matriks Konfusi}
+Berdasarkan hasil evaluasi pada Tabel~\ref{tab:model_comparison}, terdapat temuan komparatif yang sangat penting antara uji dalam-domain (\textit{Fold} 9--10) dan uji ketahanan lapangan (\textit{domain-shift}). Pada himpunan uji standar UrbanSound8K (\textit{Fold} 9--10), model klasik \textbf{SVM (RBF)} berbasis fitur MFCC 244-dimensi meraih skor tertinggi dengan akurasi \SVMTestAcc{}\% dan Macro-F1 \SVMTestFOne{}\%, diikuti oleh \textit{Random Forest} (akurasi \RFTestAcc{}\%, Macro-F1 \RFTestFOne{}\%) dan \textit{2D-CNN} berbasis \textit{Mel-Spectrogram} $(128\times173)$ dengan augmentasi \textit{SpecAugment} (akurasi \CNNTestAcc{}\%, Macro-F1 \CNNTestFOne{}\%). Kekuatan SVM-RBF pada \textit{Fold} 9--10 menunjukkan bahwa ruang batas non-linear pada vektor ringkasan MFCC + deskriptor spektral sangat efektif memisahkan kelas suara stasioner (\texttt{jackhammer} \SVMClassJackhammerFOne{}\%, \texttt{engine\_idling} \SVMClassEngineFOne{}\%) ketika kondisi perekaman konsisten dengan korpus pelatihan. Sebaliknya, 2D-CNN meraih F1 tertinggi pada kelas impulsif harmonik \texttt{car\_horn} (\CNNClassCarHornFOne{}\%) serta kompetitif pada \texttt{street\_music} (\CNNClassMusicFOne{}\%), meskipun masih menunjukkan kekeliruan silang antara \texttt{siren} terhadap \texttt{children\_playing} serta \texttt{engine\_idling} terhadap \texttt{jackhammer}.
+
+\SmartFigure{../../reports/figures/fig04_confusion_matrices.png}{Matriks konfusi pada himpunan uji standar UrbanSound8K (Fold 9--10) untuk Random Forest, SVM-RBF, dan 2D-CNN.}{fig:cm}{0.80\textwidth}
+
+Kinerja F1-Score per kelas pada uji standar \textit{Fold} 9--10 disajikan secara terperinci pada Tabel~\ref{tab:per_class_f1} dan divisualisasikan pada Gambar~\ref{fig:per_class_f1}.
+
+\begin{table}[H]
+\centering
+\caption{Perbandingan Skor F1 Per Kelas pada Uji Standar UrbanSound8K (Fold 9--10)}
+\label{tab:per_class_f1}
+\small
+\begin{tabularx}{\textwidth}{@{}l Y c c c@{}}
+\toprule
+\textbf{Kelas Sumber Suara} & \textbf{Karakteristik Akustik Dominan} & \textbf{RF (\%)} & \textbf{SVM (\%)} & \textbf{2D-CNN (\%)} \\
+\midrule
+\texttt{car\_horn} & Impulsif harmonik frekuensi menengah-tinggi & \RFClassCarHornFOne{}\% & \SVMClassCarHornFOne{}\% & \CNNClassCarHornFOne{}\% \\
+\texttt{siren} & Sapuan frekuensi periodik (\textit{sweep}) & \RFClassSirenFOne{}\% & \SVMClassSirenFOne{}\% & \CNNClassSirenFOne{}\% \\
+\texttt{engine\_idling} & Stasioner energi frekuensi rendah & \RFClassEngineFOne{}\% & \SVMClassEngineFOne{}\% & \CNNClassEngineFOne{}\% \\
+\texttt{street\_music} & Struktur melodi harmonik lebar & \RFClassMusicFOne{}\% & \SVMClassMusicFOne{}\% & \CNNClassMusicFOne{}\% \\
+\texttt{jackhammer} & Perkusi repetitif spektrum lebar & \RFClassJackhammerFOne{}\% & \SVMClassJackhammerFOne{}\% & \CNNClassJackhammerFOne{}\% \\
+\texttt{children\_playing} & Transien suara manusia tumpang tindih & \RFClassChildrenFOne{}\% & \SVMClassChildrenFOne{}\% & \CNNClassChildrenFOne{}\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\SmartFigure{../../reports/figures/fig06_per_class_f1.png}{Perbandingan skor F1 per kelas antara Random Forest, SVM-RBF, dan 2D-CNN pada himpunan uji UrbanSound8K.}{fig:per_class_f1}{0.76\textwidth}
+
+\subsection{Evaluasi Pergeseran Domain pada 60 Klip Lapangan}
+Pengujian pada \FieldTotal{} klip rekaman lapangan nyata mengungkap keunggulan krusial arsitektur pembelajaran mendalam terhadap fenomena \textit{domain-shift}, yakni perbedaan karakteristik mikrofon, gema ruang terbuka, dan komposisi suara latar antara UrbanSound8K dan rekaman lapangan dari Wikimedia Commons serta ESC-50. Ketika dievaluasi pada data lapangan luar-korpus, kedua model klasik berbasis statistik global MFCC mengalami penurunan akurasi tajam---SVM-RBF turun menjadi \SVMFieldAcc{}\% (Macro-F1 \SVMFieldFOne{}\%) dan Random Forest menjadi \RFFieldAcc{}\% (Macro-F1 \RFFieldFOne{}\%). Sebaliknya, \textbf{2D-CNN dengan \textit{SpecAugment}} berhasil mempertahankan akurasi tertinggi sebesar \textbf{\CNNFieldAcc{}\%} (Macro-F1 \CNNFieldFOne{}\%), unggul lebih dari 10 poin persentase dibanding model klasik, sekaligus menawarkan latensi inferensi tercepat (\CNNInfMs{} ms/klip) dan ukuran berkas terkecil (\CNNSizeMB{} MB). Pemanfaatan \textit{sliding window} 4,0 detik dengan langkah 1,0 detik membantu menangkap kejadian akustik di sepanjang klip 5,0 detik; namun analisis galat lapangan menunjukkan kelas \texttt{jackhammer} masih menantang (0/8 tepat pada lapangan akibat bercampur derau jalanan menjadi prediksi \texttt{street\_music} atau \texttt{children\_playing}), sehingga menjadi prioritas pengayaan data lokal di masa depan. Oleh karena keunggulan generalisasi lapangan, kecepatan inferensi, dan ringkasnya ukuran model, 2D-CNN dipilih sebagai model aktif baku (\texttt{active\_model = cnn}) pada sistem produksi \SystemName{}.
+
+\subsection{Analisis Spasio-Temporal Kebisingan 6 Lokasi Ruang Publik}
+Seluruh \TotalSeededRecs{} rekaman lapangan telah dimasukkan ke koleksi NoSQL melalui \path{backend/seed_field_data.py} menggunakan pipeline inferensi 2D-CNN dan estimator dB(A). Secara keseluruhan, tingkat kebisingan rata-rata tercatat sebesar \KpiAvgDb{} dB(A) (rentang \FieldMinDb{}--\FieldMaxDb{} dB(A), puncak tertinggi \KpiMaxDb{} dB(A)), dengan \KpiBisingCount{} rekaman (\KpiBisingPct{}\%) diklasifikasikan berstatus \texttt{bising} ($> 70{,}0$ dB(A)) dan \KpiNormalCount{} rekaman berstatus \texttt{normal}. Jam paling bising agregat terjadi pada pukul \KpiPeakHour{}, dengan sumber dominan keseluruhan berupa \KpiDominantSource{}. Ringkasan temuan per lokasi tercantum pada Tabel~\ref{tab:location_analysis} dan profil temporal 24 jam diperlihatkan pada Gambar~\ref{fig:field_loc}.
+
+\begin{table}[H]
+\centering
+\caption{Ringkasan Analisis Kebisingan Per Lokasi pada Basis Data NoSQL (\TotalSeededRecs{} Rekaman)}
+\label{tab:location_analysis}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{2.3cm} p{1.8cm} c c c Y c@{}}
+\toprule
+\textbf{Lokasi} & \textbf{Zona} & \textbf{Avg dB(A)} & \textbf{Maks dB(A)} & \textbf{Puncak} & \textbf{Sumber Dominan} & \textbf{Bising} \\
+\midrule
+Pasar Besar & Pasar & \LocPasarBesarAvgDb{} & \LocPasarBesarMaxDb{} & \LocPasarBesarPeakHr{} & \LocPasarBesarDomSrc{} & \LocPasarBesarBising{} \\
+Pasar Baru & Pasar & \LocPasarBaruAvgDb{} & \LocPasarBaruMaxDb{} & \LocPasarBaruPeakHr{} & \LocPasarBaruDomSrc{} & \LocPasarBaruBising{} \\
+Terminal Induk & Terminal & \LocTermIndukAvgDb{} & \LocTermIndukMaxDb{} & \LocTermIndukPeakHr{} & \LocTermIndukDomSrc{} & \LocTermIndukBising{} \\
+Terminal Kota & Terminal & \LocTermKotaAvgDb{} & \LocTermKotaMaxDb{} & \LocTermKotaPeakHr{} & \LocTermKotaDomSrc{} & \LocTermKotaBising{} \\
+Wisata Alun-Alun & Wisata & \LocWisataAlunAvgDb{} & \LocWisataAlunMaxDb{} & \LocWisataAlunPeakHr{} & \LocWisataAlunDomSrc{} & \LocWisataAlunBising{} \\
+Wisata Pantai & Wisata & \LocWisataPantaiAvgDb{} & \LocWisataPantaiMaxDb{} & \LocWisataPantaiPeakHr{} & \LocWisataPantaiDomSrc{} & \LocWisataPantaiBising{} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\SmartFigure{../../reports/figures/fig07_field_location_analysis.png}{Profil kebisingan 24 jam dB(A) dan distribusi sumber suara terprediksi lintas zona Pasar, Terminal, dan Kawasan Wisata terhadap baku mutu KepmenLH 70 dB(A).}{fig:field_loc}{0.74\textwidth}
+
+\subsection{Hasil Pengujian Fungsional dan End-to-End}
+Untuk menjamin keandalan perangkat lunak secara menyeluruh, dijalankan rangkaian pengujian otomatis mencakup verifikasi integritas dataset dan ketidakadaan kebocoran fold, uji inferensi model, uji kontrak REST API serta persistensi NoSQL lintas muat ulang penyimpanan, verifikasi eksekusi notebook Google Colab (\path{deliverables/Klasifikasi_Kebisingan_Kota_Colab.ipynb}), serta uji \textit{end-to-end} browser menggunakan Playwright pada aplikasi React + backend FastAPI aktif. Seluruh \PytestPassed{} dari \PytestTotal{} pengujian otomatis \texttt{pytest} dinyatakan lolos, dan pengujian E2E browser mencatat status \EtoEStatus{} tanpa kesalahan konsol maupun kegagalan jaringan.
+
+% ----------------------------------------------------------------------------
+% BAB 7: RENCANA PEMELIHARAAN SISTEM
+% ----------------------------------------------------------------------------
+\section{Rencana Pemeliharaan Sistem}
+\label{sec:pemeliharaan}
+
+Agar sistem \SystemName{} tetap akurat, aman, dan andal saat dioperasikan oleh Satpol PP maupun Dinas Lingkungan Hidup secara berkelanjutan, dirancang empat pilar rencana pemeliharaan berkala sebagaimana dirangkum pada Tabel~\ref{tab:maintenance}:
+
+\begin{table}[H]
+\centering
+\caption{Matriks Rencana Pemeliharaan Berkala Sistem \SystemName{}}
+\label{tab:maintenance}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{2.3cm} Y Y p{2.2cm}@{}}
+\toprule
+\textbf{Aspek} & \textbf{Prosedur Pemeliharaan} & \textbf{Indikator / Pemicu Tindakan} & \textbf{Frekuensi} \\
+\midrule
+Data \& Model ML & Penambahan rekaman berlabel lokal melalui skrip \path{ingest_phone_recordings.py}, evaluasi ulang pergeseran domain, dan pelatihan ulang (\textit{fine-tuning}) model 2D-CNN & Penurunan akurasi lapangan di bawah ambang atau munculnya jenis sumber suara lokal baru & Triwulanan \\
+Kalibrasi Akustik & Uji banding nilai $L_{eq}$ aplikasi terhadap \textit{Sound Level Meter} fisik Kelas 1/2 di lapangan untuk memperbarui \path{CALIBRATION_OFFSET_DB} & Pergeseran bacaan dB(A) $> \pm 1{,}5$ dB pada uji sumber kalibrator 94 dB @ 1 kHz & Semesteran / per perangkat \\
+Basis Data NoSQL & Pencadangan (\textit{mongodump}) koleksi \path{locations}, \path{recordings}, dan \path{model_evaluations}; pengarsipan berkas audio tua; verifikasi indeks & Kapasitas disk $> 75\%$ atau latensi query dasbor $> 300$ ms & Mingguan (backup) / Bulanan \\
+Layanan Aplikasi & Pembaruan dependensi keamanan Python/Node.js, pemantauan \path{GET /api/v1/health}, rotasi log server, dan validasi batas unggahan audio & Kegagalan endpoint kesehatan, galat dekode FFmpeg, atau pembaruan regulasi baku mutu baru & Berkelanjutan / Bulanan \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ----------------------------------------------------------------------------
+% BAB 8: KESIMPULAN DAN SARAN
+% ----------------------------------------------------------------------------
+\section{Kesimpulan dan Saran}
+\label{sec:kesimpulan}
+
+\subsection{Kesimpulan}
+\begin{enumerate}[leftmargin=1.5em]
+  \item Sistem \textbf{\SystemName{}} berhasil dibangun secara end-to-end untuk mengklasifikasikan enam sumber kebisingan perkotaan dari data audio tidak terstruktur sekaligus mengestimasi tingkat tekanan suara terbobot-A ($L_{eq}$ dB(A)) sesuai filter digital IEC 61672-1 dan regulasi KepmenLH No. 48 Tahun 1996 (ambang 70,0 dB(A) untuk zona pasar, terminal, dan kawasan wisata).
+  \item Dengan protokol pemisahan \textit{leak-free} pada UrbanSound8K (\textit{fold} 1--7 latih, 8 validasi, 9--10 uji), \textit{SVM-RBF} berbasis fitur MFCC 244-dimensi unggul pada uji standar dalam-domain (\SVMTestAcc{}\%, Macro-F1 \SVMTestFOne{}\%), sedangkan \textbf{2D-CNN berbasis \textit{Mel-Spectrogram} $(128\times173)$ dan \textit{SpecAugment}} mencapai akurasi uji standar \CNNTestAcc{}\% (Macro-F1 \CNNTestFOne{}\%) namun terbukti paling tangguh pada uji \textit{domain-shift} \FieldTotal{} rekaman lapangan nyata (\textbf{\CNNFieldAcc{}\%} vs \RFFieldAcc{}\% RF dan \SVMFieldAcc{}\% SVM), dengan latensi inferensi tercepat (\CNNInfMs{} ms/klip) dan ukuran model terkecil (\CNNSizeMB{} MB).
+  \item Integrasi backend FastAPI, tiga koleksi NoSQL (\path{locations}, \path{recordings}, \path{model_evaluations}), serta antarmuka React memungkinkan operator Satpol PP dan DLH mengunggah rekaman baru untuk analisis instan maupun mengidentifikasi \textit{jam paling bising} dan \textit{sumber suara dominan} di enam lokasi pengamatan, yang tervalidasi penuh melalui \PytestPassed{}/\PytestTotal{} pengujian otomatis dan uji E2E browser.
+\end{enumerate}
+
+\subsection{Saran Pengembangan}
+\begin{enumerate}[leftmargin=1.5em]
+  \item Mengintegrasikan simpul sensor mikrokontroler/edge IoT berbasis mikrofon MEMS terkalibrasi di titik rawan kota untuk pemantauan kontinu 24/7 tanpa ketergantungan pada unggahan manual petugas.
+  \item Memperkaya korpus pelatihan melalui penambahan rekaman lapangan lokal Indonesia (misalnya knalpot bising kendaraan roda dua, pengeras suara pedagang, dan aktivitas pelabuhan/stasiun) guna menekan kesenjangan \textit{domain-shift} lebih jauh.
+  \item Menerapkan mekanisme otentikasi berbasis peran (RBAC) serta notifikasi peringatan dini otomatis (Telegram/email/webhook) kepada regu patroli Satpol PP saat $L_{eq}$ melampaui ambang batas secara berulang dalam satu jendela waktu.
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+% BAB 9: PEMBAGIAN TUGAS ANGGOTA
+% ----------------------------------------------------------------------------
+\section{Pembagian Tugas Anggota}
+\label{sec:pembagian_tugas}
+
+Pelaksanaan proyek \ProjectCode{} dilaksanakan secara kolaboratif oleh empat anggota kelompok dengan pembagian tanggung jawab yang terstruktur sebagaimana tercantum pada Tabel~\ref{tab:pembagian_tugas}.
+
+\begin{table}[H]
+\centering
+\caption{Matriks Pembagian Tugas dan Kontribusi Anggota Kelompok}
+\label{tab:pembagian_tugas}
+\small
+\begin{tabularx}{\textwidth}{@{}c l l Y@{}}
+\toprule
+\textbf{No} & \textbf{Nama Anggota} & \textbf{NIM} & \textbf{Peran Utama dan Kontribusi Teknis} \\
+\midrule
+1 & \AnggotaSatuNama{} & \AnggotaSatuNIM{} & \AnggotaSatuPeran{} (\texttt{ml/download\_data.py}, \texttt{ml/prepare\_field\_data.py}, kurasi 60 klip lapangan dan \texttt{sources\_manifest.json}) \\
+\midrule
+2 & \AnggotaDuaNama{} & \AnggotaDuaNIM{} & \AnggotaDuaPeran{} (\texttt{ml/config.py}, \texttt{ml/features.py}, \texttt{ml/train\_classical.py}, \texttt{ml/train\_cnn.py}, \texttt{ml/evaluate.py}, notebook Colab) \\
+\midrule
+3 & \AnggotaTigaNama{} & \AnggotaTigaNIM{} & \AnggotaTigaPeran{} (\texttt{backend/app/}, koleksi MongoDB/mongomock, pipeline agregasi, \texttt{docker-compose.yml}, seeding data lapangan) \\
+\midrule
+4 & \AnggotaEmpatNama{} & \AnggotaEmpatNIM{} & \AnggotaEmpatPeran{} (\texttt{frontend/src/}, \texttt{tests/}, penyusunan Laporan Akhir, Artikel Ilmiah, Slide Presentasi, dan \texttt{README.md}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ----------------------------------------------------------------------------
+% DAFTAR PUSTAKA
+% ----------------------------------------------------------------------------
+\vspace{0.4cm}
+\addcontentsline{toc}{section}{Daftar Pustaka}
+\bibliographystyle{IEEEtran}
+\bibliography{../shared/references}
+
+\end{document}

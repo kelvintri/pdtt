@@ -1,0 +1,177 @@
+% Auto-generated from verified ML metrics, dataset manifests, and NoSQL store.
+% Do not hand-edit numeric outputs; re-run docs/shared/sync_results.py instead.
+
+% --- Dataset: UrbanSound8K (6-Class Subset) ---
+\newcommand{\USKTotal}{5355}
+\newcommand{\USKTrainCount}{3892}
+\newcommand{\USKValCount}{473}
+\newcommand{\USKTestCount}{990}
+\newcommand{\USKCountCarHorn}{429}
+\newcommand{\USKCountSiren}{929}
+\newcommand{\USKCountEngine}{997}
+\newcommand{\USKCountMusic}{1000}
+\newcommand{\USKCountJackhammer}{1000}
+\newcommand{\USKCountChildren}{1000}
+
+% --- Dataset: Field Recordings (60 Clips) ---
+\newcommand{\FieldTotal}{60}
+\newcommand{\FieldPasarCount}{20}
+\newcommand{\FieldTerminalCount}{20}
+\newcommand{\FieldWisataCount}{20}
+\newcommand{\FieldMeanDb}{69.53}
+\newcommand{\FieldMinDb}{56.3}
+\newcommand{\FieldMaxDb}{83.8}
+\newcommand{\FieldBisingCount}{29}
+\newcommand{\FieldNormalCount}{31}
+
+% --- Model Hyperparameters & Architecture Specs ---
+\newcommand{\RFBestParams}{\texttt{n\_estimators = 200}, \texttt{max\_depth = 30}, \texttt{min\_samples\_leaf = 1}, \texttt{max\_features = 0.25}}
+\newcommand{\SVMBestParams}{\texttt{C = 3.0}, \texttt{gamma = 0.003}}
+\newcommand{\CNNEpochsTrained}{50}
+\newcommand{\CNNBestEpoch}{35}
+\newcommand{\CNNParamCount}{421.990}
+\newcommand{\CNNDevice}{NVIDIA RTX 4050 GPU (CUDA)}
+
+% --- Model Comparison: Validation (Fold 8) ---
+\newcommand{\RFValAcc}{73.15}
+\newcommand{\RFValFOne}{72.35}
+\newcommand{\SVMValAcc}{80.34}
+\newcommand{\SVMValFOne}{80.92}
+\newcommand{\CNNValAcc}{79.49}
+\newcommand{\CNNValFOne}{79.65}
+
+% --- Model Comparison: Test (Folds 9-10) ---
+\newcommand{\RFTestAcc}{85.45}
+\newcommand{\RFTestPrec}{87.53}
+\newcommand{\RFTestRec}{84.00}
+\newcommand{\RFTestFOne}{85.24}
+\newcommand{\RFTestWFOne}{85.37}
+
+\newcommand{\SVMTestAcc}{87.37}
+\newcommand{\SVMTestPrec}{88.80}
+\newcommand{\SVMTestRec}{86.94}
+\newcommand{\SVMTestFOne}{87.61}
+\newcommand{\SVMTestWFOne}{87.54}
+
+\newcommand{\CNNTestAcc}{81.41}
+\newcommand{\CNNTestPrec}{85.14}
+\newcommand{\CNNTestRec}{81.80}
+\newcommand{\CNNTestFOne}{82.06}
+\newcommand{\CNNTestWFOne}{81.00}
+
+% --- Model Comparison: Domain-Shift Field (60 Real Clips) ---
+\newcommand{\RFFieldAcc}{60.00}
+\newcommand{\RFFieldFOne}{59.52}
+\newcommand{\SVMFieldAcc}{58.33}
+\newcommand{\SVMFieldFOne}{58.50}
+\newcommand{\CNNFieldAcc}{70.00}
+\newcommand{\CNNFieldFOne}{63.87}
+
+% --- Efficiency Benchmarks ---
+\newcommand{\RFTrainTime}{2.15}
+\newcommand{\RFInfMs}{50.18}
+\newcommand{\RFSizeMB}{14.63}
+
+\newcommand{\SVMTrainTime}{2.38}
+\newcommand{\SVMInfMs}{15.14}
+\newcommand{\SVMSizeMB}{4.33}
+
+\newcommand{\CNNTrainTime}{210.12}
+\newcommand{\CNNInfMs}{8.37}
+\newcommand{\CNNSizeMB}{1.63}
+
+% --- Per-Class F1 Scores on US8K Test (Folds 9-10) ---
+\newcommand{\RFClassCarHornFOne}{84.21}
+\newcommand{\RFClassSirenFOne}{79.87}
+\newcommand{\RFClassEngineFOne}{87.87}
+\newcommand{\RFClassMusicFOne}{86.00}
+\newcommand{\RFClassJackhammerFOne}{92.10}
+\newcommand{\RFClassChildrenFOne}{81.40}
+
+\newcommand{\SVMClassCarHornFOne}{87.30}
+\newcommand{\SVMClassSirenFOne}{83.28}
+\newcommand{\SVMClassEngineFOne}{93.48}
+\newcommand{\SVMClassMusicFOne}{87.37}
+\newcommand{\SVMClassJackhammerFOne}{94.65}
+\newcommand{\SVMClassChildrenFOne}{79.55}
+
+\newcommand{\CNNClassCarHornFOne}{93.65}
+\newcommand{\CNNClassSirenFOne}{68.13}
+\newcommand{\CNNClassEngineFOne}{77.85}
+\newcommand{\CNNClassMusicFOne}{88.31}
+\newcommand{\CNNClassJackhammerFOne}{84.24}
+\newcommand{\CNNClassChildrenFOne}{80.17}
+
+% --- Per-Class F1 Scores on Field Domain-Shift (60 Clips) ---
+\newcommand{\CNNFieldCarHornFOne}{72.73}
+\newcommand{\CNNFieldSirenFOne}{71.43}
+\newcommand{\CNNFieldEngineFOne}{77.78}
+\newcommand{\CNNFieldMusicFOne}{68.97}
+\newcommand{\CNNFieldJackhammerFOne}{0.00}
+\newcommand{\CNNFieldChildrenFOne}{92.31}
+
+% --- Dashboard & 6-Location Seeded Summary ---
+\newcommand{\TotalLocations}{6}
+\newcommand{\TotalSeededRecs}{60}
+\newcommand{\KpiBisingCount}{29}
+\newcommand{\KpiNormalCount}{31}
+\newcommand{\KpiBisingPct}{48.33}
+\newcommand{\KpiAvgDb}{69.53}
+\newcommand{\KpiMaxDb}{87.92}
+\newcommand{\KpiPeakHour}{20:00}
+\newcommand{\KpiDominantSource}{Musik Jalanan}
+
+\newcommand{\LocPasarBesarAvgDb}{67.52}
+\newcommand{\LocPasarBesarMaxDb}{83.30}
+\newcommand{\LocPasarBesarPeakHr}{09:00}
+\newcommand{\LocPasarBesarDomSrc}{Musik Jalanan}
+\newcommand{\LocPasarBesarBising}{3/10}
+
+\newcommand{\LocPasarBaruAvgDb}{70.25}
+\newcommand{\LocPasarBaruMaxDb}{86.69}
+\newcommand{\LocPasarBaruPeakHr}{10:00}
+\newcommand{\LocPasarBaruDomSrc}{Keramaian / Pengunjung}
+\newcommand{\LocPasarBaruBising}{5/10}
+
+\newcommand{\LocTermIndukAvgDb}{71.01}
+\newcommand{\LocTermIndukMaxDb}{87.91}
+\newcommand{\LocTermIndukPeakHr}{08:00}
+\newcommand{\LocTermIndukDomSrc}{Mesin Kendaraan}
+\newcommand{\LocTermIndukBising}{6/10}
+
+\newcommand{\LocTermKotaAvgDb}{70.40}
+\newcommand{\LocTermKotaMaxDb}{87.38}
+\newcommand{\LocTermKotaPeakHr}{16:00}
+\newcommand{\LocTermKotaDomSrc}{Musik Jalanan}
+\newcommand{\LocTermKotaBising}{5/10}
+
+\newcommand{\LocWisataAlunAvgDb}{69.27}
+\newcommand{\LocWisataAlunMaxDb}{87.92}
+\newcommand{\LocWisataAlunPeakHr}{20:00}
+\newcommand{\LocWisataAlunDomSrc}{Musik Jalanan}
+\newcommand{\LocWisataAlunBising}{6/10}
+
+\newcommand{\LocWisataPantaiAvgDb}{68.76}
+\newcommand{\LocWisataPantaiMaxDb}{82.54}
+\newcommand{\LocWisataPantaiPeakHr}{19:00}
+\newcommand{\LocWisataPantaiDomSrc}{Klakson Kendaraan}
+\newcommand{\LocWisataPantaiBising}{4/10}
+
+% --- Zone-Level Field Summary ---
+\newcommand{\ZonePasarAvgDb}{68.88}
+\newcommand{\ZonePasarPeakHr}{10:00}
+\newcommand{\ZonePasarBising}{8}
+\newcommand{\ZonePasarAcc}{75.00}
+\newcommand{\ZoneTermAvgDb}{70.71}
+\newcommand{\ZoneTermPeakHr}{08:00}
+\newcommand{\ZoneTermBising}{11}
+\newcommand{\ZoneTermAcc}{55.00}
+\newcommand{\ZoneWisataAvgDb}{69.01}
+\newcommand{\ZoneWisataPeakHr}{20:00}
+\newcommand{\ZoneWisataBising}{10}
+\newcommand{\ZoneWisataAcc}{80.00}
+
+% --- Automated Verification Summary ---
+\newcommand{\PytestPassed}{14}
+\newcommand{\PytestTotal}{14}
+\newcommand{\EtoEStatus}{Lulus 100\% (0 galat konsol)}

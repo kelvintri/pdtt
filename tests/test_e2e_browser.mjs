@@ -1,0 +1,240 @@
+import assert from "node:assert/strict";
+import { spawn, execSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "./node_modules/playwright-core/index.mjs";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname, "..");
+const BACKEND_DIR = path.join(ROOT_DIR, "backend");
+const FRONTEND_DIR = path.join(ROOT_DIR, "frontend");
+const FIELD_AUDIO_DIR = path.join(ROOT_DIR, "data", "field_recordings", "audio");
+const SEEDED_STORE = path.join(BACKEND_DIR, "data", "nosql_store.json");
+const PYTHON_EXE = path.join(ROOT_DIR, ".venv", "Scripts", "python.exe");
+
+const BACKEND_PORT = 8000;
+const FRONTEND_PORT = 4173;
+const BACKEND_URL = `http://127.0.0.1:${BACKEND_PORT}`;
+const FRONTEND_URL = `http://127.0.0.1:${FRONTEND_PORT}`;
+
+const SOURCE_LABELS = [
+  "Klakson Kendaraan",
+  "Sirene Darurat",
+  "Mesin Kendaraan",
+  "Musik Jalanan",
+  "Alat Berat / Konstruksi",
+  "Keramaian / Pengunjung",
+];
+
+function killProcessTree(proc) {
+  if (!proc || proc.pid == null) return;
+  try {
+    if (process.platform === "win32") {
+      execSync(`taskkill /PID ${proc.pid} /T /F`, { stdio: "ignore" });
+    } else {
+      proc.kill("SIGKILL");
+    }
+  } catch {
+    // Process already exited
+  }
+}
+
+async function waitForHttp(url, timeoutMs = 30000) {
+  const deadline = Date.now() + timeoutMs;
+  let lastError = null;
+  while (Date.now() < deadline) {
+    try {
+      const resp = await fetch(url);
+      if (resp.ok) return;
+      lastError = new Error(`HTTP ${resp.status} from ${url}`);
+    } catch (err) {
+      lastError = err;
+    }
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  throw new Error(`Timed out waiting for ${url}: ${lastError?.message ?? "unknown"}`);
+}
+
+function pickSampleFieldWav() {
+  const wavs = fs
+    .readdirSync(FIELD_AUDIO_DIR)
+    .filter((f) => f.toLowerCase().endsWith(".wav"))
+    .sort();
+  if (wavs.length === 0) {
+    throw new Error(`No field WAV files found in ${FIELD_AUDIO_DIR}`);
+  }
+  return path.join(FIELD_AUDIO_DIR, wavs[0]);
+}
+
+async function main() {
+  let backendProc = null;
+  let frontendProc = null;
+  let browser = null;
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "pdtt-e2e-"));
+
+  try {
+    assert.ok(
+      fs.existsSync(path.join(FRONTEND_DIR, "dist", "index.html")),
+      "Missing frontend/dist/index.html; run npm run build first."
+    );
+    assert.ok(fs.existsSync(SEEDED_STORE), `Missing seeded store: ${SEEDED_STORE}`);
+
+    const tempStore = path.join(tempRoot, "nosql_store.json");
+    const tempUploads = path.join(tempRoot, "uploads");
+    fs.copyFileSync(SEEDED_STORE, tempStore);
+    fs.mkdirSync(tempUploads, { recursive: true });
+
+    const sampleWav = pickSampleFieldWav();
+
+    // Start FastAPI backend against isolated copy of nosql_store.json
+    backendProc = spawn(
+      PYTHON_EXE,
+      ["-m", "uvicorn", "backend.app.main:app", "--host", "127.0.0.1", "--port", String(BACKEND_PORT)],
+      {
+        cwd: ROOT_DIR,
+        env: {
+          ...process.env,
+          PYTHONPATH: `${ROOT_DIR};${BACKEND_DIR}`,
+          PDTT_USE_MONGOMOCK: "1",
+          PDTT_NOSQL_STORE: tempStore,
+          PDTT_UPLOADS_DIR: tempUploads,
+        },
+        stdio: ["ignore", "pipe", "pipe"],
+      }
+    );
+
+    // Start Vite preview server (proxies /api -> http://127.0.0.1:8000)
+    const viteBin = path.join(FRONTEND_DIR, "node_modules", "vite", "bin", "vite.js");
+    frontendProc = spawn(
+      process.execPath,
+      [viteBin, "preview", "--host", "127.0.0.1", "--port", String(FRONTEND_PORT), "--strictPort"],
+      {
+        cwd: FRONTEND_DIR,
+        stdio: ["ignore", "pipe", "pipe"],
+      }
+    );
+
+    await waitForHttp(`${BACKEND_URL}/api/v1/health`, 30000);
+    await waitForHttp(FRONTEND_URL, 30000);
+
+    browser = await chromium.launch({ channel: "chrome", headless: true });
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await context.newPage();
+
+    const consoleErrors = [];
+    const pageErrors = [];
+    const failedResponses = [];
+
+    page.on("console", (msg) => {
+      if (msg.type() === "error") {
+        consoleErrors.push(msg.text());
+      }
+    });
+    page.on("pageerror", (err) => {
+      pageErrors.push(err.message);
+    });
+    page.on("response", (res) => {
+      if (res.status() >= 500) {
+        failedResponses.push(`${res.status()} ${res.url()}`);
+      }
+    });
+
+    // 1. Load Dashboard Overview
+    await page.goto(FRONTEND_URL, { waitUntil: "networkidle" });
+    await page.getByText("SiBising Kota").first().waitFor({ timeout: 10000 });
+    await page.locator("table tbody tr", { hasText: "Pasar Besar" }).waitFor({ timeout: 10000 });
+
+    // 2. Test Zone Filter ("Pasar") on Dashboard
+    const pasarBtn = page.getByRole("button", { name: /^Pasar$/i }).first();
+    const filterResponsePromise = page.waitForResponse(
+      (res) => res.url().includes("/api/v1/dashboard/summary") && res.url().includes("zone_type=pasar")
+    );
+    await pasarBtn.click();
+    const filterRes = await filterResponsePromise;
+    assert.equal(filterRes.status(), 200);
+    await page.waitForTimeout(400);
+
+    const tableText = await page.locator("table").innerText();
+    assert.ok(tableText.includes("Pasar Besar"), "Expected Pasar Besar visible under Pasar filter");
+    assert.ok(
+      !tableText.includes("Terminal Induk"),
+      "Expected non-Pasar location Terminal Induk filtered out under Pasar filter"
+    );
+
+    // 3. Drill down into a Location Detail (Pasar Besar)
+    await page
+      .locator("table tbody tr", { hasText: "Pasar Besar" })
+      .getByRole("button", { name: /Detail/i })
+      .click();
+    await page.locator("#location-switcher").waitFor({ timeout: 10000 });
+    const detailText = await page.locator("body").innerText();
+    assert.ok(detailText.includes("Jam Paling Bising"), "Expected Jam Paling Bising in location detail");
+    assert.ok(
+      detailText.includes("Sumber Suara Dominan"),
+      "Expected Sumber Suara Dominan in location detail"
+    );
+
+    // 4. Navigate to Unggah & Analisis and upload a real field WAV
+    await page.getByRole("button", { name: /Unggah & Analisis/i }).click();
+    const fileInput = page.locator('[data-testid="audio-file-input"]');
+    await fileInput.waitFor({ state: "attached", timeout: 10000 });
+    await fileInput.setInputFiles(sampleWav);
+
+    const analyzeRespPromise = page.waitForResponse(
+      (res) => res.url().includes("/api/v1/analyze") && res.request().method() === "POST"
+    );
+    await page.locator('button[type="submit"]').click();
+    const analyzeRes = await analyzeRespPromise;
+    assert.equal(analyzeRes.status(), 200, "Expected HTTP 200 from /api/v1/analyze");
+
+    // Wait for analysis result panel with dB(A) + NORMAL/BISING status + sumber suara
+    const resultPanel = page.locator('[data-testid="analysis-result-panel"]');
+    await resultPanel.waitFor({ timeout: 30000 });
+
+    const resultText = await resultPanel.innerText();
+    assert.match(resultText, /\d+(\.\d+)?\s*dB\(A\)/i, "Expected dB(A) readout after upload analysis");
+    assert.match(resultText, /\b(NORMAL|BISING)\b/, "Expected NORMAL or BISING status badge");
+    assert.ok(
+      SOURCE_LABELS.some((lbl) => resultText.includes(lbl)),
+      `Expected predicted Indonesian sound source label in analysis result, got:\n${resultText}`
+    );
+
+    // Confirm spectrogram image inside result panel loaded
+    await page.waitForFunction(
+      () => {
+        const img = document.querySelector('[data-testid="analysis-result-panel"] img');
+        return Boolean(img && img.complete && img.naturalWidth > 0);
+      },
+      { timeout: 10000 }
+    );
+
+    // 5. Visit Riwayat Rekaman & Perbandingan Model tabs to verify clean rendering
+    await page.getByRole("button", { name: /Riwayat Rekaman/i }).click();
+    await page.waitForTimeout(600);
+    await page.getByRole("button", { name: /Perbandingan Model/i }).click();
+    await page.waitForTimeout(600);
+
+    assert.equal(consoleErrors.length, 0, `Console errors found: ${consoleErrors.join(" | ")}`);
+    assert.equal(pageErrors.length, 0, `Page errors found: ${pageErrors.join(" | ")}`);
+    assert.equal(failedResponses.length, 0, `Server 5xx responses: ${failedResponses.join(" | ")}`);
+
+    console.log(
+      "E2E_PASS: Dashboard zone filtering, location drill-down, real WAV upload analysis (sumber suara + dB(A) + NORMAL/BISING), history & model comparison verified with 0 console/page errors."
+    );
+  } finally {
+    if (browser) {
+      await browser.close().catch(() => {});
+    }
+    killProcessTree(frontendProc);
+    killProcessTree(backendProc);
+    fs.rmSync(tempRoot, { recursive: true, force: true });
+  }
+}
+
+main().catch((err) => {
+  console.error("E2E_FAIL:", err);
+  process.exit(1);
+});

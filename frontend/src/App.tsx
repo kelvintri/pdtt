@@ -30,25 +30,25 @@ const NAV_ITEMS: Array<{
   {
     id: 'dashboard',
     label: 'Dashboard Lokasi',
-    description: 'Pantau dB(A) 24 jam & jam bising',
+    description: 'Pantau dB(A) 24 jam dan puncak',
     icon: MapPin,
   },
   {
     id: 'upload',
     label: 'Unggah & Analisis',
-    description: 'Klasifikasi audio & baku mutu',
+    description: 'Klasifikasi audio dan baku mutu',
     icon: UploadCloud,
   },
   {
     id: 'recordings',
     label: 'Riwayat Rekaman',
-    description: 'Arsip, audio & spektrogram',
+    description: 'Arsip, audio, dan spektrogram',
     icon: History,
   },
   {
     id: 'models',
     label: 'Perbandingan Model',
-    description: 'Benchmark RF vs SVM vs CNN',
+    description: 'Uji banding RF, SVM, dan CNN',
     icon: Cpu,
   },
 ];
@@ -59,15 +59,15 @@ const VIEW_TITLES: Record<NavTab, { title: string; subtitle: string }> = {
     subtitle: 'Evaluasi tingkat kebisingan 24 jam dan sumber dominan per lokasi pantau',
   },
   upload: {
-    title: 'Unggah & Analisis Rekaman Audio',
+    title: 'Unggah dan Analisis Rekaman Audio',
     subtitle: 'Identifikasi sumber suara dan kepatuhan KepmenLH No. 48 Tahun 1996',
   },
   recordings: {
-    title: 'Riwayat & Arsip Rekaman Lapangan',
+    title: 'Riwayat dan Arsip Rekaman Lapangan',
     subtitle: 'Penelusuran rekaman tersimpan, pemutaran audio, dan inspeksi spektrogram',
   },
   models: {
-    title: 'Evaluasi & Perbandingan Model Klasifikasi',
+    title: 'Evaluasi dan Perbandingan Model Klasifikasi',
     subtitle: 'Perbandingan performa Random Forest, SVM RBF, dan 2D-CNN Mel-Spectrogram',
   },
 };
@@ -119,7 +119,7 @@ export function App() {
           <div className="min-w-0">
             <div className="truncate text-base font-bold tracking-tight text-ink">SiBising Kota</div>
             <div className="truncate text-[11px] font-medium text-ink-muted">
-              Satpol PP &amp; DLH Kota
+              Satpol PP dan DLH Kota
             </div>
           </div>
         </div>
@@ -169,17 +169,17 @@ export function App() {
             </p>
           </div>
 
-          <div className="flex items-center justify-between px-1 text-[11px] text-ink-muted">
-            <span className="inline-flex items-center gap-1.5">
+          <div className="flex items-center justify-between gap-2 px-1 text-[11px] text-ink-muted">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
               <span
-                className={`h-2 w-2 rounded-full ${
+                className={`h-2 w-2 shrink-0 rounded-full ${
                   healthError ? 'bg-bising' : health ? 'bg-normal' : 'bg-threshold'
                 }`}
               />
-              {healthError ? 'API Terputus' : health ? 'API & NoSQL Aktif' : 'Menghubungkan...'}
+              {healthError ? 'Server Terputus' : health ? 'Layanan API Aktif' : 'Menghubungkan...'}
             </span>
             {health?.db_backend && (
-              <span className="font-measure uppercase">{health.db_backend}</span>
+              <span className="font-measure shrink-0 uppercase">{health.db_backend}</span>
             )}
           </div>
         </div>

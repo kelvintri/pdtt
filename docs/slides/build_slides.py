@@ -255,22 +255,22 @@ def build_slides_data(ctx: dict[str, Any]) -> list[dict[str, Any]]:
         [
             meta.get("AnggotaSatuNama", "[Nama Anggota 1]"),
             meta.get("AnggotaSatuNIM", "[NIM 1]"),
-            "Akuisisi Data US8K & 60 Klip Lapangan",
+            "Akuisisi Data US8K dan 60 Klip Lapangan",
         ],
         [
             meta.get("AnggotaDuaNama", "[Nama Anggota 2]"),
             meta.get("AnggotaDuaNIM", "[NIM 2]"),
-            "Ekstraksi Fitur, RF/SVM/2D-CNN & Notebook Colab",
+            "Ekstraksi Fitur, RF/SVM/2D-CNN, dan Notebook Colab",
         ],
         [
             meta.get("AnggotaTigaNama", "[Nama Anggota 3]"),
             meta.get("AnggotaTigaNIM", "[NIM 3]"),
-            "Backend FastAPI, Koleksi NoSQL & Pipeline Inferensi",
+            "Layanan FastAPI, Koleksi NoSQL, dan Alur Inferensi",
         ],
         [
             meta.get("AnggotaEmpatNama", "[Nama Anggota 4]"),
             meta.get("AnggotaEmpatNIM", "[NIM 4]"),
-            "Frontend React, Pengujian E2E & Dokumentasi",
+            "Antarmuka React, Pengujian E2E, dan Dokumentasi",
         ],
     ]
 
@@ -312,15 +312,15 @@ def build_slides_data(ctx: dict[str, Any]) -> list[dict[str, Any]]:
             "subtitle": "Integrasi 2D-CNN Mel-Spectrogram, Estimasi dB(A) IEC 61672-1, Evaluasi Baku Mutu KepmenLH No. 48/1996, dan Basis Data NoSQL",
             "meta_lines": [
                 f"Dosen Pengampu: {meta.get('DosenPengampu', '[Nama Dosen Pengampu]')}",
-                f"{meta.get('ProgramStudi', '[Program Studi]')} — {meta.get('Universitas', '[Nama Universitas]')}",
+                f"{meta.get('ProgramStudi', '[Program Studi]')}, {meta.get('Universitas', '[Nama Universitas]')}",
                 f"Repositori: {meta.get('GitHubURL', 'https://github.com/kelvintri/pdtt-urban-noise-classification')}",
             ],
             "members": members,
             "notes": (
-                "Selamat pagi/siang Bapak/Ibu Dosen dan rekan sekalian. Kami mempresentasikan SiBising Kota, "
-                "sistem cerdas klasifikasi dan pemantauan kebisingan perkotaan untuk Kasus 6 PDTT. "
-                "Sistem ini menggabungkan pemodelan audio 2D-CNN, estimasi tingkat tekanan suara dB(A), "
-                "standar KepmenLH 48/1996, serta basis data NoSQL dan dasbor web operasional."
+                "Selamat pagi Bapak dan Ibu Dosen, serta rekan-rekan sekalian. Hari ini kami memaparkan SiBising Kota, "
+                "aplikasi klasifikasi sumber dan pemantauan kebisingan perkotaan untuk Kasus 6 PDTT. "
+                "Aplikasi ini memadukan model audio 2D-CNN, estimasi tingkat tekanan suara dB(A), "
+                "acuan baku mutu KepmenLH Nomor 48 Tahun 1996, serta penyimpanan NoSQL dalam satu dasbor web."
             ),
         },
         {
@@ -329,235 +329,249 @@ def build_slides_data(ctx: dict[str, Any]) -> list[dict[str, Any]]:
             "title": "Urgensi Identifikasi Sumber Kebisingan di Ruang Publik",
             "left_title": "Keterbatasan Pengawasan Konvensional",
             "left_bullets": [
-                "Sound Level Meter (SLM) hanya menghasilkan angka tunggal dB(A) tanpa mengidentifikasi sumber suara.",
-                "Satpol PP & DLH kesulitan membedakan pelanggaran dari klakson, sirene, mesin kendaraan, musik jalanan, alat berat, atau keramaian.",
-                "Rekaman audio lapangan bersifat data tidak terstruktur sehingga sulit diindeks per lokasi dan per jam.",
+                "Sound Level Meter (SLM) hanya mencatat angka tunggal dB(A) tanpa mengenali sumber suaranya.",
+                "Satpol PP dan DLH kesulitan membedakan pelanggaran dari klakson, sirene, mesin kendaraan, musik jalanan, alat berat, atau keramaian.",
+                "Rekaman audio lapangan merupakan data tidak terstruktur sehingga sulit diindeks menurut lokasi dan jam.",
                 "WHO (2018) menegaskan paparan bising kronis memicu gangguan tidur dan risiko kardiovaskular.",
             ],
             "right_title": "Solusi Terintegrasi SiBising Kota",
             "right_bullets": [
-                "Klasifikasi otomatis 6 kategori sumber suara perkotaan menggunakan 2D-CNN berbasis Mel-Spectrogram.",
-                "Estimasi obyektif dB(A) Leq secara digital menggunakan filter pembobotan-A IEC 61672-1.",
-                "Penentuan otomatis status NORMAL vs BISING sesuai baku mutu KepmenLH No. 48 Tahun 1996.",
-                "Penyimpanan NoSQL MongoDB & dasbor web interaktif untuk melacak jam paling bising serta sumber dominan.",
+                "Klasifikasi otomatis 6 kategori sumber suara perkotaan dengan 2D-CNN berbasis Mel-Spectrogram.",
+                "Estimasi objektif nilai dB(A) Leq secara digital melalui filter pembobotan-A IEC 61672-1.",
+                "Penentuan otomatis status NORMAL atau BISING sesuai baku mutu KepmenLH No. 48 Tahun 1996.",
+                "Penyimpanan NoSQL MongoDB dan dasbor web untuk melacak jam paling bising serta sumber dominan.",
             ],
             "notes": (
-                "Slide ini menjelaskan mengapa angka dB(A) saja tidak cukup bagi Satpol PP dan DLH. "
-                "Diperlukan kecerdasan buatan yang mengubah audio tidak terstruktur menjadi informasi sumber suara, "
-                "status kepatuhan regulasi, dan pola jam puncak."
+                "Pada pengawasan di lapangan, Satpol PP dan Dinas Lingkungan Hidup biasanya hanya mendapat satu angka "
+                "desibel dari Sound Level Meter. Angka itu belum memberi tahu apakah kebisingan berasal dari klakson, "
+                "musik jalanan, atau mesin kendaraan. Oleh karena itu, kami merancang SiBising Kota untuk mengolah rekaman "
+                "audio tidak terstruktur menjadi informasi jenis sumber suara, status pelanggaran baku mutu, sekaligus peta jam puncaknya."
             ),
         },
         {
             "kind": "table_and_callout",
-            "section": "02 | Regulasi & Akustik",
+            "section": "02 | Regulasi dan Akustik",
             "title": "Baku Mutu KepmenLH 48/1996 dan Filter Pembobotan-A IEC 61672-1",
             "table_headers": ["Peruntukan Kawasan (Lampiran I)", "Baku Mutu dB(A)", "Pemetaan Zona Proyek"],
             "table_rows": [
-                ["Perumahan & Pemukiman / RS / Sekolah / Ibadah", "55 dB(A)", "Referensi sensitif"],
+                ["Perumahan dan Permukiman / RS / Sekolah / Ibadah", "55 dB(A)", "Referensi sensitif"],
                 ["Ruang Terbuka Hijau (RTH)", "50 dB(A)", "Referensi tenang"],
-                ["Perkantoran & Perdagangan / Pemerintahan", "65 / 60 dB(A)", "Referensi perkantoran"],
-                ["Perdagangan dan Jasa", "70 dB(A)", "Zona Pasar & Terminal"],
+                ["Perkantoran dan Perdagangan / Pemerintahan", "65 / 60 dB(A)", "Referensi perkantoran"],
+                ["Perdagangan dan Jasa", "70 dB(A)", "Zona Pasar dan Terminal"],
                 ["Kawasan Rekreasi", "70 dB(A)", "Zona Kawasan Wisata"],
             ],
-            "callout_title": "Implementasi Estimasi dB(A) Leq Digital",
+            "callout_title": "Perhitungan Digital dB(A) Leq",
             "callout_bullets": [
-                "Filter digital IIR SOS pembobotan-A (transformasi bilinear @ 22.050 Hz, gain 0 dB @ 1000 Hz).",
+                "Filter digital IIR SOS pembobotan-A (transformasi bilinear 22.050 Hz, penguatan 0 dB pada 1000 Hz).",
                 "Energi per bingkai (N_FFT=2048, hop=512): dBFS_A = 20 log10(RMS_A + 1e-10), offset kalibrasi +94,0 dB.",
-                "Equivalent Continuous Sound Level: Leq = 10 log10(mean(10^(dB_frame/10))).",
-                "Aturan keputusan otomatis: Leq > 70,0 dB(A) -> status BISING, selain itu NORMAL.",
+                "Tingkat tekanan suara ekuivalen (Leq): Leq = 10 log10(mean(10^(dB_frame/10))).",
+                "Aturan keputusan: Leq > 70,0 dB(A) berstatus BISING, selain itu NORMAL.",
             ],
             "notes": (
-                "Kami merujuk langsung Lampiran I KepmenLH No. 48 Tahun 1996. Zona pasar, terminal, "
-                "dan kawasan wisata sama-sama memiliki ambang batas 70 dB(A). Sinyal audio melewati "
-                "filter digital IEC 61672-1 A-weighting sebelum dihitung Leq dB(A)."
+                "Sebagai acuan regulasi, kami memakai Lampiran I KepmenLH Nomor 48 Tahun 1996. Ketiga zona pantau proyek ini, "
+                "yaitu pasar, terminal, dan kawasan wisata, sama-sama memiliki batas maksimum 70,0 dB(A). Di sisi pemrosesan sinyal, "
+                "audio dilewatkan dulu ke filter digital pembobotan-A IEC 61672-1 agar respons telinga manusia tercermin "
+                "sebelum nilai Leq dihitung."
             ),
         },
         {
             "kind": "text_and_fig",
-            "section": "03 | Akuisisi & Partisi Data",
-            "title": "Dataset UrbanSound8K (Leak-Free) & 60 Rekaman Lapangan Nyata",
+            "section": "03 | Akuisisi dan Partisi Data",
+            "title": "Dataset UrbanSound8K Bebas Kebocoran dan 60 Rekaman Lapangan",
             "bullets": [
-                f"UrbanSound8K (6 kelas relevan): total {ctx['us8k_total']} klip audio nyata.",
-                f"Protokol bebas kebocoran (leak-free): Fold 1–7 latih ({ctx['us8k_train']}), Fold 8 validasi ({ctx['us8k_val']}), Fold 9–10 uji ({ctx['us8k_test']}).",
-                "6 kelas target: Klakson (car_horn), Sirene (siren), Mesin (engine_idling), Musik Jalanan (street_music), Alat Berat (jackhammer), Keramaian (children_playing).",
-                f"Korpus Uji Lapangan ({ctx['field_total']} klip 5,0 detik @ 22.050 Hz): 20 Pasar, 20 Terminal, 20 Kawasan Wisata dari sumber berlisensi terbuka.",
-                "Timestamp 24 jam realistis (jam sibuk zona) dan variasi kenyaringan alami tanpa peak-normalization seragam.",
+                f"UrbanSound8K (6 kelas target): total {ctx['us8k_total']} klip audio nyata.",
+                f"Partisi bebas kebocoran (leak-free): Fold 1–7 latih ({ctx['us8k_train']}), Fold 8 validasi ({ctx['us8k_val']}), dan Fold 9–10 uji ({ctx['us8k_test']}).",
+                "Enam kelas target: Klakson (car_horn), Sirene (siren), Mesin (engine_idling), Musik Jalanan (street_music), Alat Berat (jackhammer), dan Keramaian (children_playing).",
+                f"Korpus uji lapangan ({ctx['field_total']} klip 5,0 detik pada 22.050 Hz): 20 klip Pasar, 20 Terminal, dan 20 Kawasan Wisata berlisensi terbuka.",
+                "Penanda waktu 24 jam sesuai jam sibuk tiap zona dan variasi kenyaringan alami tanpa normalisasi puncak seragam.",
             ],
             "figure_path": FIGURES_DIR / "fig01_class_distribution.png",
             "figure_caption": "Distribusi kelas UrbanSound8K lintas fold dan korpus lapangan.",
             "notes": (
-                "Pemisahan fold resmi 1-7, 8, dan 9-10 sangat krusial agar potongan audio dari sumber rekaman "
-                "yang sama tidak bocor ke himpunan uji. Selain itu, kami menguji ketangguhan model pada 60 klip "
-                "rekaman lapangan nyata 5 detik lintas pasar, terminal, dan kawasan wisata."
+                "Kami memisahkan Fold 1 sampai 7 sebagai data latih, Fold 8 untuk validasi, dan Fold 9 sampai 10 sebagai data uji. "
+                "Pemisahan ketat ini mencegah kebocoran potongan audio dari rekaman yang sama ke set uji. Untuk menguji ketangguhan "
+                "di kondisi nyata, kami menambahkan 60 klip lapangan berdurasi 5 detik dari area pasar, terminal, dan kawasan wisata."
             ),
         },
         {
             "kind": "text_and_fig",
-            "section": "04 | Prapemrosesan & Fitur",
-            "title": "Pipeline Audio Terpadu: Sliding Window, MFCC 244-d, & Mel-Spectrogram",
+            "section": "04 | Prapemrosesan dan Fitur",
+            "title": "Alur Audio Terpadu: Jendela Geser, MFCC 244-d, dan Mel-Spectrogram",
             "bullets": [
-                "Standardisasi seragam di ml/features.py: Mono, 22.050 Hz, mendukung WAV/MP3/OGG/M4A/WEBM.",
-                "Jendela 4,0 detik (88.200 sampel): klip <4s di-padding; klip >4s menggunakan sliding window hop 1,0 detik dengan perataan probabilitas.",
-                "Vektor MFCC 244-dimensi (untuk RF & SVM): 40 MFCC + Delta + Delta2 (mean & std = 240) + 4 fitur spektral/RMS.",
-                "Tensor Mel-Spectrogram (128 x 173) (untuk 2D-CNN): 128 pita Mel (20–8000 Hz), N_FFT=2048, hop=512, skala log dB.",
+                "Prapemrosesan seragam pada ml/features.py: audio mono 22.050 Hz untuk format WAV, MP3, OGG, M4A, dan WEBM.",
+                "Jendela 4,0 detik (88.200 sampel): klip di bawah 4 detik diisi nol (padding), sedangkan klip lebih panjang memakai jendela geser 1,0 detik dengan rata-rata probabilitas.",
+                "Vektor MFCC 244 dimensi (RF dan SVM): 40 MFCC + Delta + Delta-Delta (rerata dan std = 240) + 4 fitur spektral/RMS.",
+                "Tensor Mel-Spectrogram 128 x 173 (2D-CNN): 128 pita Mel (20–8000 Hz), N_FFT=2048, hop=512, dan skala log dB.",
             ],
             "figure_path": FIGURES_DIR / "fig02_waveform_mfcc_melspec.png",
-            "figure_caption": "Gelombang suara, profil MFCC, dan Mel-Spectrogram (128x173).",
+            "figure_caption": "Gelombang suara, profil MFCC, dan Mel-Spectrogram (128 x 173).",
             "notes": (
-                "Semua modul—baik pelatihan maupun backend produksi—memanggil fungsi yang sama dari ml/features.py. "
-                "Sliding window 4 detik dengan hop 1 detik memastikan klip lapangan berdurasi 5 detik atau lebih "
-                "dianalisis secara menyeluruh."
+                "Baik tahap pelatihan maupun layanan server produksi memanggil fungsi prapemrosesan yang sama dari "
+                "ml/features.py sehingga tidak ada selisih fitur saat inferensi. Dengan jendela geser 4 detik dan pergeseran "
+                "1 detik, rekaman berdurasi 5 detik atau lebih tetap terbaca utuh tanpa potongan yang terlewat."
             ),
         },
         {
             "kind": "text_and_fig",
             "section": "05 | Arsitektur Pemodelan",
-            "title": "Perbandingan Tiga Paradigma: RF, SVM-RBF, dan 2D-CNN + SpecAugment",
+            "title": "Perbandingan Tiga Model: RF, SVM-RBF, dan 2D-CNN + SpecAugment",
             "bullets": [
-                "Random Forest: class_weight='balanced', disetel pada Fold 8 di atas vektor MFCC 244-dimensi.",
-                "SVM (RBF): StandardScaler fit murni di Fold 1–7 + SVC kernel RBF dengan kalibrasi probabilitas.",
+                "Random Forest: class_weight='balanced', disetel pada Fold 8 memakai vektor MFCC 244 dimensi.",
+                "SVM (RBF): StandardScaler dilatih murni pada Fold 1–7, dipadukan SVC kernel RBF berkalibrasi probabilitas.",
                 "2D-CNN (UrbanNoiseCNN): 4 blok Conv2d(32->64->128->256) + BatchNorm2d + ReLU + MaxPool2d + Dropout2d + AdaptiveAvgPool2d.",
-                "Pelatihan GPU RTX 4050 CUDA: AdamW, CosineAnnealingLR, SpecAugment (masking frekuensi & waktu), early stopping pada Macro-F1 Fold 8.",
+                "Pelatihan GPU RTX 4050 CUDA: AdamW, CosineAnnealingLR, SpecAugment (masking frekuensi dan waktu), serta early stopping pada Macro-F1 Fold 8.",
             ],
             "figure_path": FIGURES_DIR / "fig03_cnn_learning_curves.png",
-            "figure_caption": "Kurva pembelajaran loss & Macro-F1 validasi model 2D-CNN.",
+            "figure_caption": "Kurva loss pelatihan dan Macro-F1 validasi model 2D-CNN.",
             "notes": (
-                "Kami membandingkan model klasik berbasis statistik MFCC melawan jaringan konvolusi 2D pada "
-                "Mel-Spectrogram. Penggunaan SpecAugment dan early stopping berbasis Macro-F1 Fold 8 mencegah overfitting."
+                "Di sini kami membandingkan dua model klasik berbasis statistik MFCC, yakni Random Forest dan SVM-RBF, "
+                "dengan model jaringan konvolusi 2D pada Mel-Spectrogram. Untuk mencegah overfitting pada data latih, "
+                "2D-CNN kami lengkapi dengan augmentasi SpecAugment dan early stopping berdasarkan skor Macro-F1 pada Fold 8."
             ),
         },
         {
             "kind": "table_and_fig",
-            "section": "06 | Benchmark Kinerja",
-            "title": "Hasil Evaluasi: Uji Standar (Fold 9–10) & Domain-Shift Lapangan",
-            "table_headers": ["Model", "Val F8", "Test F9-10", "Macro-F1", "Uji Lap.", "Latensi", "Ukuran"],
+            "section": "06 | Evaluasi Kinerja",
+            "title": "Hasil Evaluasi: Uji Standar (Fold 9–10) dan Uji Lapangan",
+            "table_headers": ["Model", "Val F8", "Uji F9-10", "Macro-F1", "Uji Lap.", "Latensi", "Ukuran"],
             "table_rows": model_rows,
             "figure_path": FIGURES_DIR / "fig05_model_comparison.png",
             "figure_caption": "Perbandingan metrik utama dan efisiensi komputasi model.",
             "notes": (
-                "Tabel ini menampilkan angka nyata hasil evaluasi. Menariknya, pada uji dalam-domain Fold 9-10 "
-                "SVM-RBF unggul (87.37%), namun pada uji domain-shift 60 rekaman lapangan nyata 2D-CNN jauh lebih tangguh "
-                "(70.00% vs 58.33% SVM dan 60.00% RF) dengan latensi tercepat (8.37 ms/klip) dan ukuran terkecil (1.63 MB)."
+                "Hasil evaluasi memperlihatkan perbedaan yang mencolok pada data standar versus rekaman lapangan. Pada Fold 9 "
+                "sampai 10 yang masih satu domain dengan data latih, SVM-RBF mencatat akurasi tertinggi sebesar 87.37%. "
+                "Sebaliknya, pada 60 rekaman lapangan dengan variasi mikrofon nyata, 2D-CNN justru paling tangguh dengan akurasi "
+                "70.00%, melampaui 58.33% pada SVM-RBF dan 60.00% pada Random Forest. Selain itu, 2D-CNN mencatat latensi "
+                "tercepat 8.37 ms per klip serta ukuran terkecil 1.63 MB."
             ),
         },
         {
             "kind": "two_figs",
-            "section": "07 | Analisis Mendalam",
-            "title": "Matriks Konfusi dan Kinerja F1 Per Kelas Sumber Kebisingan",
+            "section": "07 | Analisis per Kelas",
+            "title": "Matriks Konfusi dan Skor F1 per Kelas Sumber Kebisingan",
             "left_fig": FIGURES_DIR / "fig04_confusion_matrices.png",
-            "left_cap": "Matriks Konfusi RF vs SVM vs 2D-CNN (Fold 9–10).",
+            "left_cap": "Matriks Konfusi RF, SVM, dan 2D-CNN (Fold 9–10).",
             "right_fig": FIGURES_DIR / "fig06_per_class_f1.png",
-            "right_cap": "Skor F1 Per Kelas pada 6 Sumber Kebisingan Perkotaan.",
+            "right_cap": "Skor F1 per Kelas pada Enam Sumber Kebisingan Perkotaan.",
             "takeaway": (
-                "Temuan utama: SVM-RBF unggul pada uji dalam-domain Fold 9–10 (87.37%), namun 2D-CNN menang telak di uji lapangan nyata (70.00% vs 58.33% SVM), tercepat (8.37 ms/klip), & terkecil (1.63 MB)."
+                "Temuan utama: SVM-RBF unggul pada Fold 9–10 (87.37%), tetapi 2D-CNN lebih tangguh pada uji lapangan nyata "
+                "(70.00% vs 58.33% SVM), tercepat (8.37 ms/klip), dan terkecil (1.63 MB)."
             ),
             "notes": (
-                "Melalui matriks konfusi dan skor F1 per kelas, terlihat bahwa 2D-CNN unggul pada kelas klakson (93.65% F1), "
-                "musik jalanan (88.31%), dan alat berat (84.24%) di Fold 9-10, serta paling tahan terhadap perbedaan mikrofon lapangan."
+                "Dari matriks konfusi dan skor F1 per kelas di Fold 9 sampai 10, 2D-CNN tampil konsisten pada kelas klakson "
+                "(93.65%), musik jalanan (88.31%), serta alat berat (84.24%). Berbekal representasi spasial Mel-Spectrogram dan "
+                "augmentasi SpecAugment, model ini paling adaptif menghadapi perbedaan karakteristik mikrofon lapangan."
             ),
         },
         {
             "kind": "text_and_fig",
-            "section": "08 | Arsitektur & NoSQL",
-            "title": "Arsitektur Full-Stack, Koleksi NoSQL MongoDB, & REST API",
+            "section": "08 | Arsitektur dan NoSQL",
+            "title": "Arsitektur Sistem, Koleksi NoSQL MongoDB, dan REST API",
             "bullets": [
-                "Backend FastAPI (/api/v1): mengimpor ml.features & model inference langsung untuk konsistensi penuh.",
-                "3 Koleksi NoSQL (MongoDB 7 + mongomock persisten): locations, recordings, dan model_evaluations.",
-                "Pipeline agregasi NoSQL mengekstrak jam paling bising (peak_hour) dan sumber dominan per lokasi.",
-                "12 Endpoint REST API lengkap: /analyze (multipart audio), /recordings (filter, audio, spectrogram, delete), /dashboard/summary, /dashboard/location/{id}, /models/metrics.",
+                "Layanan FastAPI (/api/v1): memanggil ml.features dan modul inferensi model secara langsung agar ekstraksi fitur seragam.",
+                "Tiga koleksi NoSQL (MongoDB 7 dan mongomock persisten): locations, recordings, serta model_evaluations.",
+                "Alur agregasi NoSQL mengekstrak jam paling bising (peak_hour) dan sumber dominan tiap lokasi.",
+                "Sebanyak 12 endpoint REST API: /analyze (unggah audio), /recordings (filter, putar, spektrogram, hapus), /dashboard/summary, /dashboard/location/{id}, dan /models/metrics.",
             ],
             "figure_path": FIGURES_DIR / "fig08_system_architecture.png",
-            "figure_caption": "Arsitektur end-to-end SiBising Kota dan aliran data NoSQL.",
+            "figure_caption": "Arsitektur sistem SiBising Kota dan aliran data NoSQL.",
             "notes": (
-                "Sistem dibangun modular: audio diunggah ke FastAPI, diekstrak fiturnya oleh ml/features, "
-                "diprediksi oleh 2D-CNN sambil dihitung dB(A), lalu disimpan ke tiga koleksi NoSQL MongoDB."
+                "Arsitektur kami rancang modular. Saat rekaman diunggah ke FastAPI, modul ml/features mengekstrak fitur audio "
+                "lebih dulu. Setelah itu, 2D-CNN memprediksi sumber suara sambil menghitung dB(A), lalu hasilnya tersimpan ke "
+                "tiga koleksi MongoDB: locations, recordings, dan model_evaluations."
             ),
         },
         {
             "kind": "table_and_fig",
             "section": "09 | Hasil Lapangan 6 Lokasi",
-            "title": f"Analisis Spasio-Temporal 24 Jam ({ctx['total_recs']} Rekaman: Avg {ctx['avg_db']} dB(A), Puncak {ctx['peak_hour']})",
-            "table_headers": ["Lokasi", "Zona", "Avg dB(A)", "Puncak", "Sumber Dominan", "Bising"],
+            "title": f"Pola Bising 24 Jam ({ctx['total_recs']} Klip: Rerata {ctx['avg_db']} dB(A), Puncak {ctx['peak_hour']})",
+            "table_headers": ["Lokasi", "Zona", "Rerata dB(A)", "Puncak", "Sumber Dominan", "Bising"],
             "table_rows": ctx["loc_rows"],
             "figure_path": FIGURES_DIR / "fig07_field_location_analysis.png",
-            "figure_caption": "Kurva kebisingan 24 jam & sebaran sumber suara lintas zona.",
+            "figure_caption": "Kurva kebisingan 24 jam dan sebaran sumber suara lintas zona.",
             "notes": (
-                "Setelah seluruh 60 klip lapangan diproses ke basis data NoSQL, dasbor langsung memetakan "
-                "jam paling bising dan sumber suara dominan di tiap pasar, terminal, dan kawasan wisata "
-                "terhadap batas 70 dB(A) KepmenLH."
+                f"Setelah ke-{ctx['total_recs']} rekaman lapangan tersimpan di basis data NoSQL, agregasi otomatis langsung "
+                "menampilkan jam paling bising dan sumber suara dominan di tiap titik pantau. Dari tabel terlihat rata-rata "
+                "Terminal Induk mencapai 71.01 dB(A) dengan puncak pukul 08.00 oleh mesin kendaraan, sedangkan Pasar Baru dan "
+                "Terminal Kota juga melampaui batas 70,0 dB(A)."
             ),
         },
         {
             "kind": "two_figs",
             "section": "10 | Demo Antarmuka Web",
-            "title": "Dasbor Pemantauan Lokasi & Analisis Detail per Titik Pantau",
+            "title": "Dasbor Pemantauan Lokasi dan Analisis per Titik Pantau",
             "left_fig": SCREENSHOTS_DIR / "01_dashboard_overview.png",
-            "left_cap": "Dasbor Utama: KPI, Filter Zona, & Kurva 24 Jam KepmenLH.",
+            "left_cap": "Dasbor Utama: KPI, Filter Zona, dan Kurva 24 Jam KepmenLH.",
             "right_fig": SCREENSHOTS_DIR / "02_dashboard_location_detail.png",
-            "right_cap": "Detail Lokasi: Jam Paling Bising, Sumber Dominan, & Peringatan.",
+            "right_cap": "Detail Lokasi: Jam Puncak Bising, Sumber Dominan, dan Peringatan.",
             "takeaway": (
-                "Operator Satpol PP/DLH dapat memfilter zona Pasar/Terminal/Wisata, melihat jam puncak kebisingan, "
-                "dan menelusuri riwayat peringatan pelanggaran baku mutu > 70 dB(A) secara interaktif."
+                "Petugas Satpol PP dan DLH dapat menyaring zona Pasar, Terminal, atau Wisata, memantau jam puncak kebisingan, "
+                "serta menelusuri riwayat pelanggaran di atas 70,0 dB(A)."
             ),
             "notes": (
-                "Tangkapan layar nyata dari aplikasi web React menunjukkan dasbor pemantauan lokasi yang "
-                "memvisualisasikan kurva 24 jam dengan garis batas merah 70 dB(A) KepmenLH."
+                "Tampilan antarmuka web React ini memperlihatkan ringkasan kondisi seluruh zona pantau. Petugas dapat menyaring "
+                "lokasi Pasar, Terminal, atau Wisata, melihat grafik sebaran kebisingan 24 jam, dan langsung menandai titik yang "
+                "melewati garis ambang merah 70,0 dB(A)."
             ),
         },
         {
             "kind": "two_figs",
-            "section": "11 | Demo Analisis & Model",
-            "title": "Unggah Audio Instan, Riwayat Rekaman NoSQL, & Benchmark Model",
+            "section": "11 | Demo Analisis dan Model",
+            "title": "Unggah Audio Instan, Riwayat Rekaman NoSQL, dan Evaluasi Model",
             "left_fig": SCREENSHOTS_DIR / "03_upload_analysis_result.png",
-            "left_cap": "Hasil Unggah: Sumber Suara, dB(A), Status, & Mel-Spectrogram.",
+            "left_cap": "Hasil Unggah: Sumber Suara, dB(A), Status, dan Mel-Spectrogram.",
             "right_fig": SCREENSHOTS_DIR / "04_recordings_history.png",
-            "right_cap": "Riwayat Rekaman NoSQL dengan Pemutar Audio & Preview Spectrogram.",
+            "right_cap": "Riwayat Rekaman NoSQL dengan Pemutar Audio dan Pratinjau Spektrogram.",
             "takeaway": (
-                "Mendukung format WAV/MP3/OGG/M4A/WEBM serta pemilihan model CNN/SVM/RF; dilengkapi halaman "
-                "khusus perbandingan performa model secara langsung dari endpoint /api/v1/models/metrics."
+                "Sistem mendukung format WAV, MP3, OGG, M4A, dan WEBM serta pilihan model CNN, SVM, atau RF, "
+                "lengkap dengan halaman perbandingan metrik dari /api/v1/models/metrics."
             ),
             "notes": (
-                "Fitur unggah memungkinkan petugas mengunggah rekaman ponsel lapangan dan langsung memperoleh "
-                "prediksi jenis sumber suara, nilai dB(A), status NORMAL atau BISING, serta spectrogramnya."
+                "Pada halaman unggah ini, petugas cukup memilih rekaman audio dari ponsel beserta lokasi dan model pilihannya. "
+                "Sistem lalu menampilkan prediksi jenis suara, estimasi dB(A), status NORMAL atau BISING, serta gambar "
+                "spektrogramnya. Semua hasil otomatis tercatat pada halaman riwayat NoSQL."
             ),
         },
         {
             "kind": "two_col_cards",
-            "section": "12 | Pengujian & Pemeliharaan",
+            "section": "12 | Pengujian dan Pemeliharaan",
             "title": "Verifikasi Otomatis End-to-End dan Rencana Pemeliharaan Sistem",
             "left_title": "Hasil Pengujian Otomatis (14/14 Pytest + E2E)",
             "left_bullets": [
-                "Pytest Data & Fitur (4/4): integritas US8K 5.355 klip, 0 kebocoran fold, 60 klip lapangan, dimensi MFCC/Mel-Spec, monotonisitas dB(A).",
-                "Pytest Model & API NoSQL (8/8): inferensi 3 model, seluruh endpoint FastAPI, persistensi MongoDB/mongomock lintas reload.",
+                "Pytest Data dan Fitur (4/4): integritas US8K 5.355 klip, 0 kebocoran fold, 60 klip lapangan, dimensi MFCC/Mel-Spec, dan monotonisitas dB(A).",
+                "Pytest Model dan API NoSQL (8/8): inferensi 3 model, seluruh endpoint FastAPI, serta persistensi MongoDB/mongomock lintas muat ulang.",
                 "Notebook Colab (2/2): eksekusi penuh tanpa galat pada deliverables/Klasifikasi_Kebisingan_Kota_Colab.ipynb.",
-                "Uji E2E Browser Playwright: lulus penuh (E2E_PASS), filter dasbor & unggah audio dengan 0 console/page errors.",
+                "Uji E2E peramban Playwright: lulus penuh (E2E_PASS) untuk penyaringan dasbor dan unggah audio tanpa galat konsol.",
             ],
-            "right_title": "Rencana Pemeliharaan Berkelanjutan",
+            "right_title": "Rencana Pemeliharaan Sistem",
             "right_bullets": [
-                "Pelatihan ulang triwulanan (retraining) menggunakan rekaman ponsel baru via ingest_phone_recordings.py.",
-                "Kalibrasi silang berkala nilai CALIBRATION_OFFSET_DB terhadap Sound Level Meter fisik Kelas 1/2.",
-                "Backup koleksi MongoDB mingguan (mongodump) dan pengarsipan berkas audio lama.",
+                "Pelatihan ulang berkala per triwulan memakai rekaman ponsel terbaru melalui ingest_phone_recordings.py.",
+                "Kalibrasi silang berkala nilai CALIBRATION_OFFSET_DB terhadap Sound Level Meter fisik Kelas 1 atau 2.",
+                "Pencadangan mingguan koleksi MongoDB dengan mongodump dan pengarsipan berkas audio lama.",
                 "Pemantauan endpoint /api/v1/health serta pembaruan keamanan dependensi server.",
             ],
             "notes": (
-                "Keandalan sistem diverifikasi dengan rangkaian uji pytest dan Playwright end-to-end. "
-                "Kami juga menyusun SOP pemeliharaan data, kalibrasi SLM fisik, dan pencadangan NoSQL."
+                "Untuk menjamin keandalan sistem, seluruh modul sudah melewati 14 pengujian pytest yang mencakup data, model, "
+                "API, hingga notebook Colab. Uji peramban Playwright juga berstatus E2E_PASS tanpa galat. Di sisi operasional, "
+                "kami menyiapkan jadwal pelatihan ulang per triwulan, kalibrasi berkala terhadap Sound Level Meter fisik, "
+                "serta pencadangan rutin MongoDB."
             ),
         },
         {
             "kind": "closing",
-            "section": "13 | Kesimpulan & Tim",
+            "section": "13 | Kesimpulan dan Tim",
             "title": "Kesimpulan dan Pembagian Tugas Kelompok",
             "conclusions": [
-                f"Pada UrbanSound8K Fold 9–10 SVM-RBF meraih akurasi {m_get('svm', 'test', 'accuracy')}, namun 2D-CNN (Mel-Spec + SpecAugment) paling tangguh di uji lapangan ({m_get('cnn', 'field', 'accuracy')} vs {m_get('svm', 'field', 'accuracy')} SVM) dengan latensi tercepat ({m_eff('cnn', 'avg_inference_ms', 2)} ms) dan ukuran terkecil ({m_eff('cnn', 'model_size_mb', 2)} MB).",
-                "Estimator IEC 61672-1 A-weighting dan aturan KepmenLH 48/1996 (70 dB(A)) berhasil memetakan jam puncak & sumber dominan di 6 lokasi.",
-                "Aplikasi web React + FastAPI + MongoDB siap digunakan untuk mendukung pengawasan kebisingan kota berbasis data.",
+                f"Pada Fold 9–10, SVM-RBF mencatat akurasi {m_get('svm', 'test', 'accuracy')}, tetapi 2D-CNN (Mel-Spec + SpecAugment) paling tangguh pada uji lapangan ({m_get('cnn', 'field', 'accuracy')} vs {m_get('svm', 'field', 'accuracy')} SVM) dengan latensi tercepat ({m_eff('cnn', 'avg_inference_ms', 2)} ms) dan ukuran terkecil ({m_eff('cnn', 'model_size_mb', 2)} MB).",
+                "Estimator pembobotan-A IEC 61672-1 dan ambang KepmenLH 48/1996 (70,0 dB(A)) memetakan jam puncak serta sumber dominan di 6 lokasi.",
+                "Aplikasi web React, FastAPI, dan MongoDB siap mendukung pengawasan kebisingan kota berbasis data.",
             ],
             "members": members,
             "repo_url": meta.get("GitHubURL", "https://github.com/kelvintri/pdtt-urban-noise-classification"),
             "notes": (
-                "Sebagai penutup, sistem SiBising Kota berhasil memenuhi seluruh target Kasus 6 PDTT. "
-                "Seluruh kode sumber, notebook Colab, laporan akhir, dan artikel ilmiah tersedia pada repositori GitHub kami. Terima kasih."
+                "Sebagai penutup, seluruh modul SiBising Kota dari pelatihan model hingga dasbor web sudah terintegrasi dan "
+                "teruji pada kasus kebisingan enam zona pantau. Kode sumber, notebook Colab, laporan akhir, serta artikel ilmiah "
+                "dapat diakses langsung melalui tautan repositori GitHub kami. Terima kasih atas perhatian Bapak dan Ibu Dosen."
             ),
         },
     ]
@@ -744,7 +758,7 @@ def add_header_chrome(slide, section: str, title: str, idx: int, total: int):
         7.17,
         9.0,
         0.28,
-        "SiBising Kota  |  PDTT Kasus 6: Klasifikasi & Pemantauan Kebisingan Kota",
+        "SiBising Kota  |  PDTT Kasus 6: Klasifikasi dan Pemantauan Kebisingan Kota",
         font_size=10,
         color=RGBColor(0xCB, 0xD5, 0xE1),
     )
@@ -1010,7 +1024,7 @@ def build_html(slides_data: list[dict[str, Any]], html_out: Path) -> None:
               </div>
               <div class="content">{body}</div>
               <div class="footer">
-                <span>SiBising Kota &nbsp;|&nbsp; PDTT Kasus 6: Klasifikasi &amp; Pemantauan Kebisingan Kota</span>
+                <span>SiBising Kota &nbsp;|&nbsp; PDTT Kasus 6: Klasifikasi dan Pemantauan Kebisingan Kota</span>
                 <span class="slide-num">Slide {idx} / {total}</span>
               </div>
             </section>
@@ -1021,7 +1035,7 @@ def build_html(slides_data: list[dict[str, Any]], html_out: Path) -> None:
 <html lang="id">
 <head>
 <meta charset="utf-8"/>
-<title>Presentasi SiBising Kota — PDTT Kasus 6</title>
+<title>Presentasi SiBising Kota | PDTT Kasus 6</title>
 <style>
   @page {{ size: 13.333in 7.5in; margin: 0; }}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}

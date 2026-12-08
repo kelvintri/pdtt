@@ -105,7 +105,7 @@ export function UploadAnalyzeView({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedFile) {
-      setError('Pilih atau seret berkas audio terlebih dahulu sebelum menjalankan analisis.');
+      setError('Pilih atau seret berkas audio sebelum memulai analisis.');
       return;
     }
     setSubmitting(true);
@@ -189,7 +189,7 @@ export function UploadAnalyzeView({
         <div className="border-b border-border pb-3">
           <h2 className="text-base font-bold text-ink">Unggah Rekaman Audio Lapangan</h2>
           <p className="mt-0.5 text-xs text-ink-muted">
-            Ekstraksi Mel-Spectrogram / MFCC, perhitungan Leq dB(A) IEC 61672-1, dan evaluasi KepmenLH No. 48/1996.
+            Sistem mengekstrak Mel-Spectrogram atau MFCC, menghitung Leq dB(A) IEC 61672-1, dan mengevaluasi kepatuhan KepmenLH No. 48/1996.
           </p>
         </div>
 
@@ -242,7 +242,7 @@ export function UploadAnalyzeView({
                   {selectedFile.name}
                 </div>
                 <div className="font-measure text-xs text-ink-muted">
-                  {(selectedFile.size / 1024).toFixed(1)} KB · Klik atau seret ulang untuk mengganti
+                  {(selectedFile.size / 1024).toFixed(1)} KB · Klik atau seret berkas lain untuk mengganti
                 </div>
               </div>
             ) : (
@@ -252,7 +252,7 @@ export function UploadAnalyzeView({
                   Seret berkas audio ke sini atau klik untuk memilih
                 </div>
                 <div className="text-xs text-ink-muted">
-                  Mendukung rekaman ponsel maupun perangkat ukur lapangan
+                  Gunakan rekaman ponsel atau alat ukur lapangan
                 </div>
               </div>
             )}
@@ -403,12 +403,12 @@ export function UploadAnalyzeView({
           {submitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
-              Menganalisis Spektrogram &amp; dB(A)...
+              Menganalisis Spektrogram dan dB(A)...
             </>
           ) : (
             <>
               <UploadCloud className="h-4 w-4" />
-              Analisis Kebisingan &amp; Simpan ke Basis Data
+              Analisis Kebisingan dan Simpan ke Basis Data
             </>
           )}
         </button>
@@ -420,34 +420,34 @@ export function UploadAnalyzeView({
           <div className="flex h-full flex-col justify-between rounded-lg border border-border bg-surface p-6">
             <div>
               <h2 className="text-base font-bold text-ink">
-                Hasil Klasifikasi Sumber Suara &amp; Baku Mutu
+                Hasil Klasifikasi Sumber Suara dan Baku Mutu
               </h2>
               <p className="mt-1 text-sm text-ink-secondary">
-                Unggah rekaman audio pada panel sebelah kiri untuk memperoleh hasil prediksi sumber suara,
-                tingkat kebisingan dB(A), serta visualisasi Mel-Spectrogram secara langsung.
+                Unggah rekaman audio di panel kiri untuk melihat prediksi sumber suara,
+                tingkat kebisingan dB(A), dan visualisasi Mel-Spectrogram.
               </p>
 
               <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="rounded-md border border-border bg-surface-subtle p-3.5">
                   <div className="text-xs font-semibold text-ink">1. Kalibrasi A-Weighting IEC 61672-1</div>
                   <p className="mt-1 text-xs text-ink-muted">
-                    Menghitung energi suara setara (Leq dB(A)) dan puncak sesaat per frame 2048 sampel pada 22.050 Hz.
+                    Tingkat tekanan suara setara (Leq dB(A)) dan puncak sesaat dihitung per bingkai 2048 sampel pada 22.050 Hz.
                   </p>
                 </div>
                 <div className="rounded-md border border-border bg-surface-subtle p-3.5">
                   <div className="text-xs font-semibold text-ink">2. Klasifikasi 6 Sumber Bising Kota</div>
                   <p className="mt-1 text-xs text-ink-muted">
-                    Mengidentifikasi Klakson, Sirene, Mesin Kendaraan, Musik Jalanan, Konstruksi, atau Keramaian.
+                    Model mengidentifikasi Klakson, Sirene, Mesin Kendaraan, Musik Jalanan, Konstruksi, atau Keramaian.
                   </p>
                 </div>
                 <div className="rounded-md border border-border bg-surface-subtle p-3.5">
                   <div className="text-xs font-semibold text-ink">3. Evaluasi KepmenLH No. 48/1996</div>
                   <p className="mt-1 text-xs text-ink-muted">
-                    Menentukan status NORMAL atau BISING terhadap baku mutu 70.0 dB(A) zona pantau.
+                    Status NORMAL atau BISING ditentukan berdasarkan baku mutu 70.0 dB(A) pada zona pantau.
                   </p>
                 </div>
                 <div className="rounded-md border border-border bg-surface-subtle p-3.5">
-                  <div className="text-xs font-semibold text-ink">4. Arsip NoSQL &amp; Pembaruan Dashboard</div>
+                  <div className="text-xs font-semibold text-ink">4. Arsip NoSQL dan Pembaruan Dashboard</div>
                   <p className="mt-1 text-xs text-ink-muted">
                     Setiap hasil analisis otomatis tersimpan ke koleksi rekaman dan memperbarui profil lokasi 24 jam.
                   </p>

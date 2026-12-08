@@ -142,7 +142,7 @@ export function RecordingsHistoryView({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-sm font-semibold text-ink">
             <Filter className="h-4 w-4 text-accent" />
-            <span>Filter Riwayat Rekaman</span>
+            <span>Saring Riwayat Rekaman</span>
             <span className="font-measure rounded border border-border bg-surface-subtle px-2 py-0.5 text-xs font-medium text-ink-secondary">
               {filteredRecordings.length} / {totalCount} rekaman
             </span>
@@ -154,7 +154,7 @@ export function RecordingsHistoryView({
               onClick={resetFilters}
               className="rounded-md border border-border bg-surface-subtle px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:bg-surface-muted hover:text-ink"
             >
-              Reset Filter
+              Atur Ulang Filter
             </button>
             <button
               type="button"
@@ -247,8 +247,8 @@ export function RecordingsHistoryView({
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-border bg-surface-subtle text-xs font-semibold text-ink-secondary">
-                <th className="px-3 py-3">Waktu &amp; Berkas</th>
-                <th className="px-3 py-3">Lokasi &amp; Zona</th>
+                <th className="px-3 py-3">Waktu dan Berkas</th>
+                <th className="px-3 py-3">Lokasi dan Zona</th>
                 <th className="px-3 py-3">Sumber Suara</th>
                 <th className="px-3 py-3 text-right">Leq / Puncak</th>
                 <th className="px-3 py-3">Status</th>
@@ -266,7 +266,7 @@ export function RecordingsHistoryView({
               ) : filteredRecordings.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="px-4 py-10 text-center text-sm text-ink-muted">
-                    Tidak ada rekaman yang cocok dengan kombinasi filter saat ini.
+                    Belum ada rekaman yang sesuai dengan filter pilihan Anda.
                   </td>
                 </tr>
               ) : (

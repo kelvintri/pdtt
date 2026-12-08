@@ -35,12 +35,12 @@ const SPLIT_TABS: SplitTab[] = [
   {
     key: 'field_eval',
     label: 'Uji Lapangan (60 Klip Nyata)',
-    subtitle: 'Evaluasi domain-shift terhadap rekaman lingkungan Pasar, Terminal, dan Wisata',
+    subtitle: 'Evaluasi pergeseran domain pada rekaman lingkungan Pasar, Terminal, dan Wisata',
   },
   {
     key: 'us8k_val',
     label: 'Validasi (Fold 8)',
-    subtitle: 'Set validasi untuk penalaan hyperparameter dan early stopping',
+    subtitle: 'Himpunan validasi untuk penyetelan hiperparameter dan penghentian dini (early stopping)',
   },
 ];
 
@@ -175,7 +175,7 @@ export function ModelComparisonView() {
   if (error && !metrics) {
     return (
       <div className="rounded-lg border border-bising-border bg-bising-bg p-6">
-        <h2 className="text-base font-bold text-bising">Gagal Memuat Benchmark Model</h2>
+        <h2 className="text-base font-bold text-bising">Gagal Memuat Data Uji Banding Model</h2>
         <p className="mt-1 text-sm text-ink-secondary">{error}</p>
         <button
           type="button"
@@ -197,7 +197,7 @@ export function ModelComparisonView() {
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface px-4 py-3">
         <div>
           <h2 className="text-base font-bold text-ink">
-            Benchmark Model Klasifikasi: Random Forest vs SVM RBF vs 2D-CNN
+            Uji Banding Model Klasifikasi: Random Forest, SVM RBF, dan 2D-CNN
           </h2>
           <p className="text-xs text-ink-muted">{activeTabInfo.subtitle}</p>
         </div>
@@ -228,7 +228,7 @@ export function ModelComparisonView() {
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <div className="flex items-center gap-2 text-sm font-semibold text-ink">
             <Cpu className="h-4 w-4 text-accent" />
-            Matriks Evaluasi Kinerja &amp; Efisiensi Komputasi
+            Matriks Evaluasi Kinerja dan Efisiensi Komputasi
           </div>
           <span className="text-xs text-ink-muted">
             Sumber: <code className="font-measure">/api/v1/models/metrics</code>
@@ -311,7 +311,7 @@ export function ModelComparisonView() {
         <section className="rounded-lg border border-border bg-surface p-4 lg:col-span-6">
           <div className="mb-3 border-b border-border pb-2.5">
             <h3 className="text-sm font-semibold text-ink">
-              Perbandingan Akurasi &amp; Macro F1 (%)
+              Perbandingan Akurasi dan Macro F1 (%)
             </h3>
             <p className="text-xs text-ink-muted">{activeTabInfo.label}</p>
           </div>
@@ -384,7 +384,7 @@ export function ModelComparisonView() {
             </div>
           ) : (
             <div className="flex h-72 items-center justify-center rounded border border-dashed border-border bg-surface-subtle text-xs text-ink-muted">
-              Data F1 per kelas tidak tersedia untuk split ini.
+              Data F1 per kelas belum tersedia pada pembagian data ini.
             </div>
           )}
         </section>
@@ -395,7 +395,7 @@ export function ModelComparisonView() {
         <div className="flex items-center gap-2 border-b border-border px-4 py-3">
           <ShieldAlert className="h-4 w-4 text-threshold" />
           <h3 className="text-sm font-semibold text-ink">
-            Rujukan Baku Tingkat Kebisingan — KepmenLH No. 48 Tahun 1996 (Lampiran I)
+            Rujukan Baku Tingkat Kebisingan: KepmenLH No. 48 Tahun 1996 (Lampiran I)
           </h3>
         </div>
         <div className="overflow-x-auto">

@@ -74,7 +74,7 @@ export function DashboardView({
       setError(
         err instanceof Error
           ? err.message
-          : 'Gagal memuat data dashboard kebisingan dari server API.'
+          : 'Gagal memuat data pemantauan kebisingan dari server. Periksa layanan API lalu coba lagi.'
       );
     } finally {
       setLoading(false);
@@ -101,7 +101,7 @@ export function DashboardView({
           setError(
             err instanceof Error
               ? err.message
-              : 'Gagal memuat data dashboard kebisingan dari server API.'
+              : 'Gagal memuat data pemantauan kebisingan dari server. Periksa layanan API lalu coba lagi.'
           );
           setLoading(false);
         });
@@ -119,7 +119,7 @@ export function DashboardView({
           setError(
             err instanceof Error
               ? err.message
-              : 'Gagal memuat data dashboard kebisingan dari server API.'
+              : 'Gagal memuat data pemantauan kebisingan dari server. Periksa layanan API lalu coba lagi.'
           );
           setLoading(false);
         });
@@ -146,7 +146,7 @@ export function DashboardView({
   if (error && !summary && !detail) {
     return (
       <div className="rounded-lg border border-bising-border bg-bising-bg p-6 text-ink">
-        <h2 className="text-base font-semibold text-bising">Koneksi API Pemantauan Terputus</h2>
+        <h2 className="text-base font-semibold text-bising">Koneksi Server Pemantauan Terputus</h2>
         <p className="mt-1 text-sm text-ink-secondary">{error}</p>
         <button
           type="button"
@@ -224,7 +224,7 @@ export function DashboardView({
         <div className="grid grid-cols-1 divide-y divide-border rounded-lg border border-border bg-surface sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
           <div className="p-4">
             <div className="flex items-center justify-between text-xs font-medium text-ink-muted">
-              <span>Rata-rata &amp; Puncak dB(A)</span>
+              <span>Rata-rata dan Puncak dB(A)</span>
               <Activity className="h-4 w-4 text-accent" />
             </div>
             <div className="font-measure mt-1.5 text-2xl font-bold text-ink">
@@ -297,10 +297,10 @@ export function DashboardView({
             <div className="mb-3 flex flex-wrap items-start justify-between gap-3 border-b border-border pb-3">
               <div className="min-w-0 flex-1">
                 <h3 className="text-sm font-semibold text-ink">
-                  Profil Kebisingan 24 Jam — {loc.location_name}
+                  Profil Kebisingan 24 Jam: {loc.location_name}
                 </h3>
                 <p className="text-xs text-ink-muted">
-                  Kurva tingkat tekanan suara rata-rata (Leq) dan puncak per jam terhadap ambang{' '}
+                  Kurva tingkat tekanan suara rata-rata (Leq) dan puncak per jam dibandingkan ambang{' '}
                   {threshold.toFixed(0)} dB(A)
                 </p>
               </div>
@@ -340,10 +340,10 @@ export function DashboardView({
               <h3 className="text-sm font-semibold text-ink">
                 {detail.recent_alerts.length > 0
                   ? 'Peringatan Kebisingan Melampaui Baku Mutu Terbaru'
-                  : 'Daftar Rekaman Terbaru di Lokasi Ini'}
+                  : 'Daftar Rekaman Terbaru Lokasi Ini'}
               </h3>
               <p className="text-xs text-ink-muted">
-                Bukti rekaman lapangan lengkap dengan putar audio dan inspeksi Mel-Spectrogram
+                Rekaman lapangan lengkap beserta pemutar audio dan pratinjau Mel-Spectrogram
               </p>
             </div>
             <button
@@ -536,7 +536,7 @@ export function DashboardView({
 
         <div className="p-4">
           <div className="flex items-center justify-between text-xs font-medium text-ink-muted">
-            <span>Jam Paling Bising &amp; Sumber Dominan</span>
+            <span>Jam Paling Bising dan Sumber Dominan</span>
             <Clock className="h-4 w-4 text-threshold" />
           </div>
           <div className="font-measure mt-1.5 text-lg font-bold text-ink">
@@ -603,7 +603,7 @@ export function DashboardView({
               Ringkasan Pemantauan Per Lokasi (Klik untuk Detail 24 Jam)
             </h2>
             <p className="text-xs text-ink-muted">
-              Menampilkan jam paling bising, sumber dominan, serta rasio pelampauan KepmenLH tiap lokasi
+              Tabel menampilkan jam paling bising, sumber dominan, dan rasio pelampauan baku mutu tiap lokasi
             </p>
           </div>
           <span className="font-measure text-xs font-medium text-ink-muted">

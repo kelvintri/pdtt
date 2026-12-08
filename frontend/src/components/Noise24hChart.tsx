@@ -71,7 +71,7 @@ function ChartTooltip({ active, payload, thresholdDb }: CustomTooltipProps) {
           </div>
         </div>
       ) : (
-        <p className="text-ink-muted">Belum ada rekaman pada jam ini</p>
+        <p className="text-ink-muted">Belum ada rekaman pada rentang waktu ini</p>
       )}
     </div>
   );

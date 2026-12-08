@@ -42,7 +42,7 @@ export function SpectrogramModal({ recording, onClose }: SpectrogramModalProps) 
       <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
         <div className="min-w-0">
           <h3 className="truncate text-base font-semibold text-ink">
-            Inspeksi Mel-Spectrogram &amp; Bukti Akustik
+            Inspeksi Mel-Spectrogram dan Bukti Akustik
           </h3>
           <p className="truncate text-xs text-ink-muted">
             {recording.filename} · {recording.location_name} · {formatDateTimeID(recording.recorded_at)}
@@ -77,7 +77,7 @@ export function SpectrogramModal({ recording, onClose }: SpectrogramModalProps) 
             </div>
           </div>
           <div>
-            <div className="text-xs text-ink-muted">Zona &amp; Model</div>
+            <div className="text-xs text-ink-muted">Zona dan Model</div>
             <div className="mt-1 flex items-center gap-1.5">
               <ZoneTag zone={recording.zone_type} />
               <span className="rounded border border-border bg-surface px-1.5 py-0.5 font-measure text-[11px] font-medium uppercase text-ink-secondary">

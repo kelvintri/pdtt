@@ -80,9 +80,9 @@ export const ZONE_META: Record<
   },
   terminal: {
     label: 'Terminal',
-    kepmenCategory: 'Perdagangan & Jasa / Angkutan Darat',
+    kepmenCategory: 'Perdagangan dan Jasa (Angkutan Darat)',
     thresholdDb: 70.0,
-    peakHint: 'Puncak kepadatan umumnya 07:00–09:00 & 16:00–19:00 WIB',
+    peakHint: 'Puncak kepadatan umumnya pukul 07:00–09:00 dan 16:00–19:00 WIB',
   },
   kawasan_wisata: {
     label: 'Kawasan Wisata',
@@ -121,12 +121,12 @@ export const MODEL_OPTIONS: Array<{
 export const KEPMENLH_REFERENCE_TABLE = [
   { kawasan: 'Perumahan dan Pemukiman', bakuMutu: 55, keterangan: 'Zona hunian warga' },
   { kawasan: 'Lingkungan Kegiatan (RS, Sekolah, Ibadah)', bakuMutu: 55, keterangan: 'Fasilitas sensitif' },
-  { kawasan: 'Ruang Terbuka Hijau', bakuMutu: 50, keterangan: 'Taman kota & ruang hijau' },
+  { kawasan: 'Ruang Terbuka Hijau', bakuMutu: 50, keterangan: 'Taman kota dan ruang hijau' },
   { kawasan: 'Pemerintahan dan Fasilitas Umum', bakuMutu: 60, keterangan: 'Kantor pelayanan publik' },
   { kawasan: 'Perkantoran dan Perdagangan', bakuMutu: 65, keterangan: 'Koridor perkantoran' },
-  { kawasan: 'Perdagangan dan Jasa (Pasar / Terminal)', bakuMutu: 70, keterangan: 'Zona pantau Pasar & Terminal' },
+  { kawasan: 'Perdagangan dan Jasa (Pasar / Terminal)', bakuMutu: 70, keterangan: 'Zona pantau Pasar dan Terminal' },
   { kawasan: 'Rekreasi (Kawasan Wisata)', bakuMutu: 70, keterangan: 'Zona pantau Kawasan Wisata' },
-  { kawasan: 'Industri / Pelabuhan Laut', bakuMutu: 70, keterangan: 'Kawasan industri & pelabuhan' },
+  { kawasan: 'Industri / Pelabuhan Laut', bakuMutu: 70, keterangan: 'Kawasan industri dan pelabuhan' },
 ];
 
 export function getSoundClassLabel(key: string | null | undefined): string {

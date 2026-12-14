@@ -91,7 +91,7 @@ const VIEW_TITLES: Record<NavTab, { title: string; subtitle: string }> = {
   },
   'how-it-works': {
     title: 'Cara Kerja Sistem SiBising Kota',
-    subtitle: 'Penjelasan menyeluruh arsitektur web, pengolahan audio tidak terstruktur, AI, dan NoSQL',
+    subtitle: 'Ringkasan arsitektur, pelatihan UrbanSound8K, alur audio, dan NoSQL',
   },
 };
 

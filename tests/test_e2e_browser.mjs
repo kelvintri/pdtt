@@ -220,6 +220,15 @@ async function main() {
     await page.getByRole("button", { name: /Perbandingan Model/i }).click();
     await page.waitForTimeout(600);
 
+    const modelsEvidence = page.locator('[data-testid="training-evidence-section"]');
+    await modelsEvidence.waitFor({ state: "visible", timeout: 10000 });
+    await page.locator('[data-testid="cm-model-svm"]').click();
+    await page.locator('[data-testid="cm-split-field"]').click();
+    const modelsEvidenceText = await modelsEvidence.innerText();
+    assert.ok(modelsEvidenceText.includes("58.33%"), "Expected 58.33% SVM field eval accuracy after toggle");
+    assert.ok(modelsEvidenceText.includes("RTX 4050"), "Expected RTX 4050 GPU proof");
+    assert.ok(modelsEvidenceText.includes("FA401UU"), "Expected FA401UU laptop model proof");
+
     const headerHowItWorksBtn = page.locator('[data-testid="header-how-it-works-btn"]');
     await headerHowItWorksBtn.waitFor({ state: "visible", timeout: 10000 });
     assert.ok(
@@ -241,6 +250,10 @@ async function main() {
     assert.ok(
       submenuText.includes("Learning UrbanSound8K"),
       "Expected Learning UrbanSound8K item in How It Works submenu"
+    );
+    assert.ok(
+      submenuText.includes("Bukti Training & Laptop"),
+      "Expected Bukti Training & Laptop item in How It Works submenu"
     );
 
     const animRoot = page.locator('[data-testid="model-training-animation"]');
@@ -269,6 +282,15 @@ async function main() {
     assert.ok(us8kText.includes("UrbanSound8K"), "Expected UrbanSound8K in US8K learning section");
     assert.ok(us8kText.includes("SpecAugment"), "Expected SpecAugment in US8K learning section");
     assert.ok(us8kText.includes("70,00%"), "Expected 70,00% field accuracy in US8K learning section");
+
+    const evidenceSection = page.locator('[data-testid="training-evidence-section"]');
+    await evidenceSection.waitFor({ state: "visible", timeout: 10000 });
+    const evidenceText = await evidenceSection.innerText();
+    assert.ok(evidenceText.includes("RTX 4050"), "Expected RTX 4050 in training evidence section");
+    assert.ok(evidenceText.includes("Ryzen 7 8845HS"), "Expected Ryzen 7 8845HS in training evidence section");
+    assert.ok(evidenceText.includes("91d90f4b4e00b68b"), "Expected SHA-256 prefix for cnn_melspec.pt");
+    assert.ok(evidenceText.includes("662"), "Expected 662 unique fsID in training evidence section");
+    assert.ok(evidenceText.includes("5.355"), "Expected 5.355 clips in training evidence section");
 
     const layerPanel = page.locator('[data-testid="layer-breakdown-panel"]');
     await layerPanel.waitFor({ timeout: 10000 });

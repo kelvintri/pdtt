@@ -12,6 +12,7 @@ import {
   Workflow,
 } from 'lucide-react';
 import { ModelTrainingAnimation } from './ModelTrainingAnimation';
+import { TrainingEvidenceSection } from './TrainingEvidenceSection';
 
 interface HowItWorksViewProps {
   onNavigateAnalyze: () => void;
@@ -51,6 +52,7 @@ const SUBMENU_CHAPTERS: Array<{ id: string; label: string }> = [
   { id: 'sec-lapisan', label: 'Alur Lapisan' },
   { id: 'sec-animasi', label: 'Animasi Model' },
   { id: 'sec-learning', label: 'Learning UrbanSound8K' },
+  { id: 'sec-bukti', label: 'Bukti Training & Laptop' },
   { id: 'sec-diagram', label: 'Diagram Archify' },
   { id: 'sec-pipeline', label: '6 Tahap Audio' },
   { id: 'sec-api-nosql', label: 'API & NoSQL' },
@@ -692,6 +694,11 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
           SVM-RBF unggul pada uji standar US8K (87,37%), tetapi <strong className="text-ink">2D-CNN</strong> paling unggul saat menghadapi rekaman lapangan nyata (70,00% vs 58,33%), tercepat (8,37 ms), dan terkecil (1,63 MB).
         </p>
       </section>
+
+      {/* 2B. Bukti Training UrbanSound8K & Spesifikasi Laptop */}
+      <div id="sec-bukti" className="scroll-mt-32">
+        <TrainingEvidenceSection />
+      </div>
 
       {/* 3. Eksplorator Diagram Interaktif Archify */}
       <section

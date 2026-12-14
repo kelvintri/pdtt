@@ -17,6 +17,7 @@ import {
   SOUND_CLASS_ORDER,
 } from '../lib/constants';
 import type { ModelComparisonItem, ModelEvalBlock, ModelsMetricsResponse } from '../types/api';
+import { TrainingEvidenceSection } from './TrainingEvidenceSection';
 
 type SplitKey = 'us8k_test' | 'field_eval' | 'us8k_val';
 
@@ -413,6 +414,9 @@ export function ModelComparisonView() {
           )}
         </section>
       </div>
+
+      {/* Real UrbanSound8K Training Proof & Laptop Hardware Specs */}
+      <TrainingEvidenceSection />
 
       {/* Statutory Reference: KepmenLH 48/1996 */}
       <section className="overflow-hidden rounded border border-border bg-surface">

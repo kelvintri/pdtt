@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d3e5b5b9-ba73-4d4e-9cae-c245e247488b",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\Project\\pdtt\\docs\\archify\\sibising-explainer.archify.md",
+  "output": "D:\\Project\\pdtt\\frontend\\public\\archify\\sibising-explainer.html",
+  "specification": {
+    "sha256": "12ca0ab29bef555f252c0b0165247eb30806c1b27b6099665261dc042e93a35a",
+    "bytes": 8604
+  },
+  "artifact": {
+    "sha256": "95ad5088ca0c931d060a0c88ce5d4262998c4d2c160e3ceacaad4cb691e99f4a",
+    "bytes": 865865
+  },
+  "explainer": {
+    "preparedSha256": "399c16d510a676bfdb36b8b17d0bc134a2df3cbbc7e961e94146a13b91a557e4",
+    "dependencies": [
+      {
+        "kind": "repository",
+        "id": "features-py",
+        "path": "ml/features.py",
+        "revision": "5566ee03ec8b36f8c5c8bf84644ca6342bccac50",
+        "sha256": "887df5ea4e2573f00eab22ee5dc5829a7c2fecba6738d9e8c13209f74300e861",
+        "bytes": 13000
+      },
+      {
+        "kind": "repository",
+        "id": "metrics-json",
+        "path": "reports/metrics/model_comparison.json",
+        "revision": "5566ee03ec8b36f8c5c8bf84644ca6342bccac50",
+        "sha256": "0364d4d9b3bcd938b08c36b621aff604f1b09c8cc873aa89fbf1e715c8916bd4",
+        "bytes": 55903
+      },
+      {
+        "kind": "repository",
+        "id": "cnn-py",
+        "path": "ml/train_cnn.py",
+        "revision": "5566ee03ec8b36f8c5c8bf84644ca6342bccac50",
+        "sha256": "3ec96de0473a11295e8de62aa19933a594262f96fc4cbd3a73449cfc2c3def08",
+        "bytes": 15685
+      },
+      {
+        "kind": "repository",
+        "id": "routes-py",
+        "path": "backend/app/routes.py",
+        "revision": "5566ee03ec8b36f8c5c8bf84644ca6342bccac50",
+        "sha256": "40df1bbba6582323f4c86fb3c5f776bb4efbbe4853c5f3777fbc0b99115484cb",
+        "bytes": 21094
+      },
+      {
+        "kind": "repository",
+        "id": "db-py",
+        "path": "backend/app/db.py",
+        "revision": "5566ee03ec8b36f8c5c8bf84644ca6342bccac50",
+        "sha256": "7644c163c4019f1f978ba3133a968dfa7540ea0f5bd2f24a03d29f66b5410d4b",
+        "bytes": 23937
+      },
+      {
+        "kind": "repository",
+        "id": "nginx-conf",
+        "path": "frontend/nginx.conf",
+        "revision": "5566ee03ec8b36f8c5c8bf84644ca6342bccac50",
+        "sha256": "6582898d6c0dbcf80e5f61d0223946ec8ec3b97627c1661816434f41d098bb67",
+        "bytes": 1298
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "analyze-flow",
+        "inline": true,
+        "sha256": "6cdfb1584a17a1fb9cf8247e4ba79f7f9b6d79dca69c98364111aaf42d6a9fc1",
+        "bytes": 1577
+      }
+    ]
+  }
+}

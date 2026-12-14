@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Alur Permintaan POST /api/v1/analyze",
+    "locale": "en",
+    "output": "frontend/public/archify/02-alur-analisis-sequence.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "repository": {
+      "url": "https://github.com/kelvintri/pdtt",
+      "provider": "github",
+      "revision": "5566ee03ec8b36f8c5c8bf84644ca6342bccac50"
+    }
+  },
+  "participants": [
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "React UI",
+      "sublabel": "UploadAnalyzeView",
+      "sources": [
+        { "path": "frontend/src/lib/api.ts", "line": 51, "end_line": 73, "label": "Fetch client" }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "FastAPI",
+      "sublabel": "routes.py",
+      "sources": [
+        { "path": "backend/app/routes.py", "line": 185, "end_line": 270, "label": "analyze_audio" }
+      ]
+    },
+    {
+      "id": "dsp",
+      "type": "backend",
+      "label": "Audio & DSP",
+      "sublabel": "audio_utils + features",
+      "sources": [
+        { "path": "ml/features.py", "line": 227, "end_line": 325, "label": "Sliding + Leq dB(A)" }
+      ]
+    },
+    {
+      "id": "ml",
+      "type": "backend",
+      "label": "Model AI",
+      "sublabel": "CNN / SVM / RF",
+      "sources": [
+        { "path": "backend/app/inference.py", "line": 97, "end_line": 174, "label": "predict()" }
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "MongoDB",
+      "sublabel": "recordings + files",
+      "sources": [
+        { "path": "backend/app/routes.py", "line": 285, "end_line": 307, "label": "Insert recording" }
+      ]
+    }
+  ],
+  "segments": [
+    { "from": 150, "to": 255, "label": "1. Unggah & Validasi Audio" },
+    { "from": 270, "to": 415, "label": "2. Ekstraksi Fitur, dB(A), & Klasifikasi" },
+    { "from": 430, "to": 540, "label": "3. Persistensi & Respons" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "ui", "to": "api", "y": 175, "label": "POST /api/v1/analyze", "variant": "emphasis", "note": "Kirim file audio, location_id, zone_type, recorded_at, model_type" },
+    { "id": "m2", "from": "api", "to": "dsp", "y": 235, "label": "save_uploaded_audio()", "variant": "default" },
+    { "id": "m3", "from": "dsp", "to": "api", "y": 265, "label": "waveform mono 22.050 Hz", "variant": "return" },
+    { "id": "m4", "from": "api", "to": "dsp", "y": 295, "label": "estimate_noise_level()", "variant": "security", "note": "Filter A-weighting IEC 61672-1 + banding ambang 70.0 dB(A)" },
+    { "id": "m5", "from": "dsp", "to": "ml", "y": 355, "label": "batch Mel (N,128,173) / MFCC (N,244)", "variant": "emphasis" },
+    { "id": "m6", "from": "ml", "to": "api", "y": 395, "label": "kelas dominan + probabilitas 6 kelas", "variant": "return" },
+    { "id": "m7", "from": "api", "to": "dsp", "y": 435, "label": "render_spectrogram_png()", "variant": "dashed" },
+    { "id": "m8", "from": "api", "to": "db", "y": 470, "label": "recordings.insert_one(doc)", "variant": "emphasis" },
+    { "id": "m9", "from": "db", "to": "api", "y": 500, "label": "OK + recording_id", "variant": "return" },
+    { "id": "m10", "from": "api", "to": "ui", "y": 530, "label": "200 RecordingDetail JSON", "variant": "return" }
+  ],
+  "activations": [
+    { "participant": "api", "from": 175, "to": 532, "type": "backend" },
+    { "participant": "dsp", "from": 235, "to": 358, "type": "backend" },
+    { "participant": "ml", "from": 355, "to": 398, "type": "backend" },
+    { "participant": "db", "from": 470, "to": 502, "type": "database" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Penanganan Durasi Bebas",
+      "items": [
+        "Klip di bawah 4,0 detik dipad dengan nol; klip lebih panjang dipecah dengan jendela geser 4,0 detik (hop 1,0 detik).",
+        "Probabilitas seluruh jendela dirata-ratakan sehingga prediksi stabil di klip lapangan 5 detik."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Evaluasi Baku Mutu Otomatis",
+      "items": [
+        "Filter IIR IEC 61672-1 menghitung Leq dB(A) dan puncak dB(A) secara deterministik.",
+        "Status ditetapkan BISING jika db_spl_avg melebihi ambang 70,0 dB(A) pada KepmenLH No. 48/1996."
+      ]
+    }
+  ]
+}

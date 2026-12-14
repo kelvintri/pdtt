@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Project\\pdtt\\docs\\archify\\sibising-explainer.archify.md",
+    "sha256": "12ca0ab29bef555f252c0b0165247eb30806c1b27b6099665261dc042e93a35a",
+    "bytes": 8604
+  },
+  "artifact": {
+    "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\sibising-explainer.html",
+    "sha256": "95ad5088ca0c931d060a0c88ce5d4262998c4d2c160e3ceacaad4cb691e99f4a",
+    "bytes": 865865
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\sibising-explainer.finalize.json",
+    "summaryReceipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\sibising-explainer.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-14T04:54:02.615Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3884,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}

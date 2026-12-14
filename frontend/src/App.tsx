@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   Activity,
   BarChart3,
+  BookOpen,
   Cpu,
   History,
   MapPin,
@@ -12,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { DashboardView } from './components/DashboardView';
+import { HowItWorksView } from './components/HowItWorksView';
 import { ModelComparisonView } from './components/ModelComparisonView';
 import { RecordingsHistoryView } from './components/RecordingsHistoryView';
 import { SpectrogramModal } from './components/SpectrogramModal';
@@ -19,7 +21,7 @@ import { UploadAnalyzeView } from './components/UploadAnalyzeView';
 import { fetchHealth } from './lib/api';
 import type { HealthResponse, RecordingItem } from './types/api';
 
-type NavTab = 'dashboard' | 'upload' | 'recordings' | 'models';
+type NavTab = 'dashboard' | 'upload' | 'recordings' | 'models' | 'how-it-works';
 
 const NAV_ITEMS: Array<{
   id: NavTab;
@@ -51,6 +53,12 @@ const NAV_ITEMS: Array<{
     description: 'Uji banding RF, SVM, dan CNN',
     icon: Cpu,
   },
+  {
+    id: 'how-it-works',
+    label: 'Cara Kerja Sistem',
+    description: 'Arsitektur, alur AI, dan NoSQL',
+    icon: BookOpen,
+  },
 ];
 
 const VIEW_TITLES: Record<NavTab, { title: string; subtitle: string }> = {
@@ -69,6 +77,10 @@ const VIEW_TITLES: Record<NavTab, { title: string; subtitle: string }> = {
   models: {
     title: 'Evaluasi dan Perbandingan Model Klasifikasi',
     subtitle: 'Perbandingan performa Random Forest, SVM RBF, dan 2D-CNN Mel-Spectrogram',
+  },
+  'how-it-works': {
+    title: 'Cara Kerja Sistem SiBising Kota',
+    subtitle: 'Penjelasan menyeluruh arsitektur web, pengolahan audio tidak terstruktur, AI, dan NoSQL',
   },
 };
 
@@ -304,6 +316,13 @@ export function App() {
           )}
 
           {activeTab === 'models' && <ModelComparisonView />}
+
+          {activeTab === 'how-it-works' && (
+            <HowItWorksView
+              onNavigateAnalyze={() => handleSelectNav('upload')}
+              onNavigateModels={() => handleSelectNav('models')}
+            />
+          )}
         </main>
       </div>
 

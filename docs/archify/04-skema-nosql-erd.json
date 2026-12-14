@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Desain 3 Koleksi Basis Data NoSQL MongoDB (SiBising Kota)",
+    "locale": "en",
+    "output": "frontend/public/archify/04-skema-nosql-erd.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "repository": {
+      "url": "https://github.com/kelvintri/pdtt",
+      "provider": "github",
+      "revision": "5566ee03ec8b36f8c5c8bf84644ca6342bccac50"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 72,
+    "gapY": 40
+  },
+  "entities": [
+    {
+      "id": "locations",
+      "label": "locations",
+      "sublabel": "6 titik pantau awal",
+      "tag": "master lokasi",
+      "row": 0,
+      "col": 0,
+      "sources": [
+        { "path": "backend/app/db.py", "line": 28, "end_line": 95, "label": "Default locations" }
+      ],
+      "attributes": [
+        { "name": "location_id", "type": "string", "key": ["pk", "uk"] },
+        { "name": "location_name", "type": "string" },
+        { "name": "zone_type", "type": "string" },
+        { "name": "zone_label_id", "type": "string" },
+        { "name": "kepmenlh_category", "type": "string" },
+        { "name": "noise_threshold_db", "type": "double" },
+        { "name": "latitude", "type": "double?" },
+        { "name": "longitude", "type": "double?" },
+        { "name": "created_at", "type": "iso8601" }
+      ]
+    },
+    {
+      "id": "recordings",
+      "label": "recordings",
+      "sublabel": "60+ dokumen analisis",
+      "tag": "data akustik",
+      "row": 0,
+      "col": 1,
+      "sources": [
+        { "path": "backend/app/routes.py", "line": 285, "end_line": 307, "label": "Skema dokumen" },
+        { "path": "backend/app/db.py", "line": 433, "end_line": 543, "label": "Agregasi 24 jam" }
+      ],
+      "attributes": [
+        { "name": "recording_id", "type": "string", "key": ["pk", "uk"] },
+        { "name": "location_id", "type": "string", "key": "fk", "references": "locations.location_id" },
+        { "name": "model_type", "type": "string", "key": "fk", "references": "model_evaluations.model_name" },
+        { "name": "zone_type", "type": "string" },
+        { "name": "recorded_at", "type": "iso8601" },
+        { "name": "recorded_hour", "type": "int(0..23)" },
+        { "name": "predicted_class", "type": "string" },
+        { "name": "predicted_label_id", "type": "string" },
+        { "name": "confidence", "type": "double" },
+        { "name": "probabilities", "type": "object{6}" },
+        { "name": "db_spl_avg", "type": "double" },
+        { "name": "db_spl_peak", "type": "double" },
+        { "name": "noise_threshold_db", "type": "double" },
+        { "name": "status", "type": "normal|bising" },
+        { "name": "audio_url", "type": "string" },
+        { "name": "spectrogram_url", "type": "string" },
+        { "name": "source_type", "type": "field_seed|upload" }
+      ]
+    },
+    {
+      "id": "model_evaluations",
+      "label": "model_evaluations",
+      "sublabel": "RF, SVM, CNN, summary",
+      "tag": "benchmark AI",
+      "row": 0,
+      "col": 2,
+      "sources": [
+        { "path": "backend/app/db.py", "line": 360, "end_line": 400, "label": "Sync metrics" }
+      ],
+      "attributes": [
+        { "name": "model_name", "type": "string", "key": ["pk", "uk"] },
+        { "name": "display_name", "type": "string" },
+        { "name": "val_metrics", "type": "object" },
+        { "name": "test_metrics", "type": "object" },
+        { "name": "field_metrics", "type": "object" },
+        { "name": "avg_inference_ms", "type": "double" },
+        { "name": "model_size_mb", "type": "double" },
+        { "name": "updated_at", "type": "iso8601" }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rec_to_loc",
+      "from": "recordings",
+      "to": "locations",
+      "label": "dipantau di",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "rec_to_model",
+      "from": "recordings",
+      "to": "model_evaluations",
+      "label": "diklasifikasi oleh",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Mengapa NoSQL Dokumen Cocok?",
+      "items": [
+        "Setiap rekaman audio memiliki objek probabilitas 6 kelas bersarang (probabilities) dan metadata waktu-lokasi dalam satu dokumen.",
+        "Desain ini meniadakan JOIN berlapis sehingga kueri riwayat dan dasbor berjalan langsung pada satu koleksi recordings."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Pipeline Agregasi Dasbor",
+      "items": [
+        "aggregate_peak_hour() mengelompokkan recordings berdasarkan recorded_hour ($avg db_spl_avg) untuk menemukan Jam Paling Bising.",
+        "aggregate_source_breakdown() menghitung jumlah per predicted_class untuk menentukan Sumber Dominan di tiap lokasi."
+      ]
+    }
+  ]
+}

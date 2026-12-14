@@ -1,0 +1,605 @@
+import { useState } from 'react';
+import {
+  Activity,
+  ArrowRight,
+  Cpu,
+  Database,
+  ExternalLink,
+  FileAudio,
+  Layers,
+  ShieldCheck,
+  Workflow,
+} from 'lucide-react';
+
+interface HowItWorksViewProps {
+  onNavigateAnalyze: () => void;
+  onNavigateModels: () => void;
+}
+
+interface ArchifyDiagramSpec {
+  id: string;
+  label: string;
+  title: string;
+  src: string;
+  summary: string;
+  focusPoints: string[];
+}
+
+interface PipelineStageSpec {
+  id: string;
+  stepNumber: string;
+  shortLabel: string;
+  title: string;
+  inputText: string;
+  processText: string;
+  formulaOrParams: string;
+  outputText: string;
+  sourceFiles: string;
+  rationale: string;
+}
+
+const ARCHIFY_DIAGRAMS: ArchifyDiagramSpec[] = [
+  {
+    id: 'arch',
+    label: 'Arsitektur Sistem',
+    title: 'Diagram Arsitektur Sistem SiBising Kota',
+    src: '/archify/01-arsitektur.html',
+    summary:
+      'Memperlihatkan jalur menyeluruh dari peramban operator melalui Nginx Proxy ke FastAPI, modul DSP dan model AI, hingga MongoDB dan penyimpanan berkas.',
+    focusPoints: [
+      'Nginx di port 80 menyatukan React SPA dan jalur /api/v1 sehingga bebas kendala CORS saat dideploy.',
+      'FastAPI memuat model 2D-CNN, SVM-RBF, dan Random Forest langsung di memori saat startup.',
+      'Basis data MongoDB 7 di produksi otomatis memakai fallback mongomock JSON saat berjalan lokal.',
+    ],
+  },
+  {
+    id: 'seq',
+    label: 'Alur Analisis Audio',
+    title: 'Diagram Urutan Analisis POST /api/v1/analyze',
+    src: '/archify/02-alur-analisis-sequence.html',
+    summary:
+      'Melacak urutan eksekusi satu permintaan unggah audio dari pengiriman FormData hingga citra spektrogram dan status kebisingan tersimpan.',
+    focusPoints: [
+      'Audio non-WAV dikonversi lewat FFmpeg dan disampling ulang ke mono 22.050 Hz.',
+      'Estimasi Leq dB(A) dan klasifikasi AI jendela geser dijalankan pada sinyal yang sama sebelum disimpan.',
+      'Dokumen hasil serta URL pemutar audio dan spektrogram dikembalikan dalam satu respons JSON.',
+    ],
+  },
+  {
+    id: 'df',
+    label: 'Pipeline Audio dan AI',
+    title: 'Diagram Aliran Data Pelatihan dan Inferensi Audio',
+    src: '/archify/03-pipeline-ml-dataflow.html',
+    summary:
+      'Menunjukkan cabang pengolahan data tidak terstruktur dari korpus UrbanSound8K dan 60 klip lapangan menuju fitur MFCC 244 dimensi, Mel-Spectrogram, dan dB(A).',
+    focusPoints: [
+      'Partisi UrbanSound8K mengisolasi fold 1 sampai 7 (latih), 8 (validasi), dan 9 sampai 10 (uji) dengan nol tumpang tindih fsID.',
+      'Klasik (RF dan SVM-RBF) membaca ringkasan MFCC 244 dimensi, sedangkan 2D-CNN membaca tensor 128 x 173.',
+      '2D-CNN dipilih sebagai model aktif karena meraih akurasi uji lapangan tertinggi (70,00%) dalam 8,37 ms.',
+    ],
+  },
+  {
+    id: 'erd',
+    label: 'Skema NoSQL MongoDB',
+    title: 'Diagram Entitas 3 Koleksi NoSQL MongoDB',
+    src: '/archify/04-skema-nosql-erd.html',
+    summary:
+      'Menggambarkan struktur dokumen pada koleksi locations, recordings, dan model_evaluations beserta relasi dan agregasi dasbor.',
+    focusPoints: [
+      'Setiap dokumen recordings menyimpan vektor probabilitas 6 kelas bersarang tanpa perlu JOIN multi-tabel.',
+      'Indeks pada location_id, zone_type, status, dan recorded_hour mempercepat kueri filter serta profil 24 jam.',
+      'Pipeline agregasi menghitung jam paling bising ($avg db_spl_avg) dan sumber dominan ($sum per kelas).',
+    ],
+  },
+  {
+    id: 'exp',
+    label: 'Ringkasan Satu Halaman',
+    title: 'Halaman Penjelasan Menyeluruh SiBising Kota',
+    src: '/archify/sibising-explainer.html',
+    summary:
+      'Menyajikan kesimpulan utama, grafik perbandingan akurasi US8K terhadap uji lapangan, cuplikan kode terverifikasi, serta daftar uji demonstrasi.',
+    focusPoints: [
+      'Memuat grafik perbandingan akurasi intradomain (SVM 87,37%) vs pergeseran domain lapangan (2D-CNN 70,00%).',
+      'Menampilkan cuplikan kode langsung dari repositori GitHub commit 5566ee0 pada ml/features.py.',
+      'Menyediakan ringkasan temuan 6 lokasi pantau serta daftar periksa demonstrasi aplikasi.',
+    ],
+  },
+];
+
+const PIPELINE_STAGES: PipelineStageSpec[] = [
+  {
+    id: 'ingest',
+    stepNumber: '01',
+    shortLabel: 'Unggah & Dekode',
+    title: 'Penerimaan Berkas dan Standardisasi Sinyal',
+    inputText: 'Rekaman audio .wav, .mp3, .ogg, .m4a, atau .webm (maksimal 50 MB) beserta location_id, zone_type, dan recorded_at.',
+    processText:
+      'Validasi ekstensi serta ukuran berkas di FastAPI, lalu dekode melalui soundfile/librosa atau FFmpeg agar seluruh audio seragam menjadi sinyal floating-point mono berfrekuensi cuplik 22.050 Hz.',
+    formulaOrParams: 'sr = 22.050 Hz · kanal = mono (1) · batas = 50 MB · validasi ISO-8601 recorded_at',
+    outputText: 'Array gelombang 1D float32 ternormalisasi serta salinan WAV kanonik pada volume backend/uploads/audio/.',
+    sourceFiles: 'backend/app/routes.py · backend/app/audio_utils.py · ml/features.py (load_audio)',
+    rationale:
+      'Rekaman ponsel dan korpus publik memiliki format serta laju cuplik beragam. Standardisasi di awal memastikan ekstraksi fitur dan bobot filter digital tetap identik di pelatihan maupun produksi.',
+  },
+  {
+    id: 'windowing',
+    stepNumber: '02',
+    shortLabel: 'Jendela Geser',
+    title: 'Segmentasi Jendela Geser Berdurasi Tetap',
+    inputText: 'Sinyal audio mono 22.050 Hz dengan panjang durasi sembarang (misalnya 2 detik, 5 detik, atau lebih panjang).',
+    processText:
+      'Klip berdurasi di bawah 4,0 detik diberi bantalan nol di sisi kanan (right zero-padding). Klip di atas 4,0 detik dipotong memakai jendela geser 4,0 detik dengan langkah geser 1,0 detik, ditambah satu jendela ekor apabila sisa audio minimal 0,25 detik.',
+    formulaOrParams: 'WINDOW_SEC = 4,0 s (88.200 sampel) · SLIDING_HOP = 1,0 s (22.050 sampel) · min_tail = 0,25 s',
+    outputText: 'Kumpulan N segmen gelombang berukuran seragam (N, 88.200) siap diekstraksi paralel.',
+    sourceFiles: 'ml/config.py · ml/features.py (pad_or_trim_window, split_into_windows)',
+    rationale:
+      'UrbanSound8K berdurasi paling panjang 4 detik, sedangkan rekaman lapangan ponsel berdurasi 5 detik atau lebih. Jendela geser merata-ratakan skor prediksi sehingga bunyi sesaat di bagian akhir klip tetap tertangkap.',
+  },
+  {
+    id: 'dba',
+    stepNumber: '03',
+    shortLabel: 'Estimasi dB(A)',
+    title: 'Filter Pembobotan-A IEC 61672-1 dan Evaluasi Baku Mutu',
+    inputText: 'Gelombang penuh audio mono 22.050 Hz dan ambang zona dari koleksi locations.',
+    processText:
+      'Sinyal dilewatkan melalui filter digital IIR Second-Order Sections (SOS) pembobotan-A IEC 61672-1 yang dinormalisasi tepat 0,0 dB pada frekuensi 1.000 Hz. Energi tiap frame dihitung menjadi Leq dB(A) dan puncak dB(A), lalu dibandingkan dengan batas 70,0 dB(A) KepmenLH No. 48 Tahun 1996.',
+    formulaOrParams: 'Leq = 10·log10(mean(10^(dB_frame/10))) · offset = 94,0 dB · status = "bising" jika Leq > 70,0 dB(A)',
+    outputText: 'Nilai db_spl_avg, db_spl_peak, exceedance_db, serta status normal atau bising.',
+    sourceFiles: 'ml/features.py (design_a_weighting_sos, estimate_noise_level) · ml/config.py',
+    rationale:
+      'Telinga manusia kurang peka terhadap frekuensi sangat rendah. Pembobotan-A meniru respons pendengaran manusia sebelum menilai kepatuhan kawasan Pasar, Terminal, dan Kawasan Wisata.',
+  },
+  {
+    id: 'features',
+    stepNumber: '04',
+    shortLabel: 'Ekstraksi Fitur',
+    title: 'Ekstraksi MFCC 244 Dimensi dan Mel-Spectrogram',
+    inputText: 'Batch N segmen gelombang 4,0 detik (N, 88.200) pada laju cuplik 22.050 Hz.',
+    processText:
+      'Jalur klasik menghitung 40 koefisien MFCC beserta turunan delta dan delta-2 (mean dan std = 240 fitur) plus 4 deskriptor spektral (centroid, rolloff, ZCR, RMS) menjadi vektor 244 dimensi. Jalur deep learning menghitung log-power Mel-Spectrogram 128 pita frekuensi menjadi matriks (128, 173).',
+    formulaOrParams: 'n_fft = 2048 · hop = 512 · n_mfcc = 40 (244 fitur) · n_mels = 128 (20..8000 Hz, 128 x 173)',
+    outputText: 'Matriks fitur klasik (N, 244) dan tensor spektrogram (N, 128, 173) beserta berkas PNG visualisasi.',
+    sourceFiles: 'ml/features.py (extract_mfcc_features, extract_mel_spectrogram) · backend/app/audio_utils.py',
+    rationale:
+      'Membandingkan fitur ringkasan statistik (MFCC) melawan representasi citra waktu-frekuensi penuh (Mel-Spectrogram) merupakan inti analitik Kasus 6.',
+  },
+  {
+    id: 'inference',
+    stepNumber: '05',
+    shortLabel: 'Klasifikasi AI',
+    title: 'Inferensi Model 2D-CNN, SVM-RBF, dan Random Forest',
+    inputText: 'Batch fitur (N, 128, 173) untuk 2D-CNN atau (N, 244) untuk SVM-RBF dan Random Forest.',
+    processText:
+      'Model memprediksi probabilitas softmax 6 kelas pada tiap jendela, lalu menghitung rata-rata probabilitas lintas jendela. Kelas dengan skor tertinggi ditetapkan sebagai sumber suara dominan dan tingkat keyakinan (confidence).',
+    formulaOrParams: 'UrbanNoiseCNN (32-64-128-256) · Field Acc 70,00% · Latensi 8,37 ms · Ukuran 1,63 MB',
+    outputText: 'Label kelas (car_horn, siren, engine_idling, street_music, jackhammer, children_playing) dan peta probabilitas.',
+    sourceFiles: 'ml/train_cnn.py · ml/train_classical.py · backend/app/inference.py',
+    rationale:
+      'Meskipun SVM unggul di uji UrbanSound8K (87,37%), 2D-CNN lebih tahan terhadap pergeseran domain audio lapangan nyata (70,00% vs 58,33%) sekaligus tercepat.',
+  },
+  {
+    id: 'nosql',
+    stepNumber: '06',
+    shortLabel: 'NoSQL & Dasbor',
+    title: 'Penyimpanan Dokumen NoSQL dan Agregasi 24 Jam',
+    inputText: 'Metadata lokasi, stempel waktu (recorded_hour), skor klasifikasi 6 kelas, nilai dB(A), dan URL aset.',
+    processText:
+      'FastAPI menyimpan seluruh hasil ke koleksi MongoDB recordings. Saat dasbor dibuka, pipeline agregasi MongoDB ($match, $group, $sort) menghitung kurva kebisingan per jam (00:00 sampai 23:00), jam paling bising, serta sumber suara dominan per lokasi.',
+    formulaOrParams: '$group _id: "$recorded_hour" ($avg db_spl_avg) · $group _id: "$predicted_class" ($sum 1)',
+    outputText: 'Ringkasan kota, kartu lokasi, grafik 24 jam, dan riwayat rekaman interaktif di antarmuka web.',
+    sourceFiles: 'backend/app/db.py (aggregate_peak_hour, aggregate_source_breakdown) · backend/app/routes.py',
+    rationale:
+      'Struktur dokumen NoSQL menampung objek probabilitas dan metadata waktu yang fleksibel tanpa JOIN rumit, sehingga kueri analitik dasbor tetap ringkas.',
+  },
+];
+
+const API_ENDPOINTS: Array<{ method: string; path: string; purpose: string }> = [
+  {
+    method: 'POST',
+    path: '/api/v1/analyze',
+    purpose: 'Unggah audio + lokasi + waktu, jalankan dB(A) + AI, simpan ke recordings',
+  },
+  {
+    method: 'GET',
+    path: '/api/v1/dashboard/summary',
+    purpose: 'KPI kota, kartu per lokasi (jam paling bising & sumber dominan), kurva 24 jam',
+  },
+  {
+    method: 'GET',
+    path: '/api/v1/dashboard/location/{id}',
+    purpose: 'Profil detail satu lokasi beserta daftar kejadian status bising terbaru',
+  },
+  {
+    method: 'GET',
+    path: '/api/v1/recordings',
+    purpose: 'Daftar arsip rekaman dengan filter lokasi, zona, status, dan kelas suara',
+  },
+  {
+    method: 'GET',
+    path: '/api/v1/recordings/{id}/spectrogram',
+    purpose: 'Mengambil citra PNG Mel-Spectrogram hasil ekstraksi rekaman',
+  },
+  {
+    method: 'GET',
+    path: '/api/v1/models/metrics',
+    purpose: 'Metrik tolok ukur RF, SVM-RBF, dan 2D-CNN pada Val, Test US8K, dan Lapangan',
+  },
+  {
+    method: 'GET / POST',
+    path: '/api/v1/locations',
+    purpose: 'Membaca atau mendaftarkan titik pemantauan baru beserta baku mutu zona',
+  },
+  {
+    method: 'GET',
+    path: '/api/v1/health',
+    purpose: 'Status backend NoSQL (mongodb atau mongomock), model siap pakai, dan jumlah dokumen',
+  },
+];
+
+const NOSQL_COLLECTIONS = [
+  {
+    name: 'locations',
+    countNote: '6 lokasi awal (Pasar, Terminal, Wisata)',
+    fields: ['location_id (PK/unik)', 'location_name', 'zone_type', 'noise_threshold_db (70.0)', 'kepmenlh_category'],
+    role: 'Menyimpan referensi zona pemantauan dan ambang batas baku mutu KepmenLH per lokasi.',
+  },
+  {
+    name: 'recordings',
+    countNote: '60 rekaman awal + unggahan baru',
+    fields: [
+      'recording_id (PK/unik)',
+      'location_id + recorded_hour',
+      'predicted_class + confidence',
+      'probabilities {6 kelas}',
+      'db_spl_avg, db_spl_peak, status',
+    ],
+    role: 'Koleksi inti analitik yang diagregasi langsung untuk grafik 24 jam, jam puncak, dan sumber dominan.',
+  },
+  {
+    name: 'model_evaluations',
+    countNote: '4 dokumen (rf, svm, cnn, summary)',
+    fields: ['model_name (PK/unik)', 'val_metrics', 'test_metrics', 'field_metrics', 'avg_inference_ms, model_size_mb'],
+    role: 'Menyimpan salinan hasil evaluasi dari reports/metrics/model_comparison.json untuk halaman Perbandingan Model.',
+  },
+];
+
+export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWorksViewProps) {
+  const [selectedDiagramId, setSelectedDiagramId] = useState<string>(ARCHIFY_DIAGRAMS[0].id);
+  const [selectedStageId, setSelectedStageId] = useState<string>(PIPELINE_STAGES[0].id);
+
+  const activeDiagram =
+    ARCHIFY_DIAGRAMS.find((item) => item.id === selectedDiagramId) ?? ARCHIFY_DIAGRAMS[0];
+  const activeStage =
+    PIPELINE_STAGES.find((item) => item.id === selectedStageId) ?? PIPELINE_STAGES[0];
+
+  return (
+    <div className="space-y-6">
+      {/* 1. Ringkasan 4 Pilar Sistem */}
+      <section className="rounded-lg border border-border bg-surface p-5 shadow-2xs">
+        <div className="flex flex-col gap-2 border-b border-border pb-4 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 className="text-base font-bold text-ink">
+              Gambaran Umum Arsitektur dan Empat Pilar Sistem
+            </h2>
+            <p className="mt-0.5 text-xs text-ink-muted">
+              Alur terpadu untuk mengubah audio kota tidak terstruktur menjadi keputusan pengawasan berbasis KepmenLH No. 48 Tahun 1996.
+            </p>
+          </div>
+          <span className="font-measure inline-flex w-fit items-center rounded border border-accent-border bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-accent">
+            Model Aktif: 2D-CNN · Ambang 70,0 dB(A)
+          </span>
+        </div>
+
+        <div className="mt-4 grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="rounded-md border border-border bg-surface-subtle p-3.5">
+            <div className="flex items-center gap-2 text-xs font-bold text-ink">
+              <FileAudio className="h-4 w-4 text-accent" />
+              1. Data Audio Tidak Terstruktur
+            </div>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+              Menerima format <span className="font-measure">.wav, .mp3, .ogg, .m4a, .webm</span> hingga 50 MB dan menstandardisasinya ke mono{' '}
+              <span className="font-measure">22.050 Hz</span>. Pelatihan memakai <span className="font-measure">5.355</span> klip UrbanSound8K serta{' '}
+              <span className="font-measure">60</span> klip lapangan 5 detik.
+            </p>
+          </div>
+
+          <div className="rounded-md border border-border bg-surface-subtle p-3.5">
+            <div className="flex items-center gap-2 text-xs font-bold text-ink">
+              <Cpu className="h-4 w-4 text-accent" />
+              2. Ekstraksi dan Klasifikasi AI
+            </div>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+              Membandingkan <span className="font-measure">RF</span> dan <span className="font-measure">SVM-RBF</span> (MFCC 244 dimensi) melawan{' '}
+              <span className="font-measure">2D-CNN</span> (Mel-Spectrogram <span className="font-measure">128×173</span>). 2D-CNN unggul pada uji lapangan (<span className="font-measure">70,00%</span>) dengan latensi{' '}
+              <span className="font-measure">8,37 ms</span>.
+            </p>
+          </div>
+
+          <div className="rounded-md border border-border bg-surface-subtle p-3.5">
+            <div className="flex items-center gap-2 text-xs font-bold text-ink">
+              <ShieldCheck className="h-4 w-4 text-accent" />
+              3. Akustik IEC 61672-1 &amp; Baku Mutu
+            </div>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+              Filter IIR pembobotan-A menghitung energi ekuivalen <span className="font-measure">Leq dB(A)</span> serta puncak dB(A) secara deterministik, lalu membandingkannya terhadap ambang{' '}
+              <span className="font-measure">70,0 dB(A)</span> untuk menetapkan status <span className="font-measure">NORMAL</span> atau <span className="font-measure">BISING</span>.
+            </p>
+          </div>
+
+          <div className="rounded-md border border-border bg-surface-subtle p-3.5">
+            <div className="flex items-center gap-2 text-xs font-bold text-ink">
+              <Database className="h-4 w-4 text-accent" />
+              4. Basis Data NoSQL &amp; Agregasi
+            </div>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+              Tiga koleksi MongoDB (<span className="font-measure">locations, recordings, model_evaluations</span>) menyimpan skor 6 kelas dan metrik akustik, lalu diagregasi menjadi profil 24 jam serta sumber dominan.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Eksplorator Diagram Interaktif Archify */}
+      <section className="rounded-lg border border-border bg-surface p-5 shadow-2xs">
+        <div className="flex flex-col gap-3 border-b border-border pb-4 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <div className="flex items-center gap-2">
+              <Layers className="h-4 w-4 text-accent" />
+              <h2 className="text-base font-bold text-ink">
+                Eksplorator Diagram Interaktif (Archify)
+              </h2>
+            </div>
+            <p className="mt-0.5 text-xs text-ink-muted">
+              Pilih sudut pandang diagram untuk memeriksa arsitektur layanan, alur permintaan API, pipeline AI, skema MongoDB, atau ringkasan satu halaman.
+            </p>
+          </div>
+
+          <a
+            href={activeDiagram.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-fit items-center gap-1.5 rounded-md border border-border bg-surface-muted px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent"
+          >
+            Buka Diagram di Tab Baru
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        </div>
+
+        <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Pilihan diagram Archify">
+          {ARCHIFY_DIAGRAMS.map((diag) => {
+            const active = diag.id === activeDiagram.id;
+            return (
+              <button
+                key={diag.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSelectedDiagramId(diag.id)}
+                className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  active
+                    ? 'border-accent bg-accent text-white'
+                    : 'border-border bg-surface-subtle text-ink-secondary hover:border-border-strong hover:bg-surface-muted hover:text-ink'
+                }`}
+              >
+                {diag.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-4 rounded-md border border-border bg-surface-subtle p-3.5">
+          <div className="text-xs font-bold text-ink">{activeDiagram.title}</div>
+          <p className="mt-1 text-xs leading-relaxed text-ink-secondary">{activeDiagram.summary}</p>
+          <ul className="mt-2 grid gap-1.5 md:grid-cols-3">
+            {activeDiagram.focusPoints.map((point) => (
+              <li
+                key={point}
+                className="rounded border border-border bg-surface px-2.5 py-2 text-[11px] leading-snug text-ink-secondary"
+              >
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-3 overflow-hidden rounded-lg border border-border bg-white">
+          <iframe
+            key={activeDiagram.src}
+            data-testid="archify-diagram-frame"
+            src={activeDiagram.src}
+            title={activeDiagram.title}
+            className="h-[640px] w-full border-0"
+          />
+        </div>
+      </section>
+
+      {/* 3. Alur Kerja Langkah demi Langkah (6 Tahapan) */}
+      <section className="rounded-lg border border-border bg-surface p-5 shadow-2xs">
+        <div className="border-b border-border pb-4">
+          <div className="flex items-center gap-2">
+            <Workflow className="h-4 w-4 text-accent" />
+            <h2 className="text-base font-bold text-ink">
+              Alur Kerja Langkah demi Langkah (6 Tahapan Pemrosesan)
+            </h2>
+          </div>
+          <p className="mt-0.5 text-xs text-ink-muted">
+            Klik setiap tahapan untuk melihat masukan, rumus atau parameter teknis, keluaran, serta lokasi kode sumber yang mengeksekusinya.
+          </p>
+        </div>
+
+        <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-6">
+          {PIPELINE_STAGES.map((stage) => {
+            const active = stage.id === activeStage.id;
+            return (
+              <button
+                key={stage.id}
+                type="button"
+                onClick={() => setSelectedStageId(stage.id)}
+                className={`rounded-md border p-3 text-left transition-colors ${
+                  active
+                    ? 'border-accent bg-accent-soft text-accent'
+                    : 'border-border bg-surface-subtle text-ink-secondary hover:border-border-strong hover:bg-surface-muted hover:text-ink'
+                }`}
+              >
+                <div className="font-measure text-[11px] font-bold opacity-80">
+                  TAHAP {stage.stepNumber}
+                </div>
+                <div className="mt-0.5 text-xs font-bold leading-snug">{stage.shortLabel}</div>
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          data-testid="pipeline-stage-detail"
+          className="mt-4 rounded-lg border border-border bg-surface-subtle p-4"
+        >
+          <div className="flex flex-col gap-1 border-b border-border pb-3 sm:flex-row sm:items-center sm:justify-between">
+            <h3 className="text-sm font-bold text-ink">
+              Tahap {activeStage.stepNumber}: {activeStage.title}
+            </h3>
+            <span className="font-measure text-[11px] font-medium text-accent">
+              {activeStage.sourceFiles}
+            </span>
+          </div>
+
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            <div className="rounded-md border border-border bg-surface p-3">
+              <div className="text-[11px] font-bold uppercase tracking-wide text-ink-muted">
+                Masukan
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
+                {activeStage.inputText}
+              </p>
+            </div>
+
+            <div className="rounded-md border border-border bg-surface p-3">
+              <div className="text-[11px] font-bold uppercase tracking-wide text-ink-muted">
+                Keluaran
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
+                {activeStage.outputText}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-3 rounded-md border border-border bg-surface p-3">
+            <div className="text-[11px] font-bold uppercase tracking-wide text-ink-muted">
+              Proses Teknis
+            </div>
+            <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
+              {activeStage.processText}
+            </p>
+            <div className="font-measure mt-2 rounded border border-border bg-surface-muted px-2.5 py-1.5 text-[11px] text-ink">
+              {activeStage.formulaOrParams}
+            </div>
+          </div>
+
+          <div className="mt-3 rounded-md border border-accent-border bg-accent-soft/60 p-3">
+            <div className="text-[11px] font-bold uppercase tracking-wide text-accent">
+              Alasan Desain untuk PDTT
+            </div>
+            <p className="mt-1 text-xs leading-relaxed text-ink">{activeStage.rationale}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Peta API v1 dan Desain 3 Koleksi NoSQL */}
+      <section className="grid gap-6 lg:grid-cols-12">
+        <div className="rounded-lg border border-border bg-surface p-5 shadow-2xs lg:col-span-7">
+          <h2 className="text-base font-bold text-ink">Peta Endpoint REST API v1 (FastAPI)</h2>
+          <p className="mt-0.5 text-xs text-ink-muted">
+            Seluruh antarmuka web mengakses backend melalui jalur terpadu <span className="font-measure">/api/v1</span>.
+          </p>
+
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full border-collapse text-left text-xs">
+              <thead>
+                <tr className="border-b border-border text-[11px] uppercase text-ink-muted">
+                  <th className="py-2 pr-3 font-semibold">Metode</th>
+                  <th className="py-2 pr-3 font-semibold">Jalur Endpoint</th>
+                  <th className="py-2 font-semibold">Fungsi Operasional</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {API_ENDPOINTS.map((ep) => (
+                  <tr key={ep.path} className="align-top">
+                    <td className="font-measure whitespace-nowrap py-2 pr-3 font-semibold text-accent">
+                      {ep.method}
+                    </td>
+                    <td className="font-measure whitespace-nowrap py-2 pr-3 text-ink">
+                      {ep.path}
+                    </td>
+                    <td className="py-2 text-ink-secondary">{ep.purpose}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-border bg-surface p-5 shadow-2xs lg:col-span-5">
+          <h2 className="text-base font-bold text-ink">Desain 3 Koleksi NoSQL MongoDB</h2>
+          <p className="mt-0.5 text-xs text-ink-muted">
+            Struktur dokumen dan indeks untuk analitik lokasi serta profil kebisingan 24 jam.
+          </p>
+
+          <div className="mt-3 space-y-3">
+            {NOSQL_COLLECTIONS.map((col) => (
+              <div
+                key={col.name}
+                className="rounded-md border border-border bg-surface-subtle p-3"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-measure text-xs font-bold text-accent">{col.name}</span>
+                  <span className="text-[11px] font-medium text-ink-muted">{col.countNote}</span>
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-ink-secondary">{col.role}</p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {col.fields.map((field) => (
+                    <span
+                      key={field}
+                      className="font-measure rounded border border-border bg-surface px-1.5 py-0.5 text-[10px] text-ink"
+                    >
+                      {field}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. CTA Uji Coba Langsung */}
+      <section className="flex flex-col justify-between gap-4 rounded-lg border border-accent-border bg-accent-soft/50 p-5 sm:flex-row sm:items-center">
+        <div>
+          <h2 className="text-sm font-bold text-ink">Uji Langsung Pipeline Sistem</h2>
+          <p className="mt-0.5 text-xs text-ink-secondary">
+            Coba unggah berkas rekaman audio lapangan untuk menguji klasifikasi dan dB(A) secara langsung, atau tinjau rincian metrik model.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-2.5">
+          <button
+            type="button"
+            onClick={onNavigateAnalyze}
+            className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
+          >
+            <Activity className="h-3.5 w-3.5" />
+            Uji Unggah Audio Sekarang
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onNavigateModels}
+            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-border-strong hover:bg-surface-muted"
+          >
+            <Cpu className="h-3.5 w-3.5 text-accent" />
+            Lihat Perbandingan Model
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Project\\pdtt\\docs\\archify\\01-arsitektur.json",
+    "sha256": "257be7dfc5f551da094690dd84608a3227b410145dcace2e3050467f063b4577",
+    "bytes": 6212
+  },
+  "artifact": {
+    "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\01-arsitektur.html",
+    "sha256": "ee0c50c2a5b61469f561ea5c95495f0117139936862a0170a9a9a052bf582b30",
+    "bytes": 952792
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\01-arsitektur.finalize.json",
+    "summaryReceipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\01-arsitektur.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\01-arsitektur.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "5566ee03ec8b36f8c5c8bf84644ca6342bccac50",
+    "count": 11
+  },
+  "codeAnalysisOffer": {
+    "action": "offer-code-analysis",
+    "reason": "Archify’s built-in Architecture Diagnosis adds component findings, a radial star map, and a rotatable 3D view of repository dependencies.",
+    "instruction": "Use the referenced pitch once per repository and wait for consent before starting.",
+    "dependencies": "installed",
+    "diagramButton": true,
+    "quality": "showcase",
+    "start": {
+      "argv": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Project\\pdtt\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "start",
+        "D:\\Project\\pdtt",
+        "--ir",
+        "D:\\Project\\pdtt\\docs\\archify\\01-arsitektur.json",
+        "--quality",
+        "showcase"
+      ]
+    },
+    "reference": "references/delivery-contract.md#architecture-diagnosis-offer"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-14T04:54:02.615Z",
+    "source": "network",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4151,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

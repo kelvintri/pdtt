@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "0eff33b3-393f-4b96-9be9-09ff14a741e2",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Project\\pdtt\\docs\\archify\\01-arsitektur.json",
+  "output": "D:\\Project\\pdtt\\frontend\\public\\archify\\01-arsitektur.html",
+  "specification": {
+    "sha256": "257be7dfc5f551da094690dd84608a3227b410145dcace2e3050467f063b4577",
+    "bytes": 6212
+  },
+  "artifact": {
+    "sha256": "ee0c50c2a5b61469f561ea5c95495f0117139936862a0170a9a9a052bf582b30",
+    "bytes": 952792
+  }
+}

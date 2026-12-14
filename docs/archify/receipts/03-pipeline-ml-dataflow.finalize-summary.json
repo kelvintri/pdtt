@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "dataflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Project\\pdtt\\docs\\archify\\03-pipeline-ml-dataflow.json",
+    "sha256": "2180b35fe1ca5ee73c450666a19b1d5b16804bb4456b266969c25d8192ae94f1",
+    "bytes": 5479
+  },
+  "artifact": {
+    "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\03-pipeline-ml-dataflow.html",
+    "sha256": "0a1952adea724808b23c65b6af00835af200fa6bb2a0f1692f895916ca9e6e61",
+    "bytes": 941780
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\03-pipeline-ml-dataflow.finalize.json",
+    "summaryReceipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\03-pipeline-ml-dataflow.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\03-pipeline-ml-dataflow.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "5566ee03ec8b36f8c5c8bf84644ca6342bccac50",
+    "count": 7
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-14T04:54:02.615Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3549,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

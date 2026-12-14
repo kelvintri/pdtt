@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Project\\pdtt\\docs\\archify\\04-skema-nosql-erd.json",
+    "sha256": "f3c6f6ddd4aae7d9b0c5f340e5115cb74f9fef983430d2717b0b5be0dc006793",
+    "bytes": 4926
+  },
+  "artifact": {
+    "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\04-skema-nosql-erd.html",
+    "sha256": "11737ea5fd6022210c6fed68073e8c2319e4e3be9a1483aecbc0727f66367135",
+    "bytes": 951800
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\04-skema-nosql-erd.finalize.json",
+    "summaryReceipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\04-skema-nosql-erd.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\04-skema-nosql-erd.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "5566ee03ec8b36f8c5c8bf84644ca6342bccac50",
+    "count": 4
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-14T04:54:02.615Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3108,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

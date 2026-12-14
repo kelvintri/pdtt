@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "85d1257d-3454-4a4a-bcd9-04721f12e8cf",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "D:\\Project\\pdtt\\docs\\archify\\04-skema-nosql-erd.json",
+  "output": "D:\\Project\\pdtt\\frontend\\public\\archify\\04-skema-nosql-erd.html",
+  "specification": {
+    "sha256": "f3c6f6ddd4aae7d9b0c5f340e5115cb74f9fef983430d2717b0b5be0dc006793",
+    "bytes": 4926
+  },
+  "artifact": {
+    "sha256": "11737ea5fd6022210c6fed68073e8c2319e4e3be9a1483aecbc0727f66367135",
+    "bytes": 951800
+  }
+}

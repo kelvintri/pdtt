@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Pipeline Audio Tidak Terstruktur ke Prediksi dan Status Baku Mutu",
+    "locale": "en",
+    "output": "frontend/public/archify/03-pipeline-ml-dataflow.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "repository": {
+      "url": "https://github.com/kelvintri/pdtt",
+      "provider": "github",
+      "revision": "5566ee03ec8b36f8c5c8bf84644ca6342bccac50"
+    }
+  },
+  "stages": [
+    { "label": "Korpus Audio" },
+    { "label": "Prapemrosesan" },
+    { "label": "Ekstraksi Fitur" },
+    { "label": "Model & Akustik" },
+    { "label": "Keputusan Sistem" }
+  ],
+  "nodes": [
+    {
+      "id": "us8k",
+      "type": "database",
+      "label": "UrbanSound8K 6 Kelas",
+      "sublabel": "5.355 klip (f1-7 / f8 / f9-10)",
+      "tag": "0 fsID leak",
+      "stage": 0,
+      "row": 0,
+      "sources": [
+        { "path": "ml/features.py", "line": 343, "end_line": 366, "label": "US8K metadata" }
+      ]
+    },
+    {
+      "id": "field60",
+      "type": "external",
+      "label": "Audio Lapangan / Upload",
+      "sublabel": "60 klip 5s + unggahan user",
+      "tag": "pasar/terminal/wisata",
+      "stage": 0,
+      "row": 2
+    },
+    {
+      "id": "windowing",
+      "type": "backend",
+      "label": "Mono 22.050 Hz & Window",
+      "sublabel": "jendela 4,0s / hop 1,0s",
+      "tag": "88.200 sampel",
+      "stage": 1,
+      "row": 1,
+      "sources": [
+        { "path": "ml/features.py", "line": 112, "end_line": 134, "label": "split_into_windows" }
+      ]
+    },
+    {
+      "id": "mfcc",
+      "type": "backend",
+      "label": "Vektor MFCC 244-dim",
+      "sublabel": "40 MFCC+D+D2 + 4 spektral",
+      "stage": 2,
+      "row": 0,
+      "sources": [
+        { "path": "ml/features.py", "line": 136, "end_line": 196, "label": "extract_mfcc_features" }
+      ]
+    },
+    {
+      "id": "melspec",
+      "type": "backend",
+      "label": "Log-Mel Spectrogram",
+      "sublabel": "matriks (128 x 173) dB",
+      "tag": "SpecAugment saat latih",
+      "stage": 2,
+      "row": 1,
+      "sources": [
+        { "path": "ml/features.py", "line": 198, "end_line": 225, "label": "extract_mel_spectrogram" }
+      ]
+    },
+    {
+      "id": "aweight",
+      "type": "security",
+      "label": "Filter IEC 61672-1",
+      "sublabel": "IIR A-Weighting SOS",
+      "tag": "kalibrasi 94 dB",
+      "stage": 2,
+      "row": 2,
+      "sources": [
+        { "path": "ml/features.py", "line": 238, "end_line": 289, "label": "design_a_weighting_sos" }
+      ]
+    },
+    {
+      "id": "classical",
+      "type": "backend",
+      "label": "SVM-RBF & Random Forest",
+      "sublabel": "US8K 87.37% | Lap. 58.33%",
+      "stage": 3,
+      "row": 0
+    },
+    {
+      "id": "cnn",
+      "type": "backend",
+      "label": "2D-CNN 4-Blok (Aktif)",
+      "sublabel": "US8K 81.41% | Lap. 70.00%",
+      "tag": "8.37 ms / 1.63 MB",
+      "stage": 3,
+      "row": 1,
+      "sources": [
+        { "path": "ml/train_cnn.py", "line": 93, "end_line": 148, "label": "UrbanNoiseCNN" }
+      ]
+    },
+    {
+      "id": "leq",
+      "type": "security",
+      "label": "Hitung Leq & Puncak dB(A)",
+      "sublabel": "vs KepmenLH 70.0 dB(A)",
+      "stage": 3,
+      "row": 2,
+      "sources": [
+        { "path": "ml/features.py", "line": 291, "end_line": 325, "label": "estimate_noise_level" }
+      ]
+    },
+    {
+      "id": "decision",
+      "type": "frontend",
+      "label": "Prediksi & Status Dasbor",
+      "sublabel": "Sumber + dB(A) + Normal/Bising",
+      "stage": 4,
+      "row": 1
+    }
+  ],
+  "flows": [
+    { "id": "f-us8k", "from": "us8k", "to": "windowing", "label": "klip terpartisi", "variant": "default" },
+    { "id": "f-field", "from": "field60", "to": "windowing", "label": "audio 5s / upload", "variant": "emphasis" },
+    { "id": "f-mfcc", "from": "windowing", "to": "mfcc", "label": "sinyal 4,0s", "variant": "default" },
+    { "id": "f-mel", "from": "windowing", "to": "melspec", "label": "sinyal 4,0s", "variant": "emphasis" },
+    { "id": "f-aw", "from": "windowing", "to": "aweight", "label": "waveform penuh", "variant": "security" },
+    { "id": "f-cl", "from": "mfcc", "to": "classical", "label": "244 fitur", "variant": "default" },
+    { "id": "f-cnn", "from": "melspec", "to": "cnn", "label": "tensor 128x173", "variant": "emphasis" },
+    { "id": "f-leq", "from": "aweight", "to": "leq", "label": "RMS frame dB(A)", "variant": "security" },
+    { "id": "f-cl-out", "from": "classical", "to": "decision", "label": "opsi pembanding", "variant": "dashed" },
+    { "id": "f-cnn-out", "from": "cnn", "to": "decision", "label": "6 kelas + skor", "variant": "emphasis" },
+    { "id": "f-leq-out", "from": "leq", "to": "decision", "label": "dB(A) & status", "variant": "security" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Mengapa 2D-CNN Dipilih Jadi Model Aktif?",
+      "items": [
+        "SVM-RBF unggul pada uji US8K Fold 9-10 (87,37%), tetapi turun menjadi 58,33% pada audio lapangan nyata.",
+        "2D-CNN mempertahankan akurasi tertinggi pada uji pergeseran domain (70,00%), tercepat (8,37 ms), dan terkecil (1,63 MB)."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Jalur Akustik Berstandar Regulasi",
+      "items": [
+        "Pembobotan frekuensi A mengikuti IEC 61672-1 sebelum agregasi energi ekuivalen Leq.",
+        "Status NORMAL atau BISING ditentukan dari ambang 70,0 dB(A) KepmenLH No. 48 Tahun 1996."
+      ]
+    }
+  ]
+}

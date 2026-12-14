@@ -217,12 +217,51 @@ async function main() {
     await page.getByRole("button", { name: /Perbandingan Model/i }).click();
     await page.waitForTimeout(600);
 
+    // 6. Visit Cara Kerja Sistem tab and verify Archify diagrams + 6-stage walkthrough
+    await page.getByRole("button", { name: /Cara Kerja Sistem/i }).click();
+    await page.getByRole("heading", { name: /Cara Kerja Sistem SiBising Kota/i }).waitFor({ timeout: 10000 });
+
+    const frame = page.locator('iframe[data-testid="archify-diagram-frame"]');
+    await frame.waitFor({ timeout: 10000 });
+    assert.ok((await frame.getAttribute("src"))?.includes("/archify/01-arsitektur.html"));
+    await page.waitForFunction(
+      () => {
+        const f = document.querySelector('iframe[data-testid="archify-diagram-frame"]');
+        return Boolean(f && f.contentDocument && f.contentDocument.body && f.contentDocument.body.innerText.trim().length > 50);
+      },
+      { timeout: 10000 }
+    );
+
+    await page.getByRole("tab", { name: /Alur Analisis Audio/i }).click();
+    assert.ok((await frame.getAttribute("src"))?.includes("/archify/02-alur-analisis-sequence.html"));
+    await page.waitForFunction(
+      () => {
+        const f = document.querySelector('iframe[data-testid="archify-diagram-frame"]');
+        return Boolean(f && f.contentDocument && f.contentDocument.querySelector("svg"));
+      },
+      { timeout: 10000 }
+    );
+
+    await page.getByRole("tab", { name: /Ringkasan Satu Halaman/i }).click();
+    assert.ok((await frame.getAttribute("src"))?.includes("/archify/sibising-explainer.html"));
+    await page.waitForFunction(
+      () => {
+        const f = document.querySelector('iframe[data-testid="archify-diagram-frame"]');
+        return Boolean(f && f.contentDocument && f.contentDocument.body && f.contentDocument.body.innerText.includes("SiBising Kota"));
+      },
+      { timeout: 10000 }
+    );
+
+    await page.getByRole("button", { name: /TAHAP 03/i }).click();
+    const stageDetailText = await page.locator('[data-testid="pipeline-stage-detail"]').innerText();
+    assert.ok(stageDetailText.includes("IEC 61672-1"), "Expected IEC 61672-1 formula in Stage 03");
+
     assert.equal(consoleErrors.length, 0, `Console errors found: ${consoleErrors.join(" | ")}`);
     assert.equal(pageErrors.length, 0, `Page errors found: ${pageErrors.join(" | ")}`);
     assert.equal(failedResponses.length, 0, `Server 5xx responses: ${failedResponses.join(" | ")}`);
 
     console.log(
-      "E2E_PASS: Dashboard zone filtering, location drill-down, real WAV upload analysis (sumber suara + dB(A) + NORMAL/BISING), history & model comparison verified with 0 console/page errors."
+      "E2E_PASS: Dashboard zone filtering, location drill-down, real WAV upload analysis (sumber suara + dB(A) + NORMAL/BISING), history, model comparison, and Cara Kerja Sistem (Archify diagrams) verified with 0 console/page errors."
     );
   } finally {
     if (browser) {

@@ -187,8 +187,8 @@ export function DashboardView({
                 <ZoneTag zone={loc.zone_type} />
               </div>
               <p className="text-xs text-ink-muted">
-                Kategori KepmenLH 48/1996: {zoneMeta?.kepmenCategory ?? getZoneLabel(loc.zone_type)} ·
-                Baku Mutu {threshold.toFixed(0)} dB(A)
+                {zoneMeta?.kepmenCategory ?? getZoneLabel(loc.zone_type)} · Ambang{' '}
+                {threshold.toFixed(0)} dB(A)
               </p>
             </div>
           </div>
@@ -224,14 +224,14 @@ export function DashboardView({
         <div className="grid grid-cols-1 divide-y divide-border rounded-lg border border-border bg-surface sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
           <div className="p-4">
             <div className="flex items-center justify-between text-xs font-medium text-ink-muted">
-              <span>Rata-rata dan Puncak dB(A)</span>
+              <span>Rata-rata Leq</span>
               <Activity className="h-4 w-4 text-accent" />
             </div>
             <div className="font-measure mt-1.5 text-2xl font-bold text-ink">
               {detail.avg_db.toFixed(1)} <span className="text-sm font-normal text-ink-muted">dB(A)</span>
             </div>
             <div className="mt-1 text-xs text-ink-secondary">
-              Puncak sesaat{' '}
+              Puncak{' '}
               <span className="font-measure font-semibold text-ink">
                 {detail.peak_db.toFixed(1)} dB(A)
               </span>
@@ -248,7 +248,7 @@ export function DashboardView({
             </div>
             <div className="mt-1 text-xs text-ink-secondary">
               {detail.peak_hour_db !== null
-                ? `Leq puncak jam ini ${detail.peak_hour_db.toFixed(1)} dB(A)`
+                ? `Leq ${detail.peak_hour_db.toFixed(1)} dB(A)`
                 : zoneMeta?.peakHint}
             </div>
           </div>
@@ -264,15 +264,14 @@ export function DashboardView({
                 label={detail.dominant_source_label}
               />
             </div>
-            <div className="mt-1.5 text-xs text-ink-secondary">
-              Dari total <span className="font-measure font-semibold">{detail.total_recordings}</span>{' '}
-              rekaman lokasi
+            <div className="font-measure mt-1.5 text-xs text-ink-secondary">
+              {detail.total_recordings} klip terekam
             </div>
           </div>
 
           <div className="p-4">
             <div className="flex items-center justify-between text-xs font-medium text-ink-muted">
-              <span>Status Kepatuhan Baku Mutu</span>
+              <span>Status Baku Mutu</span>
               <AlertTriangle className="h-4 w-4 text-threshold" />
             </div>
             <div className="font-measure mt-1.5 flex items-baseline gap-2 text-2xl font-bold text-ink">
@@ -283,7 +282,7 @@ export function DashboardView({
               <span className="text-xs font-medium text-normal">Normal</span>
             </div>
             <div className="mt-1 text-xs text-ink-secondary">
-              Pelampauan ambang{' '}
+              Bising{' '}
               <span className="font-measure font-semibold text-bising">
                 {detail.bising_percentage.toFixed(1)}%
               </span>
@@ -291,23 +290,22 @@ export function DashboardView({
           </div>
         </div>
 
-        {/* 24h Curve & Source Breakdown */}
+        {/* Recorded-Hour Chart & Source Breakdown */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           <section className="rounded-lg border border-border bg-surface p-4 lg:col-span-8">
             <div className="mb-3 flex flex-wrap items-start justify-between gap-3 border-b border-border pb-3">
               <div className="min-w-0 flex-1">
                 <h3 className="text-sm font-semibold text-ink">
-                  Profil Kebisingan 24 Jam: {loc.location_name}
+                  Kebisingan per Jam Rekam · {loc.location_name}
                 </h3>
                 <p className="text-xs text-ink-muted">
-                  Kurva tingkat tekanan suara rata-rata (Leq) dan puncak per jam dibandingkan ambang{' '}
-                  {threshold.toFixed(0)} dB(A)
+                  Rata-rata Leq pada jam terekam · Ambang {threshold.toFixed(0)} dB(A)
                 </p>
               </div>
               {detail.peak_hour !== null && (
                 <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded border border-bising-border bg-bising-bg px-2.5 py-1 text-xs font-semibold text-bising">
                   <Clock className="h-3.5 w-3.5" />
-                  Jam Paling Bising: {formatHourRange(detail.peak_hour)}
+                  Puncak {formatHourRange(detail.peak_hour)}
                 </span>
               )}
             </div>
@@ -315,16 +313,16 @@ export function DashboardView({
               data={detail.hourly_series}
               thresholdDb={threshold}
               peakHour={detail.peak_hour}
-              height={295}
+              height={280}
             />
           </section>
 
           <section className="rounded-lg border border-border bg-surface p-4 lg:col-span-4">
-            <div className="mb-3 border-b border-border pb-3">
-              <h3 className="text-sm font-semibold text-ink">Komposisi Sumber Suara Lokasi</h3>
-              <p className="text-xs text-ink-muted">
-                Proporsi 6 kelas akustik teridentifikasi pada {loc.location_name}
-              </p>
+            <div className="mb-3 flex items-center justify-between border-b border-border pb-3">
+              <h3 className="text-sm font-semibold text-ink">Sumber Suara Dominan</h3>
+              <span className="font-measure text-xs text-ink-muted">
+                {detail.total_recordings} klip
+              </span>
             </div>
             <SourceBreakdownPanel
               items={detail.source_breakdown}
@@ -336,22 +334,15 @@ export function DashboardView({
         {/* Recent Bising Alerts / Location Recordings */}
         <section className="rounded-lg border border-border bg-surface">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
-            <div>
-              <h3 className="text-sm font-semibold text-ink">
-                {detail.recent_alerts.length > 0
-                  ? 'Peringatan Kebisingan Melampaui Baku Mutu Terbaru'
-                  : 'Daftar Rekaman Terbaru Lokasi Ini'}
-              </h3>
-              <p className="text-xs text-ink-muted">
-                Rekaman lapangan lengkap beserta pemutar audio dan pratinjau Mel-Spectrogram
-              </p>
-            </div>
+            <h3 className="text-sm font-semibold text-ink">
+              {detail.recent_alerts.length > 0 ? 'Peringatan Bising Terbaru' : 'Rekaman Terbaru'}
+            </h3>
             <button
               type="button"
               onClick={onNavigateAnalyze}
               className="rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-white hover:bg-accent-hover"
             >
-              + Tambah Rekaman di Lokasi Ini
+              + Tambah Rekaman
             </button>
           </div>
           <div className="overflow-x-auto">
@@ -406,7 +397,7 @@ export function DashboardView({
                           onClick={() => onOpenSpectrogram(rec)}
                           className="rounded border border-border bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-surface-muted"
                         >
-                          Lihat Spektrogram
+                          Spektrogram
                         </button>
                       </td>
                     </tr>
@@ -431,7 +422,7 @@ export function DashboardView({
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
             <SlidersHorizontal className="h-3.5 w-3.5 text-accent" />
-            Filter Zona:
+            Zona
           </span>
           {ZONE_FILTERS.map((zf) => {
             const active = zoneFilter === zf.key;
@@ -454,7 +445,7 @@ export function DashboardView({
 
         <div className="flex flex-wrap items-center gap-2">
           <label htmlFor="quick-location-select" className="text-xs font-medium text-ink-secondary">
-            Detail Lokasi:
+            Lokasi
           </label>
           <select
             id="quick-location-select"
@@ -464,7 +455,7 @@ export function DashboardView({
             }}
             className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-ink"
           >
-            <option value="">Pilih titik pemantauan...</option>
+            <option value="">Pilih lokasi...</option>
             {data.locations.map((loc) => (
               <option key={loc.location_id} value={loc.location_id}>
                 {loc.location_name} ({getZoneLabel(loc.zone_type)})
@@ -487,22 +478,21 @@ export function DashboardView({
       <div className="grid grid-cols-1 divide-y divide-border rounded-lg border border-border bg-surface sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
         <div className="p-4">
           <div className="flex items-center justify-between text-xs font-medium text-ink-muted">
-            <span>Total Rekaman Teranalisis</span>
+            <span>Total Rekaman</span>
             <MapPin className="h-4 w-4 text-accent" />
           </div>
           <div className="font-measure mt-1.5 text-2xl font-bold text-ink">
             {data.total_recordings}
           </div>
           <div className="mt-1 text-xs text-ink-secondary">
-            Tersebar di{' '}
-            <span className="font-measure font-semibold text-ink">{data.total_locations}</span>{' '}
-            titik pemantauan aktif
+            <span className="font-measure font-semibold text-ink">{data.total_locations}</span> titik
+            pantau
           </div>
         </div>
 
         <div className="p-4">
           <div className="flex items-center justify-between text-xs font-medium text-ink-muted">
-            <span>Rata-rata Kebisingan (Leq)</span>
+            <span>Rata-rata Leq</span>
             <Activity className="h-4 w-4 text-accent" />
           </div>
           <div className="font-measure mt-1.5 text-2xl font-bold text-ink">
@@ -510,33 +500,30 @@ export function DashboardView({
             <span className="text-sm font-normal text-ink-muted">dB(A)</span>
           </div>
           <div className="mt-1 text-xs text-ink-secondary">
-            Puncak terekam{' '}
+            Puncak{' '}
             <span className="font-measure font-semibold text-ink">
               {data.peak_db_overall.toFixed(1)} dB(A)
-            </span>{' '}
-            · Ambang {threshold.toFixed(0)} dB(A)
+            </span>
           </div>
         </div>
 
         <div className="p-4">
           <div className="flex items-center justify-between text-xs font-medium text-ink-muted">
-            <span>Pelampauan Baku Mutu</span>
+            <span>Status Bising</span>
             <AlertTriangle className="h-4 w-4 text-bising" />
           </div>
           <div className="font-measure mt-1.5 flex items-baseline gap-2 text-2xl font-bold text-bising">
             <span>{data.bising_percentage.toFixed(1)}%</span>
             <span className="text-xs font-medium text-ink-secondary">
-              ({data.bising_count} dari {data.total_recordings} klip)
+              ({data.bising_count}/{data.total_recordings})
             </span>
           </div>
-          <div className="mt-1 text-xs text-ink-secondary">
-            {data.normal_count} klip berada dalam batas NORMAL
-          </div>
+          <div className="mt-1 text-xs text-ink-secondary">{data.normal_count} klip normal</div>
         </div>
 
         <div className="p-4">
           <div className="flex items-center justify-between text-xs font-medium text-ink-muted">
-            <span>Jam Paling Bising dan Sumber Dominan</span>
+            <span>Puncak &amp; Dominan</span>
             <Clock className="h-4 w-4 text-threshold" />
           </div>
           <div className="font-measure mt-1.5 text-lg font-bold text-ink">
@@ -557,16 +544,16 @@ export function DashboardView({
           <div className="mb-3 flex flex-wrap items-start justify-between gap-3 border-b border-border pb-3">
             <div className="min-w-0 flex-1">
               <h2 className="text-sm font-semibold text-ink">
-                Distribusi Tingkat Kebisingan 24 Jam (dB(A))
+                Kebisingan per Jam Rekam (dB(A))
               </h2>
               <p className="text-xs text-ink-muted">
-                Perbandingan Leq dan puncak sesaat terhadap Baku Mutu KepmenLH 48/1996
+                Rata-rata Leq pada jam yang memiliki rekaman · Ambang {threshold.toFixed(0)} dB(A)
               </p>
             </div>
             {data.global_peak_hour !== null && (
               <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded border border-bising-border bg-bising-bg px-2.5 py-1 text-xs font-semibold text-bising">
                 <Clock className="h-3.5 w-3.5" />
-                Jam Paling Bising: {formatHourRange(data.global_peak_hour)}
+                Puncak {formatHourRange(data.global_peak_hour)}
                 {data.global_peak_hour_db !== null
                   ? ` (${data.global_peak_hour_db.toFixed(1)} dB)`
                   : ''}
@@ -577,16 +564,16 @@ export function DashboardView({
             data={data.hourly_series}
             thresholdDb={threshold}
             peakHour={data.global_peak_hour}
-            height={285}
+            height={270}
           />
         </section>
 
         <section className="rounded-lg border border-border bg-surface p-4 lg:col-span-4">
-          <div className="mb-3 border-b border-border pb-3">
+          <div className="mb-3 flex items-center justify-between border-b border-border pb-3">
             <h2 className="text-sm font-semibold text-ink">Sumber Suara Dominan</h2>
-            <p className="text-xs text-ink-muted">
-              Rekapitulasi 6 kelas sumber bising hasil klasifikasi akustik
-            </p>
+            <span className="font-measure text-xs text-ink-muted">
+              {data.total_recordings} klip
+            </span>
           </div>
           <SourceBreakdownPanel
             items={data.source_breakdown}
@@ -598,16 +585,9 @@ export function DashboardView({
       {/* Per-Location Matrix Table */}
       <section className="rounded-lg border border-border bg-surface">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
-          <div>
-            <h2 className="text-sm font-semibold text-ink">
-              Ringkasan Pemantauan Per Lokasi (Klik untuk Detail 24 Jam)
-            </h2>
-            <p className="text-xs text-ink-muted">
-              Tabel menampilkan jam paling bising, sumber dominan, dan rasio pelampauan baku mutu tiap lokasi
-            </p>
-          </div>
+          <h2 className="text-sm font-semibold text-ink">Ringkasan Per Lokasi</h2>
           <span className="font-measure text-xs font-medium text-ink-muted">
-            {data.locations.length} lokasi ditampilkan
+            {data.locations.length} lokasi
           </span>
         </div>
 
@@ -615,14 +595,14 @@ export function DashboardView({
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-border bg-surface-subtle text-xs font-semibold text-ink-secondary">
-                <th className="px-4 py-2.5">Lokasi Pemantauan</th>
+                <th className="px-4 py-2.5">Lokasi</th>
                 <th className="px-4 py-2.5">Zona</th>
                 <th className="px-4 py-2.5 text-right">Rekaman</th>
-                <th className="px-4 py-2.5 text-right">Rata-rata dB(A)</th>
-                <th className="px-4 py-2.5 text-right">Puncak dB(A)</th>
+                <th className="px-4 py-2.5 text-right">Rata-rata</th>
+                <th className="px-4 py-2.5 text-right">Puncak</th>
                 <th className="px-4 py-2.5">Jam Paling Bising</th>
                 <th className="px-4 py-2.5">Sumber Dominan</th>
-                <th className="px-4 py-2.5">Kejadian Bising</th>
+                <th className="px-4 py-2.5">Bising</th>
                 <th className="px-4 py-2.5 text-right">Aksi</th>
               </tr>
             </thead>

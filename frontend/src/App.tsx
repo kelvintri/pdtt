@@ -32,7 +32,7 @@ const NAV_ITEMS: Array<{
   {
     id: 'dashboard',
     label: 'Dashboard Lokasi',
-    description: 'Pantau dB(A) 24 jam dan puncak',
+    description: 'Jam paling bising & sumber dominan',
     icon: MapPin,
   },
   {
@@ -74,8 +74,8 @@ function resolveInitialTab(): NavTab {
 
 const VIEW_TITLES: Record<NavTab, { title: string; subtitle: string }> = {
   dashboard: {
-    title: 'Dashboard Pemantauan Kebisingan Kota',
-    subtitle: 'Evaluasi tingkat kebisingan 24 jam dan sumber dominan per lokasi pantau',
+    title: 'Dashboard Pemantauan Kebisingan',
+    subtitle: 'Jam paling bising, sumber dominan, dan kepatuhan baku mutu per lokasi',
   },
   upload: {
     title: 'Unggah dan Analisis Rekaman Audio',

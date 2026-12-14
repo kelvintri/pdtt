@@ -106,3 +106,95 @@ dialog::backdrop {
 audio {
   accent-color: var(--color-accent);
 }
+
+/* Model training sequence animations (GPU-composited) */
+@keyframes mt-flow-dash {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mt-scan-x {
+  0% {
+    transform: translateX(0%);
+  }
+  50% {
+    transform: translateX(185%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes mt-draw-line {
+  from {
+    stroke-dashoffset: 420;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mt-stage-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mt-spec-mask {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+.mt-flow-dash {
+  stroke-dasharray: 6 6;
+  animation: mt-flow-dash 1.2s linear infinite;
+}
+
+.mt-scan-x {
+  animation: mt-scan-x 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.mt-draw-line {
+  stroke-dasharray: 420;
+  animation: mt-draw-line 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mt-stage-enter {
+  animation: mt-stage-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mt-spec-mask {
+  animation: mt-spec-mask 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-flow-dash,
+  .mt-scan-x,
+  .mt-spec-mask {
+    animation: none;
+  }
+
+  .mt-draw-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .mt-stage-enter {
+    animation-duration: 120ms;
+    transform: none;
+  }
+}

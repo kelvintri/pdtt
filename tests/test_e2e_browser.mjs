@@ -230,10 +230,34 @@ async function main() {
 
     const submenu = page.locator('[data-testid="how-it-works-submenu"]');
     await submenu.waitFor({ state: "visible", timeout: 10000 });
+    const submenuText = await submenu.innerText();
     assert.ok(
-      (await submenu.innerText()).includes("Learning UrbanSound8K"),
+      submenuText.includes("Animasi Model"),
+      "Expected Animasi Model item in How It Works submenu"
+    );
+    assert.ok(
+      submenuText.includes("Learning UrbanSound8K"),
       "Expected Learning UrbanSound8K item in How It Works submenu"
     );
+
+    const animRoot = page.locator('[data-testid="model-training-animation"]');
+    await animRoot.waitFor({ state: "visible", timeout: 10000 });
+    await page.locator('[data-testid="anim-step-4"]').click();
+    const animViewport = page.locator('[data-testid="anim-stage-viewport"]');
+    const stage4Text = await animViewport.innerText();
+    assert.ok(stage4Text.includes("Epoch 35"), "Expected Epoch 35 in animation stage 4");
+    assert.ok(stage4Text.includes("UrbanNoiseCNN"), "Expected UrbanNoiseCNN in animation stage 4");
+
+    await page.locator('[data-testid="anim-next-btn"]').click();
+    const stage5Text = await animViewport.innerText();
+    assert.ok(stage5Text.includes("70,00%"), "Expected 70,00% in animation stage 5");
+    assert.ok(stage5Text.includes("87,37%"), "Expected 87,37% in animation stage 5");
+
+    const playToggle = page.locator('[data-testid="anim-play-toggle"]');
+    const beforeLabel = await playToggle.innerText();
+    await playToggle.click();
+    const afterLabel = await playToggle.innerText();
+    assert.notEqual(beforeLabel, afterLabel, "Expected play/pause label to toggle");
 
     const us8kSection = page.locator('[data-testid="us8k-learning-section"]');
     await us8kSection.waitFor({ state: "visible", timeout: 10000 });

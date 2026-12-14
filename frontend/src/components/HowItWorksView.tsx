@@ -11,6 +11,7 @@ import {
   Server,
   Workflow,
 } from 'lucide-react';
+import { ModelTrainingAnimation } from './ModelTrainingAnimation';
 
 interface HowItWorksViewProps {
   onNavigateAnalyze: () => void;
@@ -48,6 +49,7 @@ interface LayerBreakdownSpec {
 
 const SUBMENU_CHAPTERS: Array<{ id: string; label: string }> = [
   { id: 'sec-lapisan', label: 'Alur Lapisan' },
+  { id: 'sec-animasi', label: 'Animasi Model' },
   { id: 'sec-learning', label: 'Learning UrbanSound8K' },
   { id: 'sec-diagram', label: 'Diagram Archify' },
   { id: 'sec-pipeline', label: '6 Tahap Audio' },
@@ -553,6 +555,11 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
             </div>
           ))}
         </div>
+      </section>
+
+      {/* Animasi Pembuatan Model AI */}
+      <section id="sec-animasi" className="scroll-mt-20">
+        <ModelTrainingAnimation />
       </section>
 
       {/* 2. Pelatihan Model 100% UrbanSound8K */}

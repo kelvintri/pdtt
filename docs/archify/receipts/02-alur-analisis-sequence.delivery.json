@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "c67a300f-6254-417f-a50b-2a9e48fffa4f",
+  "receiptId": "6f54b621-dc63-4f5b-92a0-65ee85f62a65",
   "status": "current",
   "command": "deliver",
   "type": "sequence",
   "input": "D:\\Project\\pdtt\\docs\\archify\\02-alur-analisis-sequence.json",
   "output": "D:\\Project\\pdtt\\frontend\\public\\archify\\02-alur-analisis-sequence.html",
   "specification": {
-    "sha256": "bc0221e29b475f008fd25d5905c5a515a6dc334664e33b05fb41ea394927770a",
-    "bytes": 4269
+    "sha256": "4857b64bfef09d6d39a9a9c834ad7116e6bf8f2dd34e28e8c1808d41ef2cfb2b",
+    "bytes": 4273
   },
   "artifact": {
-    "sha256": "0564211b20d54953b2e30b3d117104780446149f10b8af867cabbaecc786550c",
-    "bytes": 934249
+    "sha256": "31d4462dfc2c693dbf4b51bf1c86f82142a09617873e905d4430539563ae23b1",
+    "bytes": 934253
   }
 }

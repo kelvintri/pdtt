@@ -5,15 +5,15 @@
   "status": "pass",
   "type": "erd",
   "quality": "showcase",
-  "startedAt": "2026-12-14T04:54:14.406Z",
+  "startedAt": "2026-12-14T07:38:49.169Z",
   "specification": {
     "path": "D:\\Project\\pdtt\\docs\\archify\\04-skema-nosql-erd.json",
-    "sha256": "f3c6f6ddd4aae7d9b0c5f340e5115cb74f9fef983430d2717b0b5be0dc006793",
+    "sha256": "1708e18e531f5109ca7306cc41bc909d5f8a4c27d50537d2c73fcfa819c6d0c3",
     "bytes": 4926
   },
   "artifact": {
     "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\04-skema-nosql-erd.html",
-    "sha256": "11737ea5fd6022210c6fed68073e8c2319e4e3be9a1483aecbc0727f66367135",
+    "sha256": "260d513d676f71d85208d13d3ceddf96192fd384930f293b297c65db1662033e",
     "bytes": 951800
   },
   "stages": {
@@ -40,7 +40,7 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "f3c6f6ddd4aae7d9b0c5f340e5115cb74f9fef983430d2717b0b5be0dc006793",
+          "sha256": "1708e18e531f5109ca7306cc41bc909d5f8a4c27d50537d2c73fcfa819c6d0c3",
           "bytes": 4926
         },
         "validation": {
@@ -56,7 +56,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 801,
+      "durationMs": 918,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "D:\\Project\\pdtt\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -72,18 +72,18 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "85d1257d-3454-4a4a-bcd9-04721f12e8cf",
+        "receiptId": "2f9b119f-a90d-479c-bf11-a58f3e6f8345",
         "ok": true,
         "command": "deliver",
         "type": "erd",
         "input": "D:\\Project\\pdtt\\docs\\archify\\04-skema-nosql-erd.json",
         "output": "D:\\Project\\pdtt\\frontend\\public\\archify\\04-skema-nosql-erd.html",
         "specification": {
-          "sha256": "f3c6f6ddd4aae7d9b0c5f340e5115cb74f9fef983430d2717b0b5be0dc006793",
+          "sha256": "1708e18e531f5109ca7306cc41bc909d5f8a4c27d50537d2c73fcfa819c6d0c3",
           "bytes": 4926
         },
         "artifact": {
-          "sha256": "11737ea5fd6022210c6fed68073e8c2319e4e3be9a1483aecbc0727f66367135",
+          "sha256": "260d513d676f71d85208d13d3ceddf96192fd384930f293b297c65db1662033e",
           "bytes": 951800
         },
         "validation": {
@@ -116,7 +116,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 259,
+      "durationMs": 280,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "D:\\Project\\pdtt\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -128,7 +128,7 @@
         "ok": true,
         "file": "D:\\Project\\pdtt\\frontend\\public\\archify\\04-skema-nosql-erd.html",
         "artifact": {
-          "sha256": "11737ea5fd6022210c6fed68073e8c2319e4e3be9a1483aecbc0727f66367135",
+          "sha256": "260d513d676f71d85208d13d3ceddf96192fd384930f293b297c65db1662033e",
           "bytes": 951800
         },
         "checks": [
@@ -249,20 +249,22 @@
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "85d1257d-3454-4a4a-bcd9-04721f12e8cf"
+        "deliveryReceiptId": "2f9b119f-a90d-479c-bf11-a58f3e6f8345"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 1548,
+      "durationMs": 1788,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "D:\\Project\\pdtt\\.agents\\skills\\archify\\bin\\archify.mjs",
         "browser-check",
         "D:\\Project\\pdtt\\frontend\\public\\archify\\04-skema-nosql-erd.html",
         "--json",
-        "--require-provenance"
+        "--require-provenance",
+        "--out-dir",
+        "D:\\Project\\pdtt\\docs\\archify\\receipts"
       ],
       "execution": "in-process",
       "receipt": {
@@ -273,10 +275,10 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "85d1257d-3454-4a4a-bcd9-04721f12e8cf",
+        "deliveryReceiptId": "2f9b119f-a90d-479c-bf11-a58f3e6f8345",
         "artifact": {
           "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\04-skema-nosql-erd.html",
-          "sha256": "11737ea5fd6022210c6fed68073e8c2319e4e3be9a1483aecbc0727f66367135",
+          "sha256": "260d513d676f71d85208d13d3ceddf96192fd384930f293b297c65db1662033e",
           "bytes": 951800
         },
         "state": {
@@ -1006,6 +1008,7 @@
           "contactSheet": null
         },
         "sidecars": {
+          "directory": "D:\\Project\\pdtt\\docs\\archify\\receipts",
           "receipt": "04-skema-nosql-erd.browser-check.json",
           "files": []
         }
@@ -1018,9 +1021,9 @@
   },
   "diagnostics": [],
   "evidence": {
-    "receipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\04-skema-nosql-erd.finalize.json",
-    "summaryReceipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\04-skema-nosql-erd.finalize-summary.json",
-    "browserCheckReceipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\04-skema-nosql-erd.browser-check.json"
+    "receipt": "D:\\Project\\pdtt\\docs\\archify\\receipts\\04-skema-nosql-erd.finalize.json",
+    "summaryReceipt": "D:\\Project\\pdtt\\docs\\archify\\receipts\\04-skema-nosql-erd.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Project\\pdtt\\docs\\archify\\receipts\\04-skema-nosql-erd.browser-check.json"
   },
   "visualReview": "not-requested",
   "repositoryReferences": {
@@ -1028,8 +1031,8 @@
     "revision": "5566ee03ec8b36f8c5c8bf84644ca6342bccac50",
     "count": 4
   },
-  "finishedAt": "2026-12-14T04:54:17.515Z",
-  "durationMs": 3108,
+  "finishedAt": "2026-12-14T07:38:52.697Z",
+  "durationMs": 3527,
   "update": {
     "status": "current",
     "installedVersion": "3.3.5",

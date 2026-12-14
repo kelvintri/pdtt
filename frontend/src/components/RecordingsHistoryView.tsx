@@ -174,7 +174,7 @@ export function RecordingsHistoryView({
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Cari berkas / lokasi..."
+              placeholder="Cari file / lokasi..."
               className="w-full rounded-md border border-border bg-surface py-1.5 pr-3 pl-8 text-xs text-ink"
             />
           </div>
@@ -247,7 +247,7 @@ export function RecordingsHistoryView({
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-border bg-surface-subtle text-xs font-semibold text-ink-secondary">
-                <th className="px-3 py-3">Waktu dan Berkas</th>
+                <th className="px-3 py-3">Waktu dan File</th>
                 <th className="px-3 py-3">Lokasi dan Zona</th>
                 <th className="px-3 py-3">Sumber Suara</th>
                 <th className="px-3 py-3 text-right">Leq / Puncak</th>
@@ -318,7 +318,7 @@ export function RecordingsHistoryView({
                           <button
                             type="button"
                             onClick={() => onOpenSpectrogram(rec)}
-                            title="Pratinjau Mel-Spectrogram"
+                            title="Preview Mel-Spectrogram"
                             className="inline-flex items-center gap-1 rounded border border-border bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-surface-muted"
                           >
                             <ImageIcon className="h-3.5 w-3.5 text-accent" />

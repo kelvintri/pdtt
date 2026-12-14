@@ -30,7 +30,7 @@
       "label": "Nginx Proxy :80",
       "sublabel": "Static SPA + /api/",
       "tag": "50M body limit",
-      "explanation": "Menyajikan bundel produksi React serta meneruskan permintaan /api/, /docs, dan /openapi.json ke layanan backend tanpa masalah CORS.",
+      "explanation": "Menyajikan bundle produksi React serta meneruskan permintaan /api/, /docs, dan /openapi.json ke layanan backend tanpa masalah CORS.",
       "sources": [
         { "path": "frontend/nginx.conf", "line": 1, "end_line": 27, "label": "Reverse proxy" }
       ]
@@ -62,7 +62,7 @@
       "type": "backend",
       "label": "Decoder & IEC dB(A)",
       "sublabel": "FFmpeg + ml/features",
-      "explanation": "Mengonversi .wav/.mp3/.ogg/.m4a/.webm ke mono 22.050 Hz, memotong jendela geser 4,0 detik, menghitung Leq dB(A) IEC 61672-1, dan merender PNG spektrogram.",
+      "explanation": "Mengonversi .wav/.mp3/.ogg/.m4a/.webm ke mono 22.050 Hz, memotong sliding window 4,0 detik, menghitung Leq dB(A) IEC 61672-1, dan merender PNG spektrogram.",
       "sources": [
         { "path": "ml/features.py", "line": 112, "end_line": 236, "label": "Fitur & windowing" },
         { "path": "ml/features.py", "line": 291, "end_line": 325, "label": "Estimator dB(A)" }
@@ -132,7 +132,7 @@
       "dot": "emerald",
       "title": "Pemrosesan Audio dan AI",
       "items": [
-        "Audio didekode ke mono 22.050 Hz lalu dipotong menjadi jendela geser 4,0 detik (hop 1,0 detik).",
+        "Audio didekode ke mono 22.050 Hz lalu dipotong memakai sliding window 4,0 detik (hop 1,0 detik).",
         "Model aktif 2D-CNN membaca tensor Mel-Spectrogram (128x173) dengan latensi 8,37 ms per klip."
       ]
     },

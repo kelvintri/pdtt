@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "D:\\Project\\pdtt\\docs\\archify\\sibising-explainer.archify.md",
-    "sha256": "2cc1c3924b30ee39be08937cffc04b505c0e6a19f5a53459e4540d11d6755904",
-    "bytes": 11202
+    "sha256": "6133ac8592ecce74064fa01f00d0f2cc6909dbe67b15038717c9707e8b8c0b87",
+    "bytes": 11164
   },
   "artifact": {
     "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\sibising-explainer.html",
-    "sha256": "42633b5d0a517973a103440735d16082123ef96063c9336b123f6bae01b7c476",
-    "bytes": 921940
+    "sha256": "a7722943357830f63d0184a36e17394f71c21c52d3b45ceed1cad3a76d03d77f",
+    "bytes": 921896
   },
   "gates": {
     "validate": "pass",
@@ -42,7 +42,7 @@
     "noticeText": null
   },
   "visualReview": "not-requested",
-  "durationMs": 4062,
+  "durationMs": 4057,
   "browserCheck": {
     "requested": false,
     "ran": false

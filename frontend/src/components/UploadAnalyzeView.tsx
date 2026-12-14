@@ -76,7 +76,7 @@ export function UploadAnalyzeView({
     const valid = ACCEPTED_EXTENSIONS.some((ext) => lower.endsWith(ext));
     if (!valid) {
       setError(
-        `Format berkas "${file.name}" tidak didukung. Gunakan format .wav, .mp3, .ogg, .m4a, atau .webm.`
+        `Format file "${file.name}" tidak didukung. Gunakan format .wav, .mp3, .ogg, .m4a, atau .webm.`
       );
       return;
     }
@@ -105,7 +105,7 @@ export function UploadAnalyzeView({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedFile) {
-      setError('Pilih atau seret berkas audio sebelum memulai analisis.');
+      setError('Pilih atau seret file audio sebelum memulai analisis.');
       return;
     }
     setSubmitting(true);
@@ -156,7 +156,7 @@ export function UploadAnalyzeView({
       setResult(analyzed);
       onAnalysisSaved(analyzed);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Gagal menganalisis berkas audio.');
+      setError(err instanceof Error ? err.message : 'Gagal menganalisis file audio.');
     } finally {
       setSubmitting(false);
     }
@@ -196,7 +196,7 @@ export function UploadAnalyzeView({
         {/* Drag & Drop Audio Zone */}
         <div>
           <label className="mb-1.5 block text-xs font-semibold text-ink-secondary">
-            Berkas Audio (.wav, .mp3, .ogg, .m4a, .webm)
+            File Audio (.wav, .mp3, .ogg, .m4a, .webm)
           </label>
           <div
             role="button"
@@ -242,14 +242,14 @@ export function UploadAnalyzeView({
                   {selectedFile.name}
                 </div>
                 <div className="font-measure text-xs text-ink-muted">
-                  {(selectedFile.size / 1024).toFixed(1)} KB · Klik atau seret berkas lain untuk mengganti
+                  {(selectedFile.size / 1024).toFixed(1)} KB · Klik atau seret file lain untuk mengganti
                 </div>
               </div>
             ) : (
               <div className="flex flex-col items-center gap-1.5">
                 <UploadCloud className="h-7 w-7 text-ink-secondary" />
                 <div className="text-sm font-semibold text-ink">
-                  Seret berkas audio ke sini atau klik untuk memilih
+                  Seret file audio ke sini atau klik untuk memilih
                 </div>
                 <div className="text-xs text-ink-muted">
                   Gunakan rekaman ponsel atau alat ukur lapangan
@@ -261,7 +261,7 @@ export function UploadAnalyzeView({
           {previewAudioUrl && (
             <div className="mt-2.5 rounded-md border border-border bg-surface-subtle p-2.5">
               <div className="mb-1 text-[11px] font-medium text-ink-muted">
-                Pratinjau Audio Lokal
+                Preview Audio Lokal
               </div>
               <audio controls src={previewAudioUrl} className="h-8 w-full" />
             </div>

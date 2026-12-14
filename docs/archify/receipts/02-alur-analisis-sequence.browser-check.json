@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "c67a300f-6254-417f-a50b-2a9e48fffa4f",
+  "deliveryReceiptId": "6f54b621-dc63-4f5b-92a0-65ee85f62a65",
   "artifact": {
     "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\02-alur-analisis-sequence.html",
-    "sha256": "0564211b20d54953b2e30b3d117104780446149f10b8af867cabbaecc786550c",
-    "bytes": 934249
+    "sha256": "31d4462dfc2c693dbf4b51bf1c86f82142a09617873e905d4430539563ae23b1",
+    "bytes": 934253
   },
   "state": {
     "detail": "read",
@@ -763,6 +763,7 @@
     "contactSheet": null
   },
   "sidecars": {
+    "directory": "D:\\Project\\pdtt\\docs\\archify\\receipts",
     "receipt": "02-alur-analisis-sequence.browser-check.json",
     "files": []
   }

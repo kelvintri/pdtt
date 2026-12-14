@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "receiptId": "f225c3bd-a915-4d8d-968f-8353acd24807",
+  "receiptId": "8cdeae36-b933-4022-8466-d48fe4bb8cd9",
   "status": "current",
   "command": "deliver",
   "type": "explainer",
   "input": "D:\\Project\\pdtt\\docs\\archify\\sibising-explainer.archify.md",
   "output": "D:\\Project\\pdtt\\frontend\\public\\archify\\sibising-explainer.html",
   "specification": {
-    "sha256": "2cc1c3924b30ee39be08937cffc04b505c0e6a19f5a53459e4540d11d6755904",
-    "bytes": 11202
+    "sha256": "6133ac8592ecce74064fa01f00d0f2cc6909dbe67b15038717c9707e8b8c0b87",
+    "bytes": 11164
   },
   "artifact": {
-    "sha256": "42633b5d0a517973a103440735d16082123ef96063c9336b123f6bae01b7c476",
-    "bytes": 921940
+    "sha256": "a7722943357830f63d0184a36e17394f71c21c52d3b45ceed1cad3a76d03d77f",
+    "bytes": 921896
   },
   "explainer": {
-    "preparedSha256": "47482ff512f56b005f88c30e5bd95e68a2ddcda405f5234009328f8aaf3eb327",
+    "preparedSha256": "0725577391908dc62ee32e970c36400510301ea7c2ecfb085b9181fc38cf30da",
     "dependencies": [
       {
         "kind": "repository",
@@ -85,8 +85,8 @@
         "kind": "diagram-spec",
         "id": "analyze-flow",
         "inline": true,
-        "sha256": "6cdfb1584a17a1fb9cf8247e4ba79f7f9b6d79dca69c98364111aaf42d6a9fc1",
-        "bytes": 1577
+        "sha256": "360a85ec30059bf2c278308f0862190de8b08570a5ae94be37ebec43c78ec0a6",
+        "bytes": 1578
       }
     ]
   }

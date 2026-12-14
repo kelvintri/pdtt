@@ -2,8 +2,8 @@
 
 **SiBising Kota** mengubah rekaman suara perkotaan menjadi tiga keluaran operasional. Sistem memprediksi **jenis sumber kebisingan**, menghitung **tingkat tekanan suara ($L_{eq}$ dB(A))**, dan menetapkan **status KepmenLH No. 48 Tahun 1996**. Data itu memetakan jam paling bising serta sumber dominan di setiap titik pantau.
 
-- Model **2D-CNN berbasis Mel-Spectrogram dan SpecAugment** dipilih sebagai model aktif. Pada uji pergeseran domain 60 rekaman lapangan nyata, model ini meraih akurasi tertinggi (**70,00%**), latensi tercepat (**8,37 ms/klip**), dan ukuran terkecil (**1,63 MB**).[](source:metrics-json)
-- Filter digital IIR pembobotan-A standar **IEC 61672-1** menghitung nilai $L_{eq}$ dB(A) dari sinyal audio. Sistem membandingkan nilai tersebut dengan baku mutu **70,0 dB(A)** pada zona Pasar, Terminal, dan Kawasan Wisata.[](source:features-py)
+- Model **2D-CNN berbasis Mel-Spectrogram dan SpecAugment** dipilih sebagai model aktif. Pada uji domain shift 60 rekaman lapangan nyata, model ini meraih akurasi tertinggi (**70,00%**), latensi tercepat (**8,37 ms/klip**), dan ukuran terkecil (**1,63 MB**).[](source:metrics-json)
+- Filter digital IIR A-weighting standar **IEC 61672-1** menghitung nilai $L_{eq}$ dB(A) dari sinyal audio. Sistem membandingkan nilai tersebut dengan baku mutu **70,0 dB(A)** pada zona Pasar, Terminal, dan Kawasan Wisata.[](source:features-py)
 - Hasil analisis disimpan sebagai dokumen NoSQL pada **MongoDB** atau `mongomock` lokal. Layanan REST **FastAPI** dan antarmuka **React** mengagregasi dokumen tersebut menjadi profil 24 jam.[](source:db-py)
 
 @answer scope="Kode tersinkronisasi dengan commit 5566ee0 pada repositori github.com/kelvintri/pdtt · 5.355 klip UrbanSound8K (fold 1-7/8/9-10 bebas kebocoran) · 60 klip lapangan 5,0 detik · ambang KepmenLH 70,0 dB(A)"
@@ -19,7 +19,7 @@
 
 ## Bagaimana alur satu rekaman suara dianalisis hingga tampil di dasbor? {#alur-end-to-end}
 
-Saat operator mengunggah rekaman suara beserta lokasi dan waktu rekam, permintaan masuk melalui reverse proxy Nginx menuju FastAPI (`POST /api/v1/analyze`). Audio didekode menjadi sinyal mono 22.050 Hz lalu dipecah menjadi jendela geser 4,0 detik (`hop` 1,0 detik). Estimator dB(A) dan model klasifikasi memproses jendela tersebut, kemudian hasilnya disimpan ke koleksi `recordings` bersama citra spektrogram.[](source:routes-py)
+Saat operator mengunggah rekaman suara beserta lokasi dan waktu rekam, permintaan masuk melalui reverse proxy Nginx menuju FastAPI (`POST /api/v1/analyze`). Audio didekode menjadi sinyal mono 22.050 Hz lalu dipecah memakai sliding window 4,0 detik (`hop` 1,0 detik). Estimator dB(A) dan model klasifikasi memproses window tersebut, kemudian hasilnya disimpan ke koleksi `recordings` bersama citra spektrogram.[](source:routes-py)
 
 @sequence id=analyze-flow title="Rangkaian Analisis Satu Unggahan Audio"
 | actor ui | React UI | frontend | block:prose-ui | source:routes-py |
@@ -32,16 +32,16 @@ Saat operator mengunggah rekaman suara beserta lokasi dan waktu rekam, permintaa
 | api | dsp | Validasi format & dekode mono 22.050 Hz |
 | dsp | api | Kembalikan Leq dB(A) IEC 61672-1 vs 70.0 dB(A) | return |
 | phase | 2. Klasifikasi AI & Penyimpanan |
-| api | cnn | Tensor Mel-Spectrogram jendela geser (N, 128, 173) | emphasis |
+| api | cnn | Tensor Mel-Spectrogram sliding window (N, 128, 173) | emphasis |
 | cnn | api | Rata-rata probabilitas 6 kelas & label dominan | return |
 | phase | 3. Simpan NoSQL & Render Dasbor |
 | api | mongo | Simpan dokumen recordings + audio/spektrogram PNG | emphasis |
 | mongo | ui | 200 JSON (sumber, dB(A), status, URL spektrogram) | return |
 
 @steps id=alur-steps
-| step-ui | Unggah Rekaman, Lokasi, dan Waktu | Operator memilih berkas `.wav`, `.mp3`, `.ogg`, `.m4a`, atau `.webm` (maksimal 50 MB), menentukan titik lokasi serta waktu ISO-8601, lalu memilih model (`cnn`, `svm`, atau `rf`). | analyze-flow | ui |
-| step-dsp | Standardisasi Sinyal & Estimasi dB(A) | `save_uploaded_audio` mengubah audio menjadi mono 22.050 Hz. `estimate_noise_level` menerapkan filter IIR pembobotan-A IEC 61672-1 untuk menghitung nilai energi ekuivalen $L_{eq}$ dB(A), puncak dB(A), dan status `normal` atau `bising`. | analyze-flow | dsp |
-| step-cnn | Jendela Geser & Inferensi 2D-CNN | Klip lebih dari 4,0 detik dipotong menjadi jendela geser 4,0 detik (`hop` 1,0 detik). Tensor Mel-Spectrogram `(128 x 173)` masuk ke 4 blok konvolusi `UrbanNoiseCNN`, dan probabilitas tiap jendela dirata-ratakan menjadi satu prediksi akhir. | analyze-flow | cnn |
+| step-ui | Unggah Rekaman, Lokasi, dan Waktu | Operator memilih file `.wav`, `.mp3`, `.ogg`, `.m4a`, atau `.webm` (maksimal 50 MB), menentukan titik lokasi serta waktu ISO-8601, lalu memilih model (`cnn`, `svm`, atau `rf`). | analyze-flow | ui |
+| step-dsp | Standardisasi Sinyal & Estimasi dB(A) | `save_uploaded_audio` mengubah audio menjadi mono 22.050 Hz. `estimate_noise_level` menerapkan filter IIR A-weighting IEC 61672-1 untuk menghitung nilai energi ekuivalen $L_{eq}$ dB(A), puncak dB(A), dan status `normal` atau `bising`. | analyze-flow | dsp |
+| step-cnn | Sliding Window & Inferensi 2D-CNN | Klip lebih dari 4,0 detik dipotong memakai sliding window 4,0 detik (`hop` 1,0 detik). Tensor Mel-Spectrogram `(128 x 173)` masuk ke 4 blok konvolusi `UrbanNoiseCNN`, dan probabilitas tiap window dirata-ratakan menjadi satu prediksi akhir. | analyze-flow | cnn |
 | step-db | Penyimpanan NoSQL & Agregasi | Dokumen lengkap (`location_id`, `recorded_hour`, `predicted_class`, `probabilities`, `db_spl_avg`, `status`) disimpan ke `recordings`. Dasbor memanggil `aggregate_peak_hour` dan `aggregate_source_breakdown` untuk memetakan jam puncak serta sumber dominan. | analyze-flow | mongo |
 
 @prose id=prose-ui
@@ -49,19 +49,19 @@ Antarmuka web di `UploadAnalyzeView` mengirim `FormData` ke `/api/v1/analyze`. D
 
 ## Bagaimana pembagian kerja antara Frontend, Nginx, Backend, AI, dan Database? {#pembagian-lapisan}
 
-Sistem memisahkan antarmuka pengguna dari komputasi berat agar aplikasi tetap responsif di peramban seluler maupun komputer petugas. Kode React di klien memvalidasi berkas audio, memutar pratinjau `URL.createObjectURL`, mengirim `FormData` lewat `analyzeAudio`, lalu menampilkan grafik Recharts.[](source:api-ts) Di sisi server, Nginx meneruskan jalur `/api/` ke FastAPI yang telah memuat model serta indeks lewat `lifespan`. FastAPI lalu mendekode audio, menghitung dB(A) dan inferensi AI, kemudian menyimpannya ke MongoDB.[](source:main-py)
+Sistem memisahkan antarmuka pengguna dari komputasi berat agar aplikasi tetap responsif di browser seluler maupun komputer petugas. Kode React di klien memvalidasi file audio, memutar preview `URL.createObjectURL`, mengirim `FormData` lewat `analyzeAudio`, lalu menampilkan grafik Recharts.[](source:api-ts) Di sisi server, Nginx meneruskan jalur `/api/` ke FastAPI yang telah memuat model serta indeks lewat `lifespan`. FastAPI lalu mendekode audio, menghitung dB(A) dan inferensi AI, kemudian menyimpannya ke MongoDB.[](source:main-py)
 
 | Lapisan Sistem | Lingkungan Eksekusi | Tanggung Jawab Utama | Keluaran yang Dihasilkan |
 | --- | --- | --- | --- |
-| Frontend (`React 19`) | Browser pengguna (Vite SPA) | Navigasi 5 tab, filter zona, pratinjau audio `URL.createObjectURL`, kirim `FormData`, normalisasi JSON, grafik Recharts | Permintaan `/api/v1/*`, tampilan dasbor 24 jam, dan pemutar spektrogram |
+| Frontend (`React 19`) | Browser pengguna (Vite SPA) | Navigasi 5 tab, filter zona, preview audio `URL.createObjectURL`, kirim `FormData`, normalisasi JSON, grafik Recharts | Permintaan `/api/v1/*`, tampilan dasbor 24 jam, dan pemutar spektrogram |
 | Reverse Proxy (`Nginx :80`) | Kontainer frontend (`nginx:alpine`) | Sajikan SPA `/archify/*.html` dengan `gzip`, arahkan `/api/` ke `backend:8000` (bebas CORS), batas unggah `50M`, timeout `120s` | Lalu lintas HTTP/HTTPS terpadu dalam satu domain produksi |
-| Backend API (`FastAPI :8000`) | Kontainer backend (Python 3.11 + Uvicorn) | Startup `lifespan` (preload model & auto-seed), validasi 50 MB & ISO-8601, dekode mono 22.050 Hz (fallback `ffmpeg`), render PNG `_PLOT_LOCK` | WAV kanonik 22.050 Hz, citra PNG Mel-Spectrogram, dan respons JSON |
-| DSP & AI (`ml/`) | In-process di memori Backend | Filter IIR IEC 61672-1 (`70,0 dB(A)`), jendela geser `4,0 s`, ekstraksi Mel-Spec `(128x173)` & MFCC 244-d, inferensi `UrbanNoiseCNN` | Nilai `Leq dB(A)`, status `normal`/`bising`, kelas dominan, dan 6 probabilitas |
+| Backend API (`FastAPI :8000`) | Kontainer backend (Python 3.11 + Uvicorn) | Startup `lifespan` (preload model & auto-seed), validasi 50 MB & ISO-8601, dekode mono 22.050 Hz (fallback `ffmpeg`), render PNG `_PLOT_LOCK` | WAV standar 22.050 Hz, citra PNG Mel-Spectrogram, dan respons JSON |
+| DSP & AI (`ml/`) | In-process di memori Backend | Filter IIR IEC 61672-1 (`70,0 dB(A)`), sliding window `4,0 s`, ekstraksi Mel-Spec `(128x173)` & MFCC 244-d, inferensi `UrbanNoiseCNN` | Nilai `Leq dB(A)`, status `normal`/`bising`, kelas dominan, dan 6 probabilitas |
 | Database & Infra (`MongoDB 7`) | Kontainer `mongo:7` & volume Docker | Simpan koleksi terindeks (`locations`, `recordings`, `model_evaluations`), pipeline agregasi 24 jam, fallback `mongomock` lokal | Profil jam paling bising, sumber dominan, dan persistensi volume `uploads_data` |
 
 ## Mengapa 2D-CNN dipilih sebagai model produksi alih-alih SVM-RBF? {#perbandingan-model}
 
-```mermaid title="Akurasi Uji Standar UrbanSound8K (Fold 9-10) vs Uji Pergeseran Domain Lapangan (60 Klip) (%)"
+```mermaid title="Akurasi Uji Standar UrbanSound8K (Fold 9-10) vs Uji Domain Shift Lapangan (60 Klip) (%)"
 xychart-beta
   x-axis ["Random Forest (MFCC)", "SVM-RBF (MFCC)", "2D-CNN (Mel-Spec)"]
   y-axis "Akurasi (%)" 0 --> 100
@@ -71,7 +71,7 @@ xychart-beta
 
 Seluruh pelatihan model (`RF`, `SVM-RBF`, dan `2D-CNN`) memakai *UrbanSound8K*, yaitu **3.892 klip** latih Fold 1–7 dan **473 klip** validasi Fold 8. Sebanyak **60 klip lapangan** hanya dipakai untuk evaluasi luar domain dan tidak pernah masuk proses pelatihan.
 
-Pada uji standar *UrbanSound8K* (*fold* 9 dan 10 tanpa tumpang tindih `fsID`), `SVM-RBF` berbasis 244 fitur MFCC mencapai akurasi tertinggi sebesar **87,37%**. Namun saat diuji pada **60 rekaman lapangan nyata 5,0 detik** dari sumber akustik berbeda, kedua model klasik mengalami penurunan akurasi tajam akibat pergeseran domain. Sementara itu, **2D-CNN** bertahan paling tinggi pada **70,00%** sekaligus paling ringan dan cepat dijalankan di server produksi.[](source:metrics-json)
+Pada uji standar *UrbanSound8K* (*fold* 9 dan 10 tanpa tumpang tindih `fsID`), `SVM-RBF` berbasis 244 fitur MFCC mencapai akurasi tertinggi sebesar **87,37%**. Namun saat diuji pada **60 rekaman lapangan nyata 5,0 detik** dari sumber akustik berbeda, kedua model klasik mengalami penurunan akurasi tajam akibat domain shift. Sementara itu, **2D-CNN** bertahan paling tinggi pada **70,00%** sekaligus paling ringan dan cepat dijalankan di server produksi.[](source:metrics-json)
 
 | Kriteria Evaluasi | Random Forest (MFCC 244-d) | SVM-RBF (MFCC 244-d) | 2D-CNN (Mel-Spec 128x173) |
 | --- | --- | --- | --- |
@@ -79,11 +79,11 @@ Pada uji standar *UrbanSound8K* (*fold* 9 dan 10 tanpa tumpang tindih `fsID`), `
 | Uji US8K (Fold 9-10, 990 klip) | 85,45% | 87,37% {good:Tertinggi In-Domain} | 81,41% |
 | Uji Lapangan Nyata (60 klip 5s) | 60,00% {caution:Turun} | 58,33% {caution:Rentan Domain-Shift} | 70,00% {good:Paling Tangguh} |
 | Latensi Inferensi per Klip | 50,18 ms {caution:Lambat} | 15,14 ms | 8,37 ms {good:Tercepat 6x} |
-| Ukuran Berkas Model | 14,63 MB {caution:Besar} | 4,33 MB | 1,63 MB {good:Terkecil} |
+| Ukuran File Model | 14,63 MB {caution:Besar} | 4,33 MB | 1,63 MB {good:Terkecil} |
 
 ## Bagaimana kode mengimplementasikan ekstraksi fitur dan regulasi KepmenLH? {#implementasi-inti}
 
-Penentuan status kebisingan menggunakan filter IIR pembobotan frekuensi A sesuai IEC 61672-1 (`design_a_weighting_sos` dan `estimate_noise_level` di `ml/features.py`). Hasil $L_{eq}$ dB(A) langsung dibandingkan dengan baku mutu **70,0 dB(A)** pada KepmenLH No. 48 Tahun 1996 untuk kawasan Perdagangan/Jasa (`pasar`, `terminal`) dan Rekreasi (`kawasan_wisata`).[](source:features-py)
+Penentuan status kebisingan menggunakan filter IIR A-weighting sesuai IEC 61672-1 (`design_a_weighting_sos` dan `estimate_noise_level` di `ml/features.py`). Hasil $L_{eq}$ dB(A) langsung dibandingkan dengan baku mutu **70,0 dB(A)** pada KepmenLH No. 48 Tahun 1996 untuk kawasan Perdagangan/Jasa (`pasar`, `terminal`) dan Rekreasi (`kawasan_wisata`).[](source:features-py)
 
 @code id=code-leq source=features-py language=python
 
@@ -96,6 +96,6 @@ Penentuan status kebisingan menggunakan filter IIR pembobotan frekuensi A sesuai
 ## Apa yang perlu dicek saat demonstrasi atau pengujian oleh dosen? {#checklist-demo}
 
 - [ ] Buka tab Dashboard Lokasi untuk melihat profil 24 jam, garis batas KepmenLH 70,0 dB(A), Jam Paling Bising, dan Sumber Suara Dominan di 6 titik pantau.
-- [ ] Uji unggah berkas audio nyata pada tab Unggah dan Analisis, pilih lokasi, zona, dan waktu rekam, lalu bandingkan hasil klasifikasi `2D-CNN` vs `SVM` / `RF` beserta citra Mel-Spectrogram.
+- [ ] Uji unggah file audio nyata pada tab Unggah dan Analisis, pilih lokasi, zona, dan waktu rekam, lalu bandingkan hasil klasifikasi `2D-CNN` vs `SVM` / `RF` beserta citra Mel-Spectrogram.
 - [ ] Periksa endpoint `/api/v1/health` untuk memastikan status koneksi database (`mongodb` di Coolify atau `mongomock` lokal) dan ketiga model sudah dimuat.
 - [ ] Tinjau bagian Perbandingan Model dan lampiran Laporan Akhir apabila ingin memverifikasi kesesuaian angka dengan `reports/metrics/model_comparison.json`.

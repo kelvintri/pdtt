@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "architecture",
   "quality": "showcase",
-  "startedAt": "2026-12-14T04:54:02.429Z",
+  "startedAt": "2026-12-14T07:38:36.686Z",
   "specification": {
     "path": "D:\\Project\\pdtt\\docs\\archify\\01-arsitektur.json",
-    "sha256": "257be7dfc5f551da094690dd84608a3227b410145dcace2e3050467f063b4577",
-    "bytes": 6212
+    "sha256": "91015def24d9be0553f555fc88bf2e2cae483d3299ace6f30fa9796a568d46fe",
+    "bytes": 6214
   },
   "artifact": {
     "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\01-arsitektur.html",
-    "sha256": "ee0c50c2a5b61469f561ea5c95495f0117139936862a0170a9a9a052bf582b30",
-    "bytes": 952792
+    "sha256": "1966a46e5f07f0984ac7345bad358c49309bd930be0dfda051b04967f9d03799",
+    "bytes": 952794
   },
   "stages": {
     "validate": {
@@ -40,8 +40,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "257be7dfc5f551da094690dd84608a3227b410145dcace2e3050467f063b4577",
-          "bytes": 6212
+          "sha256": "91015def24d9be0553f555fc88bf2e2cae483d3299ace6f30fa9796a568d46fe",
+          "bytes": 6214
         },
         "validation": {
           "checksPassed": 9,
@@ -56,7 +56,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 1289,
+      "durationMs": 1240,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "D:\\Project\\pdtt\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -72,19 +72,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "0eff33b3-393f-4b96-9be9-09ff14a741e2",
+        "receiptId": "c93caaae-ca45-4939-a78f-9d21c87240f3",
         "ok": true,
         "command": "deliver",
         "type": "architecture",
         "input": "D:\\Project\\pdtt\\docs\\archify\\01-arsitektur.json",
         "output": "D:\\Project\\pdtt\\frontend\\public\\archify\\01-arsitektur.html",
         "specification": {
-          "sha256": "257be7dfc5f551da094690dd84608a3227b410145dcace2e3050467f063b4577",
-          "bytes": 6212
+          "sha256": "91015def24d9be0553f555fc88bf2e2cae483d3299ace6f30fa9796a568d46fe",
+          "bytes": 6214
         },
         "artifact": {
-          "sha256": "ee0c50c2a5b61469f561ea5c95495f0117139936862a0170a9a9a052bf582b30",
-          "bytes": 952792
+          "sha256": "1966a46e5f07f0984ac7345bad358c49309bd930be0dfda051b04967f9d03799",
+          "bytes": 952794
         },
         "validation": {
           "checksPassed": 9,
@@ -116,7 +116,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 279,
+      "durationMs": 263,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "D:\\Project\\pdtt\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -128,8 +128,8 @@
         "ok": true,
         "file": "D:\\Project\\pdtt\\frontend\\public\\archify\\01-arsitektur.html",
         "artifact": {
-          "sha256": "ee0c50c2a5b61469f561ea5c95495f0117139936862a0170a9a9a052bf582b30",
-          "bytes": 952792
+          "sha256": "1966a46e5f07f0984ac7345bad358c49309bd930be0dfda051b04967f9d03799",
+          "bytes": 952794
         },
         "checks": [
           {
@@ -255,20 +255,22 @@
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "0eff33b3-393f-4b96-9be9-09ff14a741e2"
+        "deliveryReceiptId": "c93caaae-ca45-4939-a78f-9d21c87240f3"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 2085,
+      "durationMs": 1966,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "D:\\Project\\pdtt\\.agents\\skills\\archify\\bin\\archify.mjs",
         "browser-check",
         "D:\\Project\\pdtt\\frontend\\public\\archify\\01-arsitektur.html",
         "--json",
-        "--require-provenance"
+        "--require-provenance",
+        "--out-dir",
+        "D:\\Project\\pdtt\\docs\\archify\\receipts"
       ],
       "execution": "in-process",
       "receipt": {
@@ -279,11 +281,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "0eff33b3-393f-4b96-9be9-09ff14a741e2",
+        "deliveryReceiptId": "c93caaae-ca45-4939-a78f-9d21c87240f3",
         "artifact": {
           "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\01-arsitektur.html",
-          "sha256": "ee0c50c2a5b61469f561ea5c95495f0117139936862a0170a9a9a052bf582b30",
-          "bytes": 952792
+          "sha256": "1966a46e5f07f0984ac7345bad358c49309bd930be0dfda051b04967f9d03799",
+          "bytes": 952794
         },
         "state": {
           "detail": "read",
@@ -1012,6 +1014,7 @@
           "contactSheet": null
         },
         "sidecars": {
+          "directory": "D:\\Project\\pdtt\\docs\\archify\\receipts",
           "receipt": "01-arsitektur.browser-check.json",
           "files": []
         }
@@ -1024,9 +1027,9 @@
   },
   "diagnostics": [],
   "evidence": {
-    "receipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\01-arsitektur.finalize.json",
-    "summaryReceipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\01-arsitektur.finalize-summary.json",
-    "browserCheckReceipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\01-arsitektur.browser-check.json"
+    "receipt": "D:\\Project\\pdtt\\docs\\archify\\receipts\\01-arsitektur.finalize.json",
+    "summaryReceipt": "D:\\Project\\pdtt\\docs\\archify\\receipts\\01-arsitektur.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Project\\pdtt\\docs\\archify\\receipts\\01-arsitektur.browser-check.json"
   },
   "visualReview": "not-requested",
   "repositoryReferences": {
@@ -1055,15 +1058,15 @@
     },
     "reference": "references/delivery-contract.md#architecture-diagnosis-offer"
   },
-  "finishedAt": "2026-12-14T04:54:06.580Z",
-  "durationMs": 4151,
+  "finishedAt": "2026-12-14T07:38:40.716Z",
+  "durationMs": 4029,
   "update": {
     "status": "current",
     "installedVersion": "3.3.5",
     "availableVersion": "3.3.5",
     "releaseNotes": null,
     "checkedAt": "2026-12-14T04:54:02.615Z",
-    "source": "network",
+    "source": "cache",
     "noticeRequired": false,
     "noticeText": null
   }

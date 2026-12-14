@@ -35,7 +35,7 @@ const SPLIT_TABS: SplitTab[] = [
   {
     key: 'field_eval',
     label: 'Uji Lapangan (60 Klip Nyata)',
-    subtitle: 'Evaluasi pergeseran domain pada rekaman lingkungan Pasar, Terminal, dan Wisata',
+    subtitle: 'Evaluasi domain shift pada rekaman lapangan Pasar, Terminal, dan Wisata',
   },
   {
     key: 'us8k_val',

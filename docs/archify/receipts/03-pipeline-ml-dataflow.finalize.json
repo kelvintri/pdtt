@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "dataflow",
   "quality": "showcase",
-  "startedAt": "2026-12-14T05:33:28.308Z",
+  "startedAt": "2026-12-14T07:38:45.037Z",
   "specification": {
     "path": "D:\\Project\\pdtt\\docs\\archify\\03-pipeline-ml-dataflow.json",
-    "sha256": "38557573b74e6878d10211654732e8f3665b4ca833b1d42eab387085bfe7ce2f",
-    "bytes": 5494
+    "sha256": "e9f6b7f25564361d7b91090272434c2266cb344720a614130f8901fc320f8abc",
+    "bytes": 5484
   },
   "artifact": {
     "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\03-pipeline-ml-dataflow.html",
-    "sha256": "95b1bf11143fd8ebb695bb897167710828d0266bf0172bc896e3a109cba4999b",
-    "bytes": 941843
+    "sha256": "0b4d71f2992d6930231290aef9765c8adc75cf847f37666bdfb9e10abd9d6f22",
+    "bytes": 941830
   },
   "stages": {
     "validate": {
@@ -40,8 +40,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "38557573b74e6878d10211654732e8f3665b4ca833b1d42eab387085bfe7ce2f",
-          "bytes": 5494
+          "sha256": "e9f6b7f25564361d7b91090272434c2266cb344720a614130f8901fc320f8abc",
+          "bytes": 5484
         },
         "validation": {
           "checksPassed": 9,
@@ -56,7 +56,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 779,
+      "durationMs": 920,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "D:\\Project\\pdtt\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -72,19 +72,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "aa71cda9-0159-4bf3-94cb-e2d59eb60625",
+        "receiptId": "80fc8ffc-e832-4f7d-bebc-c78da74360a5",
         "ok": true,
         "command": "deliver",
         "type": "dataflow",
         "input": "D:\\Project\\pdtt\\docs\\archify\\03-pipeline-ml-dataflow.json",
         "output": "D:\\Project\\pdtt\\frontend\\public\\archify\\03-pipeline-ml-dataflow.html",
         "specification": {
-          "sha256": "38557573b74e6878d10211654732e8f3665b4ca833b1d42eab387085bfe7ce2f",
-          "bytes": 5494
+          "sha256": "e9f6b7f25564361d7b91090272434c2266cb344720a614130f8901fc320f8abc",
+          "bytes": 5484
         },
         "artifact": {
-          "sha256": "95b1bf11143fd8ebb695bb897167710828d0266bf0172bc896e3a109cba4999b",
-          "bytes": 941843
+          "sha256": "0b4d71f2992d6930231290aef9765c8adc75cf847f37666bdfb9e10abd9d6f22",
+          "bytes": 941830
         },
         "validation": {
           "checksPassed": 9,
@@ -116,7 +116,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 258,
+      "durationMs": 312,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "D:\\Project\\pdtt\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -128,8 +128,8 @@
         "ok": true,
         "file": "D:\\Project\\pdtt\\frontend\\public\\archify\\03-pipeline-ml-dataflow.html",
         "artifact": {
-          "sha256": "95b1bf11143fd8ebb695bb897167710828d0266bf0172bc896e3a109cba4999b",
-          "bytes": 941843
+          "sha256": "0b4d71f2992d6930231290aef9765c8adc75cf847f37666bdfb9e10abd9d6f22",
+          "bytes": 941830
         },
         "checks": [
           {
@@ -246,13 +246,13 @@
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "aa71cda9-0159-4bf3-94cb-e2d59eb60625"
+        "deliveryReceiptId": "80fc8ffc-e832-4f7d-bebc-c78da74360a5"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 1796,
+      "durationMs": 1888,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "D:\\Project\\pdtt\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -272,11 +272,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "aa71cda9-0159-4bf3-94cb-e2d59eb60625",
+        "deliveryReceiptId": "80fc8ffc-e832-4f7d-bebc-c78da74360a5",
         "artifact": {
           "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\03-pipeline-ml-dataflow.html",
-          "sha256": "95b1bf11143fd8ebb695bb897167710828d0266bf0172bc896e3a109cba4999b",
-          "bytes": 941843
+          "sha256": "0b4d71f2992d6930231290aef9765c8adc75cf847f37666bdfb9e10abd9d6f22",
+          "bytes": 941830
         },
         "state": {
           "detail": "read",
@@ -1028,8 +1028,8 @@
     "revision": "5566ee03ec8b36f8c5c8bf84644ca6342bccac50",
     "count": 7
   },
-  "finishedAt": "2026-12-14T05:33:31.791Z",
-  "durationMs": 3483,
+  "finishedAt": "2026-12-14T07:38:48.744Z",
+  "durationMs": 3706,
   "update": {
     "status": "current",
     "installedVersion": "3.3.5",

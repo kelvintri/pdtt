@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "D:\\Project\\pdtt\\docs\\archify\\03-pipeline-ml-dataflow.json",
-    "sha256": "38557573b74e6878d10211654732e8f3665b4ca833b1d42eab387085bfe7ce2f",
-    "bytes": 5494
+    "sha256": "e9f6b7f25564361d7b91090272434c2266cb344720a614130f8901fc320f8abc",
+    "bytes": 5484
   },
   "artifact": {
     "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\03-pipeline-ml-dataflow.html",
-    "sha256": "95b1bf11143fd8ebb695bb897167710828d0266bf0172bc896e3a109cba4999b",
-    "bytes": 941843
+    "sha256": "0b4d71f2992d6930231290aef9765c8adc75cf847f37666bdfb9e10abd9d6f22",
+    "bytes": 941830
   },
   "gates": {
     "validate": "pass",
@@ -48,7 +48,7 @@
     "noticeText": null
   },
   "visualReview": "not-requested",
-  "durationMs": 3483,
+  "durationMs": 3706,
   "browserCheck": {
     "requested": true,
     "ran": true

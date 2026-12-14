@@ -6,10 +6,10 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "85d1257d-3454-4a4a-bcd9-04721f12e8cf",
+  "deliveryReceiptId": "2f9b119f-a90d-479c-bf11-a58f3e6f8345",
   "artifact": {
     "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\04-skema-nosql-erd.html",
-    "sha256": "11737ea5fd6022210c6fed68073e8c2319e4e3be9a1483aecbc0727f66367135",
+    "sha256": "260d513d676f71d85208d13d3ceddf96192fd384930f293b297c65db1662033e",
     "bytes": 951800
   },
   "state": {
@@ -739,6 +739,7 @@
     "contactSheet": null
   },
   "sidecars": {
+    "directory": "D:\\Project\\pdtt\\docs\\archify\\receipts",
     "receipt": "04-skema-nosql-erd.browser-check.json",
     "files": []
   }

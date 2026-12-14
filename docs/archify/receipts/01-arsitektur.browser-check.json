@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "0eff33b3-393f-4b96-9be9-09ff14a741e2",
+  "deliveryReceiptId": "c93caaae-ca45-4939-a78f-9d21c87240f3",
   "artifact": {
     "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\01-arsitektur.html",
-    "sha256": "ee0c50c2a5b61469f561ea5c95495f0117139936862a0170a9a9a052bf582b30",
-    "bytes": 952792
+    "sha256": "1966a46e5f07f0984ac7345bad358c49309bd930be0dfda051b04967f9d03799",
+    "bytes": 952794
   },
   "state": {
     "detail": "read",
@@ -739,6 +739,7 @@
     "contactSheet": null
   },
   "sidecars": {
+    "directory": "D:\\Project\\pdtt\\docs\\archify\\receipts",
     "receipt": "01-arsitektur.browser-check.json",
     "files": []
   }

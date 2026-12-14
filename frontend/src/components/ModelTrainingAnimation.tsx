@@ -11,15 +11,15 @@ interface AnimStepMeta {
 const ANIM_STEPS: AnimStepMeta[] = [
   {
     id: 1,
-    tabLabel: '1. Partisi US8K',
-    title: 'Partisi Fold UrbanSound8K (0 Kebocoran)',
-    caption: '5.355 klip UrbanSound8K dibagi berbasis fold agar 0 klip lapangan masuk pelatihan.',
+    tabLabel: '1. Fold Split',
+    title: 'Fold Split UrbanSound8K (No Data Leakage)',
+    caption: '5.355 klip UrbanSound8K dibagi per fold agar 0 klip lapangan masuk training.',
   },
   {
     id: 2,
     tabLabel: '2. Sinyal 4,0 s',
-    title: 'Standardisasi Mono 22.050 Hz & Jendela 4,0 Detik',
-    caption: 'Sinyal diseragamkan ke mono 22.050 Hz lalu dipindai jendela geser 4,0 detik.',
+    title: 'Audio Mono 22.050 Hz & Sliding Window 4,0 s',
+    caption: 'Sinyal diseragamkan ke mono 22.050 Hz lalu dipindai sliding window 4,0 detik.',
   },
   {
     id: 3,
@@ -36,7 +36,7 @@ const ANIM_STEPS: AnimStepMeta[] = [
   {
     id: 5,
     tabLabel: '5. Uji Domain',
-    title: 'Uji Standar US8K vs Pergeseran Domain Lapangan',
+    title: 'Test US8K vs Domain Shift Lapangan',
     caption: 'SVM unggul di uji US8K (87,37%), sedangkan 2D-CNN bertahan tertinggi di lapangan (70,00%).',
   },
   {
@@ -345,7 +345,7 @@ export function ModelTrainingAnimation() {
                     viewBox="0 0 600 96"
                     className="h-24 w-full"
                     role="img"
-                    aria-label="Gelombang audio mono 22050 Hz dipindai jendela geser 4 detik"
+                    aria-label="Gelombang audio mono 22050 Hz dipindai sliding window 4 detik"
                   >
                     <line x1="0" y1="48" x2="600" y2="48" stroke="#DCE1DD" strokeWidth="1" />
                     <path
@@ -362,7 +362,7 @@ export function ModelTrainingAnimation() {
                     style={pauseStyle}
                   >
                     <span className="font-measure inline-block rounded-br bg-threshold px-1.5 py-0.5 text-[10px] font-bold text-white">
-                      Jendela 4,0 s · 88.200 sampel
+                      Window 4,0 s · 88.200 samples
                     </span>
                   </div>
                 </div>
@@ -481,7 +481,7 @@ export function ModelTrainingAnimation() {
                   <div className="rounded border border-border bg-surface px-3 py-2">
                     <div className="text-xs font-bold text-ink">Random Forest + MFCC</div>
                     <div className="font-measure text-[11px] text-ink-muted">
-                      200 pohon · max_depth 30 · latih 2,15 s
+                      200 trees · max_depth 30 · train 2,15 s
                     </div>
                   </div>
                   <div className="rounded border border-border bg-surface px-3 py-2">

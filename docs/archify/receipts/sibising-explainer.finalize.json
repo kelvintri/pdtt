@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "explainer",
   "quality": "showcase",
-  "startedAt": "2026-12-14T05:33:32.173Z",
+  "startedAt": "2026-12-14T07:38:53.026Z",
   "specification": {
     "path": "D:\\Project\\pdtt\\docs\\archify\\sibising-explainer.archify.md",
-    "sha256": "2cc1c3924b30ee39be08937cffc04b505c0e6a19f5a53459e4540d11d6755904",
-    "bytes": 11202
+    "sha256": "6133ac8592ecce74064fa01f00d0f2cc6909dbe67b15038717c9707e8b8c0b87",
+    "bytes": 11164
   },
   "artifact": {
     "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\sibising-explainer.html",
-    "sha256": "42633b5d0a517973a103440735d16082123ef96063c9336b123f6bae01b7c476",
-    "bytes": 921940
+    "sha256": "a7722943357830f63d0184a36e17394f71c21c52d3b45ceed1cad3a76d03d77f",
+    "bytes": 921896
   },
   "stages": {
     "browser-check": {
@@ -44,8 +44,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "2cc1c3924b30ee39be08937cffc04b505c0e6a19f5a53459e4540d11d6755904",
-          "bytes": 11202
+          "sha256": "6133ac8592ecce74064fa01f00d0f2cc6909dbe67b15038717c9707e8b8c0b87",
+          "bytes": 11164
         },
         "validation": {
           "checksPassed": 5,
@@ -76,14 +76,14 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "f225c3bd-a915-4d8d-968f-8353acd24807",
+        "receiptId": "8cdeae36-b933-4022-8466-d48fe4bb8cd9",
         "ok": true,
         "command": "deliver",
         "type": "explainer",
         "input": "D:\\Project\\pdtt\\docs\\archify\\sibising-explainer.archify.md",
         "output": "D:\\Project\\pdtt\\frontend\\public\\archify\\sibising-explainer.html",
         "explainer": {
-          "preparedSha256": "47482ff512f56b005f88c30e5bd95e68a2ddcda405f5234009328f8aaf3eb327",
+          "preparedSha256": "0725577391908dc62ee32e970c36400510301ea7c2ecfb085b9181fc38cf30da",
           "dependencies": [
             {
               "kind": "repository",
@@ -153,18 +153,18 @@
               "kind": "diagram-spec",
               "id": "analyze-flow",
               "inline": true,
-              "sha256": "6cdfb1584a17a1fb9cf8247e4ba79f7f9b6d79dca69c98364111aaf42d6a9fc1",
-              "bytes": 1577
+              "sha256": "360a85ec30059bf2c278308f0862190de8b08570a5ae94be37ebec43c78ec0a6",
+              "bytes": 1578
             }
           ]
         },
         "specification": {
-          "sha256": "2cc1c3924b30ee39be08937cffc04b505c0e6a19f5a53459e4540d11d6755904",
-          "bytes": 11202
+          "sha256": "6133ac8592ecce74064fa01f00d0f2cc6909dbe67b15038717c9707e8b8c0b87",
+          "bytes": 11164
         },
         "artifact": {
-          "sha256": "42633b5d0a517973a103440735d16082123ef96063c9336b123f6bae01b7c476",
-          "bytes": 921940
+          "sha256": "a7722943357830f63d0184a36e17394f71c21c52d3b45ceed1cad3a76d03d77f",
+          "bytes": 921896
         },
         "validation": {
           "checksPassed": 5,
@@ -190,7 +190,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 368,
+      "durationMs": 382,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "D:\\Project\\pdtt\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -203,8 +203,8 @@
         "file": "D:\\Project\\pdtt\\frontend\\public\\archify\\sibising-explainer.html",
         "family": "explainer",
         "artifact": {
-          "sha256": "42633b5d0a517973a103440735d16082123ef96063c9336b123f6bae01b7c476",
-          "bytes": 921940
+          "sha256": "a7722943357830f63d0184a36e17394f71c21c52d3b45ceed1cad3a76d03d77f",
+          "bytes": 921896
         },
         "checks": [
           {
@@ -256,8 +256,8 @@
                 "ok": true,
                 "file": "<explainer:analyze-flow>",
                 "artifact": {
-                  "sha256": "d6922e90dc57820f51b1f84a6760f9387866c387a036803264b2e9479bdb4d09",
-                  "bytes": 930355
+                  "sha256": "0c5a98fc8afcf41a354f251d972f70b7deee6ee3a0b5d99fecd1793510be5104",
+                  "bytes": 930387
                 },
                 "checks": [
                   {
@@ -392,7 +392,7 @@
           ]
         },
         "provenance": "current",
-        "deliveryReceiptId": "f225c3bd-a915-4d8d-968f-8353acd24807"
+        "deliveryReceiptId": "8cdeae36-b933-4022-8466-d48fe4bb8cd9"
       }
     }
   },
@@ -406,8 +406,8 @@
     "summaryReceipt": "D:\\Project\\pdtt\\docs\\archify\\receipts\\sibising-explainer.finalize-summary.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-14T05:33:36.235Z",
-  "durationMs": 4062,
+  "finishedAt": "2026-12-14T07:38:57.083Z",
+  "durationMs": 4057,
   "update": {
     "status": "current",
     "installedVersion": "3.3.5",

@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "sequence",
   "quality": "showcase",
-  "startedAt": "2026-12-14T04:54:06.925Z",
+  "startedAt": "2026-12-14T07:38:41.096Z",
   "specification": {
     "path": "D:\\Project\\pdtt\\docs\\archify\\02-alur-analisis-sequence.json",
-    "sha256": "bc0221e29b475f008fd25d5905c5a515a6dc334664e33b05fb41ea394927770a",
-    "bytes": 4269
+    "sha256": "4857b64bfef09d6d39a9a9c834ad7116e6bf8f2dd34e28e8c1808d41ef2cfb2b",
+    "bytes": 4273
   },
   "artifact": {
     "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\02-alur-analisis-sequence.html",
-    "sha256": "0564211b20d54953b2e30b3d117104780446149f10b8af867cabbaecc786550c",
-    "bytes": 934249
+    "sha256": "31d4462dfc2c693dbf4b51bf1c86f82142a09617873e905d4430539563ae23b1",
+    "bytes": 934253
   },
   "stages": {
     "validate": {
@@ -40,8 +40,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "bc0221e29b475f008fd25d5905c5a515a6dc334664e33b05fb41ea394927770a",
-          "bytes": 4269
+          "sha256": "4857b64bfef09d6d39a9a9c834ad7116e6bf8f2dd34e28e8c1808d41ef2cfb2b",
+          "bytes": 4273
         },
         "validation": {
           "checksPassed": 9,
@@ -56,7 +56,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 816,
+      "durationMs": 862,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "D:\\Project\\pdtt\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -72,19 +72,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "c67a300f-6254-417f-a50b-2a9e48fffa4f",
+        "receiptId": "6f54b621-dc63-4f5b-92a0-65ee85f62a65",
         "ok": true,
         "command": "deliver",
         "type": "sequence",
         "input": "D:\\Project\\pdtt\\docs\\archify\\02-alur-analisis-sequence.json",
         "output": "D:\\Project\\pdtt\\frontend\\public\\archify\\02-alur-analisis-sequence.html",
         "specification": {
-          "sha256": "bc0221e29b475f008fd25d5905c5a515a6dc334664e33b05fb41ea394927770a",
-          "bytes": 4269
+          "sha256": "4857b64bfef09d6d39a9a9c834ad7116e6bf8f2dd34e28e8c1808d41ef2cfb2b",
+          "bytes": 4273
         },
         "artifact": {
-          "sha256": "0564211b20d54953b2e30b3d117104780446149f10b8af867cabbaecc786550c",
-          "bytes": 934249
+          "sha256": "31d4462dfc2c693dbf4b51bf1c86f82142a09617873e905d4430539563ae23b1",
+          "bytes": 934253
         },
         "validation": {
           "checksPassed": 9,
@@ -116,7 +116,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 283,
+      "durationMs": 295,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "D:\\Project\\pdtt\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -128,8 +128,8 @@
         "ok": true,
         "file": "D:\\Project\\pdtt\\frontend\\public\\archify\\02-alur-analisis-sequence.html",
         "artifact": {
-          "sha256": "0564211b20d54953b2e30b3d117104780446149f10b8af867cabbaecc786550c",
-          "bytes": 934249
+          "sha256": "31d4462dfc2c693dbf4b51bf1c86f82142a09617873e905d4430539563ae23b1",
+          "bytes": 934253
         },
         "checks": [
           {
@@ -260,20 +260,22 @@
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "c67a300f-6254-417f-a50b-2a9e48fffa4f"
+        "deliveryReceiptId": "6f54b621-dc63-4f5b-92a0-65ee85f62a65"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 1754,
+      "durationMs": 1833,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "D:\\Project\\pdtt\\.agents\\skills\\archify\\bin\\archify.mjs",
         "browser-check",
         "D:\\Project\\pdtt\\frontend\\public\\archify\\02-alur-analisis-sequence.html",
         "--json",
-        "--require-provenance"
+        "--require-provenance",
+        "--out-dir",
+        "D:\\Project\\pdtt\\docs\\archify\\receipts"
       ],
       "execution": "in-process",
       "receipt": {
@@ -284,11 +286,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "c67a300f-6254-417f-a50b-2a9e48fffa4f",
+        "deliveryReceiptId": "6f54b621-dc63-4f5b-92a0-65ee85f62a65",
         "artifact": {
           "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\02-alur-analisis-sequence.html",
-          "sha256": "0564211b20d54953b2e30b3d117104780446149f10b8af867cabbaecc786550c",
-          "bytes": 934249
+          "sha256": "31d4462dfc2c693dbf4b51bf1c86f82142a09617873e905d4430539563ae23b1",
+          "bytes": 934253
         },
         "state": {
           "detail": "read",
@@ -1041,6 +1043,7 @@
           "contactSheet": null
         },
         "sidecars": {
+          "directory": "D:\\Project\\pdtt\\docs\\archify\\receipts",
           "receipt": "02-alur-analisis-sequence.browser-check.json",
           "files": []
         }
@@ -1053,9 +1056,9 @@
   },
   "diagnostics": [],
   "evidence": {
-    "receipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\02-alur-analisis-sequence.finalize.json",
-    "summaryReceipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\02-alur-analisis-sequence.finalize-summary.json",
-    "browserCheckReceipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\02-alur-analisis-sequence.browser-check.json"
+    "receipt": "D:\\Project\\pdtt\\docs\\archify\\receipts\\02-alur-analisis-sequence.finalize.json",
+    "summaryReceipt": "D:\\Project\\pdtt\\docs\\archify\\receipts\\02-alur-analisis-sequence.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Project\\pdtt\\docs\\archify\\receipts\\02-alur-analisis-sequence.browser-check.json"
   },
   "visualReview": "not-requested",
   "repositoryReferences": {
@@ -1063,8 +1066,8 @@
     "revision": "5566ee03ec8b36f8c5c8bf84644ca6342bccac50",
     "count": 5
   },
-  "finishedAt": "2026-12-14T04:54:10.248Z",
-  "durationMs": 3322,
+  "finishedAt": "2026-12-14T07:38:44.657Z",
+  "durationMs": 3561,
   "update": {
     "status": "current",
     "installedVersion": "3.3.5",

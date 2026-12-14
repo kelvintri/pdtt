@@ -80,8 +80,8 @@ const LAYER_BREAKDOWNS: LayerBreakdownSpec[] = [
         detail: 'Memfilter zona, memanggil detail lokasi paralel (Promise.all), lalu merender grafik Recharts 24 jam.',
       },
       {
-        heading: 'Pratinjau & unggah',
-        detail: 'Memvalidasi ekstensi berkas, memutar pratinjau URL.createObjectURL(file), dan mengirim FormData ke POST /api/v1/analyze.',
+        heading: 'Preview & unggah',
+        detail: 'Memvalidasi ekstensi file, memutar preview URL.createObjectURL(file), dan mengirim FormData ke POST /api/v1/analyze.',
       },
       {
         heading: 'Normalisasi hasil',
@@ -99,7 +99,7 @@ const LAYER_BREAKDOWNS: LayerBreakdownSpec[] = [
     whatHappens: [
       {
         heading: 'Aset statis & SPA',
-        detail: 'Menyajikan bundel React dan /archify/*.html dengan gzip serta cache 30 hari di /assets/.',
+        detail: 'Menyajikan bundle React dan /archify/*.html dengan gzip serta cache 30 hari di /assets/.',
       },
       {
         heading: 'Proxy bebas CORS',
@@ -110,7 +110,7 @@ const LAYER_BREAKDOWNS: LayerBreakdownSpec[] = [
         detail: 'Membatasi client_max_body_size 50M dengan proxy_read_timeout 120s untuk proses audio.',
       },
     ],
-    notResponsibleFor: 'Tidak menjalankan Python, dsp/AI, ataupun kueri langsung ke MongoDB.',
+    notResponsibleFor: 'Tidak menjalankan Python, DSP/AI, ataupun query langsung ke MongoDB.',
   },
   {
     id: 'backend',
@@ -125,7 +125,7 @@ const LAYER_BREAKDOWNS: LayerBreakdownSpec[] = [
       },
       {
         heading: 'Validasi & waktu',
-        detail: 'Menolak berkas 0 byte atau > 50 MB dan mengurai recorded_hour ISO-8601 lewat parse_recorded_at().',
+        detail: 'Menolak file 0 byte atau > 50 MB dan mengurai recorded_hour ISO-8601 lewat parse_recorded_at().',
       },
       {
         heading: 'Dekode 22.050 Hz',
@@ -146,11 +146,11 @@ const LAYER_BREAKDOWNS: LayerBreakdownSpec[] = [
     files: 'ml/config.py · ml/features.py · ml/train_cnn.py · backend/app/inference.py',
     whatHappens: [
       {
-        heading: 'Pembobotan-A IEC 61672-1',
+        heading: 'A-weighting IEC 61672-1',
         detail: 'Filter IIR SOS menghitung Leq dan puncak dB(A) terhadap ambang 70,0 dB(A) KepmenLH No. 48/1996.',
       },
       {
-        heading: 'Jendela geser 4,0 s',
+        heading: 'Sliding window 4,0 s',
         detail: 'Memotong audio > 4,0 s tiap hop 1,0 s (88.200 sampel) atau zero-padding untuk klip pendek.',
       },
       {
@@ -159,7 +159,7 @@ const LAYER_BREAKDOWNS: LayerBreakdownSpec[] = [
       },
       {
         heading: 'Inferensi UrbanNoiseCNN',
-        detail: 'Memprediksi 6 kelas per jendela lalu merata-ratakan probabilitas dalam 8,37 ms/klip.',
+        detail: 'Memprediksi 6 kelas per window lalu merata-ratakan probabilitas dalam 8,37 ms/klip.',
       },
     ],
     notResponsibleFor: 'Tidak menangani HTTP atau database; hanya memproses sinyal float32.',
@@ -312,7 +312,7 @@ const ARCHIFY_DIAGRAMS: ArchifyDiagramSpec[] = [
     label: 'Skema NoSQL MongoDB',
     title: 'Diagram Entitas 3 Koleksi NoSQL MongoDB',
     src: '/archify/04-skema-nosql-erd.html',
-    caption: 'Relasi dokumen locations, recordings, dan model_evaluations beserta indeks kueri 24 jam.',
+    caption: 'Relasi dokumen locations, recordings, dan model_evaluations beserta indeks query 24 jam.',
   },
   {
     id: 'exp',
@@ -329,18 +329,18 @@ const PIPELINE_STAGES: PipelineStageSpec[] = [
     stepNumber: '01',
     shortLabel: 'Unggah & Dekode',
     title: 'Standardisasi Audio',
-    ioSummary: '.wav/.mp3/.ogg/.m4a/.webm (≤ 50 MB) → Array float32 mono 22.050 Hz & WAV kanonik',
-    processText: 'Validasi ukuran, waktu ISO-8601, dan transkode ke mono 22.050 Hz (fallback ffmpeg).',
+    ioSummary: '.wav/.mp3/.ogg/.m4a/.webm (≤ 50 MB) → Array float32 mono 22.050 Hz & WAV standar',
+    processText: 'Validasi ukuran, waktu ISO-8601, dan konversi ke mono 22.050 Hz (fallback ffmpeg).',
     formulaOrParams: 'sr = 22.050 Hz · mono · maks 50 MB · PCM_16',
     sourceFiles: 'routes.py · audio_utils.py · ml/features.py',
   },
   {
     id: 'windowing',
     stepNumber: '02',
-    shortLabel: 'Jendela Geser',
-    title: 'Segmentasi Jendela 4,0 Detik',
-    ioSummary: 'Audio durasi bebas → Batch N jendela seragam (N, 88.200 sampel)',
-    processText: 'Audio > 4,0 s dipotong tiap hop 1,0 s (+ jendela ekor ≥ 0,25 s); klip pendek diberi zero-padding.',
+    shortLabel: 'Sliding Window',
+    title: 'Sliding Window 4,0 Detik',
+    ioSummary: 'Audio durasi bebas → Batch N window seragam (N, 88.200 sampel)',
+    processText: 'Audio > 4,0 s dipotong tiap hop 1,0 s (+ tail window ≥ 0,25 s); klip pendek diberi zero-padding.',
     formulaOrParams: 'WINDOW_SEC = 4,0 s (88.200) · SLIDING_HOP = 1,0 s · min_tail = 0,25 s',
     sourceFiles: 'ml/config.py · ml/features.py',
   },
@@ -348,9 +348,9 @@ const PIPELINE_STAGES: PipelineStageSpec[] = [
     id: 'dba',
     stepNumber: '03',
     shortLabel: 'Estimasi dB(A)',
-    title: 'Pembobotan-A IEC 61672-1',
+    title: 'A-weighting IEC 61672-1',
     ioSummary: 'Gelombang mono + ambang zona → Leq dB(A), puncak dB(A), dan status normal/bising',
-    processText: 'Filter IIR SOS pembobotan-A IEC 61672-1 (0,0 dB di 1 kHz) menghitung Leq terhadap 70,0 dB(A) KepmenLH.',
+    processText: 'Filter IIR SOS A-weighting IEC 61672-1 (0,0 dB di 1 kHz) menghitung Leq terhadap 70,0 dB(A) KepmenLH.',
     formulaOrParams: 'Leq = 10·log10(mean(10^(dB_frame/10))) · offset = 94,0 dB · batas = 70,0 dB(A)',
     sourceFiles: 'ml/features.py (design_a_weighting_sos, estimate_noise_level)',
   },
@@ -359,8 +359,8 @@ const PIPELINE_STAGES: PipelineStageSpec[] = [
     stepNumber: '04',
     shortLabel: 'Ekstraksi Fitur',
     title: 'MFCC 244-d & Mel-Spectrogram',
-    ioSummary: 'Batch jendela (N, 88.200) → Matriks MFCC (N, 244) & Mel-Spec (N, 128, 173)',
-    processText: 'Menghitung 40 MFCC+delta+delta-2 (+4 spektral) serta log-power Mel-Spectrogram 128 pita + PNG.',
+    ioSummary: 'Batch window (N, 88.200) → Matriks MFCC (N, 244) & Mel-Spec (N, 128, 173)',
+    processText: 'Menghitung 40 MFCC+delta+delta-2 (+4 spektral) serta log-power Mel-Spectrogram 128 Mel band + PNG.',
     formulaOrParams: 'n_fft = 2048 · hop = 512 · 244 fitur MFCC · Mel (128 × 173)',
     sourceFiles: 'ml/features.py · audio_utils.py',
   },
@@ -369,8 +369,8 @@ const PIPELINE_STAGES: PipelineStageSpec[] = [
     stepNumber: '05',
     shortLabel: 'Klasifikasi AI',
     title: 'Inferensi Model & Mean-Pooling',
-    ioSummary: 'Tensor fitur N jendela → Label kelas dominan + 6 probabilitas softmax',
-    processText: 'Merata-ratakan probabilitas lintas jendela memakai UrbanNoiseCNN (8,37 ms/klip, akurasi lapangan 70,00%).',
+    ioSummary: 'Tensor fitur N window → Label kelas dominan + 6 probabilitas softmax',
+    processText: 'Merata-ratakan probabilitas lintas window memakai UrbanNoiseCNN (8,37 ms/klip, akurasi lapangan 70,00%).',
     formulaOrParams: 'UrbanNoiseCNN (32-64-128-256) · 1,63 MB · 8,37 ms/klip',
     sourceFiles: 'backend/app/inference.py · ml/train_cnn.py',
   },
@@ -392,7 +392,7 @@ const API_ENDPOINTS: Array<{ method: string; path: string; purpose: string }> = 
   { method: 'GET', path: '/api/v1/dashboard/location/{id}', purpose: 'Detail lokasi & insiden bising terbaru' },
   { method: 'GET', path: '/api/v1/recordings', purpose: 'Daftar rekaman dengan filter lokasi/status/kelas' },
   { method: 'GET', path: '/api/v1/recordings/{id}/spectrogram', purpose: 'Unduh citra PNG Mel-Spectrogram' },
-  { method: 'GET', path: '/api/v1/models/metrics', purpose: 'Metrik tolok ukur RF, SVM, dan 2D-CNN' },
+  { method: 'GET', path: '/api/v1/models/metrics', purpose: 'Metrik benchmark RF, SVM, dan 2D-CNN' },
   { method: 'GET / POST', path: '/api/v1/locations', purpose: 'Baca atau tambah titik pantau & baku mutu' },
   { method: 'GET', path: '/api/v1/health', purpose: 'Status MongoDB/mongomock & kesiapan model' },
 ];
@@ -413,7 +413,7 @@ const NOSQL_COLLECTIONS: Array<{ name: string; countNote: string; role: string; 
   {
     name: 'model_evaluations',
     countNote: '4 dokumen',
-    role: 'Ringkasan tolok ukur dari model_comparison.json.',
+    role: 'Ringkasan benchmark dari model_comparison.json.',
     fields: 'model_name · val_metrics · test_metrics · field_metrics',
   },
 ];

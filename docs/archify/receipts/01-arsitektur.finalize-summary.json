@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "D:\\Project\\pdtt\\docs\\archify\\01-arsitektur.json",
-    "sha256": "257be7dfc5f551da094690dd84608a3227b410145dcace2e3050467f063b4577",
-    "bytes": 6212
+    "sha256": "91015def24d9be0553f555fc88bf2e2cae483d3299ace6f30fa9796a568d46fe",
+    "bytes": 6214
   },
   "artifact": {
     "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\01-arsitektur.html",
-    "sha256": "ee0c50c2a5b61469f561ea5c95495f0117139936862a0170a9a9a052bf582b30",
-    "bytes": 952792
+    "sha256": "1966a46e5f07f0984ac7345bad358c49309bd930be0dfda051b04967f9d03799",
+    "bytes": 952794
   },
   "gates": {
     "validate": "pass",
@@ -28,9 +28,9 @@
     "truncated": false
   },
   "evidence": {
-    "receipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\01-arsitektur.finalize.json",
-    "summaryReceipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\01-arsitektur.finalize-summary.json",
-    "browserCheckReceipt": "D:\\Project\\pdtt\\frontend\\public\\archify\\01-arsitektur.browser-check.json"
+    "receipt": "D:\\Project\\pdtt\\docs\\archify\\receipts\\01-arsitektur.finalize.json",
+    "summaryReceipt": "D:\\Project\\pdtt\\docs\\archify\\receipts\\01-arsitektur.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Project\\pdtt\\docs\\archify\\receipts\\01-arsitektur.browser-check.json"
   },
   "repositoryReferences": {
     "status": "verified",
@@ -64,12 +64,12 @@
     "availableVersion": "3.3.5",
     "releaseNotes": null,
     "checkedAt": "2026-12-14T04:54:02.615Z",
-    "source": "network",
+    "source": "cache",
     "noticeRequired": false,
     "noticeText": null
   },
   "visualReview": "not-requested",
-  "durationMs": 4151,
+  "durationMs": 4029,
   "browserCheck": {
     "requested": true,
     "ran": true

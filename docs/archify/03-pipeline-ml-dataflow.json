@@ -46,7 +46,7 @@
       "id": "windowing",
       "type": "backend",
       "label": "Mono 22.050 Hz & Window",
-      "sublabel": "jendela 4,0s / hop 1,0s",
+      "sublabel": "window 4,0s / hop 1,0s",
       "tag": "88.200 sampel",
       "stage": 1,
       "row": 1,
@@ -148,14 +148,14 @@
       "title": "Mengapa 2D-CNN Dipilih Jadi Model Aktif?",
       "items": [
         "SVM-RBF unggul pada uji US8K Fold 9-10 (87,37%), tetapi turun menjadi 58,33% pada audio lapangan nyata.",
-        "2D-CNN mempertahankan akurasi tertinggi pada uji pergeseran domain (70,00%), tercepat (8,37 ms), dan terkecil (1,63 MB)."
+        "2D-CNN mempertahankan akurasi tertinggi pada uji domain shift (70,00%), tercepat (8,37 ms), dan terkecil (1,63 MB)."
       ]
     },
     {
       "dot": "rose",
       "title": "Jalur Akustik Berstandar Regulasi",
       "items": [
-        "Pembobotan frekuensi A mengikuti IEC 61672-1 sebelum agregasi energi ekuivalen Leq.",
+        "Filter A-weighting mengikuti IEC 61672-1 sebelum agregasi energi ekuivalen Leq.",
         "Status NORMAL atau BISING ditentukan dari ambang 70,0 dB(A) KepmenLH No. 48 Tahun 1996."
       ]
     }

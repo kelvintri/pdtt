@@ -1,6 +1,9 @@
 # SiBising Kota: Sistem Klasifikasi dan Pemantauan Kebisingan Kota
 
 **Kasus 6 Pengolahan Data Tidak Terstruktur (PDTT)**  
+**Institusi:** Program Studi S1 Sistem Informasi, Fakultas Informatika dan Komputer, Institut Teknologi dan Bisnis (ITB) STIKOM Bali  
+**Dosen Pengampu:** Putu Adi Guna Permana, S.Kom., M.Kom.  
+**Tim Penyusun:** Kelvin Triansyah (`230030451`), Sultan Ahmad Nizar (`230030604`), Hendro Utomo (`230030508`)  
 **Repositori:** [https://github.com/kelvintri/pdtt](https://github.com/kelvintri/pdtt)
 
 **SiBising Kota** adalah sistem pemantauan dan klasifikasi sumber kebisingan perkotaan menyeluruh (*end-to-end*) untuk mendukung pengawasan ketertiban dan baku mutu lingkungan oleh **Satpol PP** dan **Dinas Lingkungan Hidup (DLH)**. Sistem ini memadukan pemodelan kecerdasan buatan pada audio tidak terstruktur (**2D-CNN + SpecAugment** pada *Mel-Spectrogram* serta **Random Forest** dan **SVM-RBF** pada MFCC 244 dimensi), estimasi tingkat tekanan suara terbobot-A ($L_{eq}$ dB(A)) sesuai standar **IEC 61672-1**, dan evaluasi kepatuhan terhadap **KepmenLH No. 48 Tahun 1996** (`70.0 dB(A)` untuk kawasan pasar, terminal, dan kawasan wisata). Seluruh hasil analisis disimpan dalam basis data dokumen **NoSQL MongoDB** (dengan cadangan persisten `mongomock` berbasis JSON), dilayani melalui antarmuka pemrograman REST **FastAPI**, serta disajikan pada aplikasi web **React, TypeScript, dan Recharts**.
@@ -68,6 +71,7 @@ pdtt/
 ├── deliverables/             # Luaran akhir (PDF Laporan, Artikel, Salindia PPTX/PDF, Notebook)
 ├── docs/
 │   ├── shared/               # metadata.tex, references.bib, results_macros.tex, sync_results.py
+│   ├── proposal/             # Sumber XeLaTeX Proposal Proyek (3 anggota, 270 klip rencana)
 │   ├── laporan/              # Sumber XeLaTeX Laporan Akhir
 │   ├── artikel/              # Sumber XeLaTeX Artikel Ilmiah (2-kolom IEEE/SINTA)
 │   ├── slides/               # Pembangun salindia PPTX dan PDF 16:9 (build_slides.py)
@@ -152,7 +156,8 @@ Hasil verifikasi terakhir mencatat seluruh **`14/14` pengujian `pytest` lolos** 
 # Sinkronkan metrik nyata ke makro LaTeX
 .\.venv\Scripts\python.exe docs\shared\sync_results.py
 
-# Kompilasi Laporan Akhir dan Artikel Ilmiah (memerlukan MiKTeX XeLaTeX dan Times New Roman)
+# Kompilasi Proposal, Laporan Akhir, dan Artikel Ilmiah (memerlukan MiKTeX XeLaTeX dan Times New Roman)
+cd docs\proposal; xelatex main.tex; bibtex main; xelatex main.tex; xelatex main.tex; cd ..\..
 cd docs\laporan; xelatex main.tex; bibtex main; xelatex main.tex; xelatex main.tex; cd ..\..
 cd docs\artikel; xelatex main.tex; bibtex main; xelatex main.tex; xelatex main.tex; cd ..\..
 
@@ -166,6 +171,7 @@ cd docs\artikel; xelatex main.tex; bibtex main; xelatex main.tex; xelatex main.t
 
 | Berkas Luaran | Format | Keterangan |
 |---|---|---|
+| [`deliverables/Proposal_Proyek_Kasus6_Kebisingan_Kota.pdf`](deliverables/Proposal_Proyek_Kasus6_Kebisingan_Kota.pdf) | PDF (7 halaman, Times New Roman 12 pt, spasi 1,15) | Proposal proyek kelompok (3 anggota) beserta lembar log lapangan |
 | [`deliverables/Laporan_Akhir_Kasus6_Kebisingan_Kota.pdf`](deliverables/Laporan_Akhir_Kasus6_Kebisingan_Kota.pdf) | PDF (23 halaman, Times New Roman 12 pt, spasi 1,15) | Laporan akhir lengkap 9 bab dan Daftar Pustaka |
 | [`deliverables/Artikel_Ilmiah_Kasus6_Kebisingan_Kota.pdf`](deliverables/Artikel_Ilmiah_Kasus6_Kebisingan_Kota.pdf) | PDF (9 halaman, 2 kolom IEEE/SINTA) | Artikel ilmiah berbahasa Indonesia dan Inggris siap publikasi |
 | [`deliverables/Slide_Presentasi_Kasus6_Kebisingan_Kota.pptx`](deliverables/Slide_Presentasi_Kasus6_Kebisingan_Kota.pptx) | PPTX (14 salindia, 16:9) | Dek presentasi lengkap beserta catatan pembicara |

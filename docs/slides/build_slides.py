@@ -253,24 +253,19 @@ def build_slides_data(ctx: dict[str, Any]) -> list[dict[str, Any]]:
 
     members = [
         [
-            meta.get("AnggotaSatuNama", "[Nama Anggota 1]"),
-            meta.get("AnggotaSatuNIM", "[NIM 1]"),
-            "Akuisisi Data US8K dan 60 Klip Lapangan",
+            meta.get("AnggotaSatuNama", "Kelvin Triansyah"),
+            meta.get("AnggotaSatuNIM", "230030451"),
+            "Pengolahan Data, Model RF/SVM/2D-CNN, FastAPI, NoSQL, dan Colab",
         ],
         [
-            meta.get("AnggotaDuaNama", "[Nama Anggota 2]"),
-            meta.get("AnggotaDuaNIM", "[NIM 2]"),
-            "Ekstraksi Fitur, RF/SVM/2D-CNN, dan Notebook Colab",
+            meta.get("AnggotaDuaNama", "Sultan Ahmad Nizar"),
+            meta.get("AnggotaDuaNIM", "230030604"),
+            "Penyusunan Proposal, Kurasi Literatur, Laporan Akhir, dan Artikel",
         ],
         [
-            meta.get("AnggotaTigaNama", "[Nama Anggota 3]"),
-            meta.get("AnggotaTigaNIM", "[NIM 3]"),
-            "Layanan FastAPI, Koleksi NoSQL, dan Alur Inferensi",
-        ],
-        [
-            meta.get("AnggotaEmpatNama", "[Nama Anggota 4]"),
-            meta.get("AnggotaEmpatNIM", "[NIM 4]"),
-            "Antarmuka React, Pengujian E2E, dan Dokumentasi",
+            meta.get("AnggotaTigaNama", "Hendro Utomo"),
+            meta.get("AnggotaTigaNIM", "230030508"),
+            "Perekaman Lapangan, Proposal, Antarmuka Web, Uji Coba, dan Presentasi",
         ],
     ]
 

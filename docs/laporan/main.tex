@@ -123,7 +123,6 @@
     \AnggotaSatuNama{} & (\AnggotaSatuNIM{}) \\
     \AnggotaDuaNama{} & (\AnggotaDuaNIM{}) \\
     \AnggotaTigaNama{} & (\AnggotaTigaNIM{}) \\
-    \AnggotaEmpatNama{} & (\AnggotaEmpatNIM{}) \\
   \end{tabular}\\[0.4cm]
   \rule{0.75\textwidth}{0.8pt}
 
@@ -182,7 +181,7 @@ Laju urbanisasi dan intensitas aktivitas ekonomi di kawasan perkotaan Indonesia 
 
 Di lapangan, satuan tugas pengawasan daerah seperti Satpol PP dan Dinas Lingkungan Hidup (DLH) kerap menghadapi dua kendala operasional saat menangani aduan kebisingan di titik keramaian publik yang mencakup pasar tradisional, terminal angkutan umum, dan kawasan wisata. Pertama, penggunaan alat ukur \textit{Sound Level Meter} (SLM) konvensional atau catatan inspeksi manual hanya menghasilkan angka agregat amplitudo tanpa menginformasikan jenis sumber suara dominan yang memicu pelanggaran baku mutu---baik yang berasal dari klakson kendaraan, sirene darurat, mesin kendaraan stasioner, musik jalanan, pekerjaan alat berat, maupun keramaian pengunjung. Kedua, rekaman audio lapangan berbentuk data tidak terstruktur (\textit{unstructured audio data}) sulit diindeks, ditelusuri kembali berdasarkan waktu dan lokasi, serta dianalisis secara agregat sepanjang siklus 24 jam tanpa infrastruktur pengelolaan data dan kecerdasan buatan yang terintegrasi.
 
-Perkembangan pemrosesan sinyal akustik dan pemelajaran mendalam (\textit{deep learning}) memungkinkan konversi gelombang suara mentah menjadi representasi waktu-frekuensi seperti \textit{Mel-Frequency Cepstral Coefficients} (MFCC) \cite{davis1980comparison} dan \textit{Mel-Spectrogram}. Representasi tersebut selanjutnya dapat diklasifikasikan secara otomatis menggunakan model klasik maupun \textit{Convolutional Neural Network} (CNN) \cite{piczak2015environmental, zaman2023survey}. Ketersediaan \textit{dataset} beranotasi seperti UrbanSound8K \cite{salamon2014dataset} menyediakan fondasi pelatihan model yang terstandardisasi, meskipun penerapan pada lingkungan kota nyata tetap menuntut pengujian lintas domain (\textit{domain-shift}) terhadap rekaman lapangan dengan karakteristik akustik bervariasi \cite{picaut2021smartphone}.
+Perkembangan pemrosesan sinyal akustik dan pemelajaran mendalam (\textit{deep learning}) memungkinkan konversi gelombang suara mentah menjadi representasi waktu-frekuensi seperti \textit{Mel-Frequency Cepstral Coefficients} (MFCC) \cite{davis1980comparison} dan \textit{Mel-Spectrogram}. Representasi tersebut selanjutnya dapat diklasifikasikan secara otomatis menggunakan model klasik maupun \textit{Convolutional Neural Network} (CNN) \cite{piczak2015environmental, zaman2023survey}. Studi kebisingan di Indonesia turut menegaskan urgensi pengawasan berstandar baku mutu 70 dB(A), seperti temuan di kawasan perdagangan Gianyar \cite{suryadarmawan2025gianyar} dan korelasi volume kendaraan terhadap kebisingan di simpang empat Tabalong ($r = 0{,}63$) \cite{mumin2025tabalong}. Pada ranah klasifikasi audio, MFCC, CNN, \textit{Random Forest}, dan SVM telah diterapkan pada suara urban serta sinyal wicara lokal \cite{wahyuningtyas2021urban, anshor2025sundanese, rohmah2026sundanese}, sementara augmentasi audio seperti \textit{SpecAugment} dan pergeseran waktu meningkatkan ketahanan model pada data terbatas \cite{salamon2017augmentation}. Ketersediaan \textit{dataset} beranotasi seperti UrbanSound8K \cite{salamon2014dataset} menyediakan fondasi pelatihan model yang terstandardisasi, meskipun penerapan pada lingkungan kota nyata tetap menuntut pengujian lintas domain (\textit{domain-shift}) terhadap rekaman lapangan dengan karakteristik akustik bervariasi \cite{picaut2021smartphone}.
 
 Berdasarkan kebutuhan operasional tersebut, proyek Kasus 6 ini mengembangkan sistem terpadu \textbf{\SystemName{}} yang menggabungkan klasifikasi sumber kebisingan enam kelas berbasis 2D-CNN, estimasi tingkat tekanan suara dB(A) sesuai standar IEC 61672-1 \cite{iec2013sound}, evaluasi kepatuhan otomatis terhadap KepmenLH No. 48 Tahun 1996, serta penyimpanan fleksibel pada basis data NoSQL berorientasi dokumen yang terhubung dengan dasbor pemantauan web interaktif.
 
@@ -636,7 +635,7 @@ Layanan Aplikasi & Pembaruan dependensi keamanan Python/Node.js, pemantauan \pat
 \section{Pembagian Tugas Anggota}
 \label{sec:pembagian_tugas}
 
-Proyek \ProjectCode{} dikerjakan secara kolaboratif oleh empat anggota kelompok dengan pembagian tanggung jawab yang terstruktur sebagaimana tercantum pada Tabel~\ref{tab:pembagian_tugas}.
+Proyek \ProjectCode{} dikerjakan secara kolaboratif oleh tiga anggota kelompok dengan pembagian tanggung jawab yang terstruktur sebagaimana tercantum pada Tabel~\ref{tab:pembagian_tugas}.
 
 \begin{table}[H]
 \centering
@@ -647,13 +646,11 @@ Proyek \ProjectCode{} dikerjakan secara kolaboratif oleh empat anggota kelompok 
 \toprule
 \textbf{No} & \textbf{Nama Anggota} & \textbf{NIM} & \textbf{Peran Utama dan Kontribusi Teknis} \\
 \midrule
-1 & \AnggotaSatuNama{} & \AnggotaSatuNIM{} & \AnggotaSatuPeran{} (\texttt{ml/download\_data.py}, \texttt{ml/prepare\_field\_data.py}, kurasi 60 klip lapangan, dan \texttt{sources\_manifest.json}) \\
+1 & \AnggotaSatuNama{} & \AnggotaSatuNIM{} & \AnggotaSatuPeran{} (\texttt{ml/}, \texttt{backend/app/}, koleksi NoSQL, \texttt{docker-compose.yml}, dan buku catatan Colab) \\
 \midrule
-2 & \AnggotaDuaNama{} & \AnggotaDuaNIM{} & \AnggotaDuaPeran{} (\texttt{ml/config.py}, \texttt{ml/features.py}, \texttt{ml/train\_classical.py}, \texttt{ml/train\_cnn.py}, \texttt{ml/evaluate.py}, dan buku catatan Colab) \\
+2 & \AnggotaDuaNama{} & \AnggotaDuaNIM{} & \AnggotaDuaPeran{} (\texttt{docs/proposal/}, \texttt{docs/laporan/}, \texttt{docs/artikel/}, \texttt{docs/shared/references.bib}, dan \texttt{README.md}) \\
 \midrule
-3 & \AnggotaTigaNama{} & \AnggotaTigaNIM{} & \AnggotaTigaPeran{} (\texttt{backend/app/}, koleksi MongoDB/\texttt{mongomock}, \textit{pipeline} agregasi, \texttt{docker-compose.yml}, dan pengisian awal data lapangan) \\
-\midrule
-4 & \AnggotaEmpatNama{} & \AnggotaEmpatNIM{} & \AnggotaEmpatPeran{} (\texttt{frontend/src/}, \texttt{tests/}, penyusunan Laporan Akhir, Artikel Ilmiah, Salindia Presentasi, dan \texttt{README.md}) \\
+3 & \AnggotaTigaNama{} & \AnggotaTigaNIM{} & \AnggotaTigaPeran{} (\texttt{data/field\_recordings/}, \texttt{scripts/ingest\_phone\_recordings.py}, \texttt{frontend/src/}, \texttt{tests/}, dan \texttt{docs/slides/}) \\
 \bottomrule
 \end{tabularx}
 \end{table}

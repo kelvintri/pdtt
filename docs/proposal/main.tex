@@ -1,0 +1,304 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- XeLaTeX Fonts & Typography (Times New Roman 12pt, spasi 1.15) ---
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.84]
+
+\usepackage[indonesian]{babel}
+\addto\captionsindonesian{\renewcommand{\refname}{Daftar Pustaka}}
+\usepackage{setspace}
+\setstretch{1.15}
+
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.5cm,right=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+\urlstyle{tt}
+
+% --- Shared Metadata ---
+\input{../shared/metadata.tex}
+
+% --- Colors & Styling ---
+\definecolor{NavyPrimary}{HTML}{0F172A}
+\definecolor{TealAccent}{HTML}{0D9488}
+\definecolor{SlateMuted}{HTML}{475569}
+
+\captionsetup{font={small,rm},labelfont=bf,justification=centering,skip=4pt}
+\setlength{\parindent}{0.9cm}
+\setlength{\parskip}{2pt}
+\setlength{\floatsep}{6pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{8pt}
+
+% --- Section Headings ---
+\titleformat{\section}{\normalfont\fontsize{13}{15}\bfseries\color{NavyPrimary}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\fontsize{12}{14}\bfseries\color{NavyPrimary}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9.5}{11}\selectfont\color{SlateMuted}Proposal Proyek \NamaMataKuliah{}}
+\fancyhead[R]{\fontsize{9.5}{11}\selectfont\color{SlateMuted}Klasifikasi Sumber Kebisingan Kota}
+\fancyfoot[C]{\fontsize{10}{12}\selectfont\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ============================================================================
+% HALAMAN SAMPUL PROPOSAL
+% ============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{0.8cm}
+  {\fontsize{13}{16}\bfseries PROPOSAL PROYEK\\\NamaMataKuliah{}\par}
+  \vspace{1.4cm}
+  {\fontsize{17}{22}\bfseries\color{NavyPrimary} Klasifikasi Sumber Kebisingan Kota dari Rekaman Suara\par}
+  \vspace{0.5cm}
+  {\fontsize{12}{15}\itshape\color{TealAccent} Rencana Pengumpulan Data Lapangan, Pemodelan Klasifikasi Audio, serta Perancangan Aplikasi Web dan Basis Data NoSQL\par}
+
+  \vspace{1.8cm}
+  \rule{0.75\textwidth}{0.8pt}\\[0.4cm]
+  {\bfseries Disusun oleh:}\\[0.35cm]
+  \begin{tabular}{ll}
+    \AnggotaSatuNIM{} & \AnggotaSatuNama{} \\
+    \AnggotaDuaNIM{}  & \AnggotaDuaNama{} \\
+    \AnggotaTigaNIM{} & \AnggotaTigaNama{} \\
+  \end{tabular}\\[0.45cm]
+  \rule{0.75\textwidth}{0.8pt}
+
+  \vspace{1.6cm}
+  {\bfseries Dosen Pengampu:}\\
+  \DosenPengampu{}\\[0.9cm]
+
+  {\bfseries Repositori Proyek:}\\
+  \url{\GitHubURL}
+
+  \vfill
+  {\fontsize{12}{15}\bfseries
+  \ProgramStudi{}\\
+  \Fakultas{}\\
+  \Universitas{}\\
+  \KotaInstitusi{} --- \TanggalDokumen{}
+  \par}
+\end{center}
+\end{titlepage}
+
+% ============================================================================
+% ISI PROPOSAL
+% ============================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Latar Belakang}
+Kebisingan kota berasal dari sumber yang beragam, antara lain lalu lintas dan tempat hiburan. Alat pengukur tingkat suara menunjukkan seberapa keras suatu bunyi, tetapi tidak menjelaskan sumbernya. Informasi sumber diperlukan agar penanganan kebisingan dapat diarahkan secara tepat.
+
+Rekaman suara tergolong data tidak terstruktur yang dapat diubah menjadi fitur numerik, lalu dikenali polanya melalui model klasifikasi. Proyek ini mengklasifikasikan tiga sumber kebisingan: musik langsung akustik di kafe, musik DJ di kafe bar, dan lalu lintas persimpangan jalan raya. Data direkam sendiri di lapangan menggunakan ponsel sehingga mencerminkan suasana lingkungan sebenarnya.
+
+Penelitian di Indonesia menunjukkan kebisingan lalu lintas masih menjadi persoalan. Di kawasan perdagangan Gianyar, nilai $L_{eq}$ pada tiap waktu pengukuran melampaui baku mutu 70 dB, meskipun nilai gabungan siang dan malam masih di bawah ambang tersebut \cite{suryadarmawan2025gianyar}. Di sebuah simpang empat di Tabalong, volume kendaraan berkorelasi dengan tingkat kebisingan ($r = 0{,}63$) \cite{mumin2025tabalong}.
+
+Pada sisi pengolahan audio, \textit{Mel-Frequency Cepstral Coefficients} (MFCC) dan \textit{Convolutional Neural Network} (CNN) telah dipakai untuk klasifikasi suara perkotaan \cite{wahyuningtyas2021urban}. \textit{Random Forest} dan \textit{Support Vector Machine} (SVM) juga telah dibandingkan pada data suara berfitur MFCC, meskipun untuk klasifikasi dialek dan ucapan bahasa Sunda \cite{anshor2025sundanese, rohmah2026sundanese}.
+
+\section{Rumusan Masalah}
+\begin{enumerate}[leftmargin=1.5em]
+  \item Bagaimana mengumpulkan dan melabeli rekaman suara dari tiga sumber kebisingan secara konsisten?
+  \item Fitur audio dan model apa yang mampu membedakan ketiga sumber tersebut?
+  \item Seberapa baik model mengenali rekaman dari tempat yang tidak dipakai saat pelatihan?
+\end{enumerate}
+
+\section{Tujuan dan Manfaat}
+Proyek ini bertujuan menyusun \textit{dataset} suara lapangan, membangun model klasifikasi tiga kelas, dan membandingkan kinerja beberapa model. Model terbaik diterapkan dalam aplikasi web dengan basis data serta dasbor. Hasilnya diharapkan menjadi contoh awal pemantauan sumber kebisingan secara otomatis sekaligus bahan artikel ilmiah berformat konferensi IEEE.
+
+\section{Batasan Masalah}
+\begin{enumerate}[leftmargin=1.5em]
+  \item Klasifikasi terbatas pada tiga kelas: musik langsung (\textit{live music}) akustik, musik DJ, dan lalu lintas persimpangan.
+  \item Perekaman memakai ponsel tanpa alat kalibrator fisik sehingga proyek ini tidak mengukur tingkat kebisingan dalam satuan desibel.
+  \item Label mengikuti sumber suara yang paling dominan dalam klip.
+\end{enumerate}
+
+\section{Pengumpulan Data}
+\textit{Dataset} ditargetkan berisi \textbf{270 klip} berdurasi 10 detik, yakni 90 klip per kelas dari tiga tempat atau titik berbeda sebagaimana dirinci pada Tabel~\ref{tab:prop_data}.
+
+\begin{table}[H]
+\centering
+\caption{Rancangan Target Pengumpulan Data Lapangan}
+\label{tab:prop_data}
+\small
+\begin{tabularx}{\textwidth}{@{}l Y l r@{}}
+\toprule
+\textbf{Kelas} & \textbf{Lokasi} & \textbf{Waktu Rekam} & \textbf{Jumlah Klip} \\
+\midrule
+Live musik akustik & 3 kafe & Malam & 90 \\
+Musik DJ & 3 kafe bar & Malam & 90 \\
+Lalu lintas & 3 persimpangan jalan raya & Pagi sampai sore & 90 \\
+\midrule
+\textbf{Total} & \textbf{9 titik lokasi} & \textbf{---} & \textbf{270} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Kafe atau bar yang dipilih dapat berupa tempat terbuka di pinggir jalan. Audio yang direkam merupakan suara suasana asli (\textit{ambient}), tanpa skenario dan tanpa orang yang sengaja berbicara. Sumber data utama adalah rekaman lapangan milik tim sendiri untuk keperluan akademik. Sumber data uji awal adalah UrbanSound8K berlisensi \textit{Creative Commons Attribution-NonCommercial} (CC BY-NC) \cite{salamon2014dataset}.
+
+Prosedur perekaman di lapangan disusun dalam enam langkah:
+\begin{enumerate}[leftmargin=1.5em]
+  \item Meminta izin kepada pengelola tempat.
+  \item Memakai ponsel dan aplikasi perekam yang sama dalam format WAV, dengan peredam bising dimatikan.
+  \item Merekam total sekitar 7 menit di tiap tempat dalam 2--3 rekaman pada kondisi berbeda.
+  \item Memotong rekaman menjadi klip 10 detik dan membuang klip yang rusak atau sumber dominannya tidak jelas.
+  \item Membuang klip yang memuat percakapan dengan isi terdengar jelas.
+  \item Mencatat nama berkas, lokasi, tanggal, jam, rekaman asal, dan label tiap klip.
+\end{enumerate}
+
+\section{Metode}
+Pengolahan dijalankan menggunakan Python di Google Colab dengan pustaka \texttt{librosa} untuk analisis audio \cite{mcfee2015librosa}. Tahapan pemrosesan dan pemodelan mencakup komponen berikut:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Prapemrosesan:} Audio diubah menjadi kanal tunggal (\textit{mono}) 22.050 Hz dan durasinya diseragamkan.
+  \item \textbf{Ekstraksi fitur:} Model klasik memakai rata-rata dan simpangan baku MFCC, sedangkan CNN memakai \textit{log-mel spectrogram}.
+  \item \textbf{Pemodelan:} SVM dan \textit{Random Forest} menjadi model dasar, dengan CNN sebagai pembanding. Arsitektur CNN telah banyak diterapkan pada klasifikasi suara lingkungan \cite{piczak2015environmental}.
+  \item \textbf{Augmentasi:} Penambahan derau (\textit{noise}) dan pergeseran waktu diterapkan pada data latih saja. Augmentasi audio dapat membantu saat jumlah data terbatas \cite{salamon2017augmentation}.
+\end{itemize}
+
+Sebelum data lapangan terkumpul, alur pengolahan diuji awal memakai sampel dari \textit{dataset} publik UrbanSound8K yang memuat 10 kelas suara perkotaan \cite{salamon2014dataset}. Uji ini hanya memastikan ekstraksi fitur dan pelatihan model berjalan benar. Sampel tersebut tidak dicampur dengan rekaman lapangan, dan hasilnya tidak dipakai sebagai kinerja akhir.
+
+\section{Evaluasi}
+Pengujian dijalankan tiga putaran berdasarkan lokasi. Pada tiap putaran, dua tempat per kelas dipakai untuk melatih dan satu tempat untuk menguji. Skema ini mencegah potongan dari rekaman yang sama muncul sekaligus pada data latih dan data uji.
+
+Kinerja model diukur memakai metrik akurasi, \textit{precision}, \textit{recall}, \textit{F1-score} (\textit{macro}), \textit{confusion matrix}, serta waktu pelatihan dan waktu prediksi.
+
+\section{Evaluasi Preprocessing dan Visualisasi Fitur}
+Kondisi audio dibandingkan sebelum dan sesudah prapemrosesan pada Tabel~\ref{tab:prop_preproc}, lalu nilainya diisi setelah seluruh data lapangan terkumpul. Selain itu, fitur divisualisasikan dengan grafik bentuk gelombang (\textit{waveform}), \textit{log-mel spectrogram}, dan plot MFCC untuk tiap kelas.
+
+\begin{table}[H]
+\centering
+\caption{Templat Evaluasi Kondisi Audio Sebelum dan Sesudah Prapemrosesan}
+\label{tab:prop_preproc}
+\small
+\begin{tabularx}{\textwidth}{@{}Y p{4.2cm} p{4.2cm}@{}}
+\toprule
+\textbf{Parameter} & \textbf{Sebelum} & \textbf{Sesudah} \\
+\midrule
+\textit{Sample rate} & \rule{0pt}{11pt} & \\
+Jumlah kanal & \rule{0pt}{11pt} & \\
+Durasi per berkas & \rule{0pt}{11pt} & \\
+Amplitudo puncak & \rule{0pt}{11pt} & \\
+Jumlah berkas atau klip valid & \rule{0pt}{11pt} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Rancangan Sistem}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Basis data:} MongoDB Atlas dengan dua koleksi, yaitu \texttt{data\_input} (metadata rekaman) dan \texttt{hasil\_prediksi} (kelas, skor, waktu). \textit{Pipeline} agregasi menghitung jumlah dan persentase prediksi per kelas, lokasi, dan waktu untuk kebutuhan dasbor.
+  \item \textbf{Antarmuka pemrograman aplikasi (API):} REST API dengan FastAPI yang dilengkapi \textit{middleware} validasi berkas serta pencatatan log:
+    \begin{itemize}[leftmargin=1.2em]
+      \item \texttt{POST /predict}: menerima audio dan mengembalikan hasil prediksi.
+      \item \texttt{GET /records}: menampilkan daftar data rekaman.
+      \item \texttt{GET /stats}: menampilkan ringkasan statistik.
+    \end{itemize}
+  \item \textbf{Antarmuka web:} Halaman unggah audio yang langsung menampilkan hasil prediksi, serta dasbor berisi grafik, ringkasan, dan rekomendasi keputusan (misalnya prioritas pemantauan pada lokasi dan jam dengan sumber bising tertentu).
+  \item \textbf{Pemeliharaan:} Model dilatih ulang apabila kinerja pada data baru menurun (\textit{model drift}). Basis data dicadangkan secara berkala. Layanan API dilindungi dengan \textit{API key}, pembatasan ukuran berkas, dan pembatasan jumlah permintaan. Log kesalahan serta waktu respons peladen dipantau rutin.
+\end{itemize}
+
+\section{Jadwal dan Pembagian Tugas}
+Jadwal kerja pada Tabel~\ref{tab:prop_jadwal} merupakan usulan enam minggu yang disesuaikan dengan tenggat mata kuliah, sedangkan pembagian tanggung jawab anggota tim tercantum pada Tabel~\ref{tab:prop_tugas}.
+
+\begin{table}[H]
+\centering
+\caption{Usulan Jadwal Pelaksanaan Proyek (6 Minggu)}
+\label{tab:prop_jadwal}
+\small
+\begin{tabularx}{\textwidth}{@{}c Y@{}}
+\toprule
+\textbf{Minggu} & \textbf{Kegiatan} \\
+\midrule
+1 & Finalisasi proposal, survei lokasi, izin, uji rekam, uji awal dengan UrbanSound8K \\
+2--3 & Perekaman, pemotongan, dan pelabelan \\
+4 & Ekstraksi fitur dan pelatihan model \\
+5 & Evaluasi model, pembuatan basis data, API, dan aplikasi web \\
+6 & Uji sistem, penulisan artikel IEEE, dan penyusunan bahan presentasi \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Pembagian Tugas di Antara Tiga Anggota Kelompok}
+\label{tab:prop_tugas}
+\small
+\begin{tabularx}{\textwidth}{@{}l l Y@{}}
+\toprule
+\textbf{NIM} & \textbf{Anggota} & \textbf{Tanggung Jawab Utama} \\
+\midrule
+\AnggotaSatuNIM{} & \AnggotaSatuNama{} & Pengolahan data dan model \\
+\AnggotaDuaNIM{}  & \AnggotaDuaNama{}  & Proposal dan artikel \\
+\AnggotaTigaNIM{} & \AnggotaTigaNama{} & Perekaman, proposal, dan presentasi \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+% DAFTAR PUSTAKA
+% ============================================================================
+\vspace{0.3cm}
+\bibliographystyle{IEEEtran}
+\bibliography{../shared/references}
+
+% ============================================================================
+% LAMPIRAN: LEMBAR LOG PEREKAMAN LAPANGAN
+% ============================================================================
+\newpage
+\section*{Lampiran: Lembar Log Perekaman Lapangan}
+\addcontentsline{toc}{section}{Lampiran: Lembar Log Perekaman Lapangan}
+
+Satu baris pada Tabel~\ref{tab:prop_log} diisi untuk tiap rekaman asli sebelum dipotong menjadi klip berdurasi 10 detik.
+
+\begin{table}[H]
+\centering
+\caption{Lembar Pencatatan Rekaman Asli Lapangan}
+\label{tab:prop_log}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.65}
+\begin{tabularx}{\textwidth}{@{}c p{2.1cm} p{1.6cm} p{1.8cm} p{1.5cm} p{1.1cm} p{1.2cm} p{1.8cm} Y@{}}
+\toprule
+\textbf{No} & \textbf{Nama berkas} & \textbf{Kelas} & \textbf{Lokasi} & \textbf{Tanggal} & \textbf{Jam} & \textbf{Durasi} & \textbf{Perekam} & \textbf{Catatan} \\
+\midrule
+1 & & & & & & & & \\
+\hline
+2 & & & & & & & & \\
+\hline
+3 & & & & & & & & \\
+\hline
+4 & & & & & & & & \\
+\hline
+5 & & & & & & & & \\
+\hline
+6 & & & & & & & & \\
+\hline
+7 & & & & & & & & \\
+\hline
+8 & & & & & & & & \\
+\hline
+9 & & & & & & & & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

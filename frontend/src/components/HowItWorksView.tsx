@@ -1,12 +1,17 @@
 import { useState } from 'react';
 import {
   Activity,
+  AlertCircle,
   ArrowRight,
+  CheckCircle2,
   Cpu,
   Database,
   ExternalLink,
   FileAudio,
+  Globe,
   Layers,
+  Monitor,
+  Server,
   ShieldCheck,
   Workflow,
 } from 'lucide-react';
@@ -37,6 +42,212 @@ interface PipelineStageSpec {
   sourceFiles: string;
   rationale: string;
 }
+
+interface LayerBreakdownSpec {
+  id: string;
+  badge: string;
+  label: string;
+  title: string;
+  runtime: string;
+  stack: string;
+  files: string;
+  summary: string;
+  whatHappens: Array<{ heading: string; detail: string }>;
+  notResponsibleFor: string;
+  handshake: string;
+}
+
+const LAYER_BREAKDOWNS: LayerBreakdownSpec[] = [
+  {
+    id: 'frontend',
+    badge: 'Lapisan 1 · Browser',
+    label: 'Frontend (React 19)',
+    title: 'Yang Terjadi di Antarmuka Web (Browser Pengguna)',
+    runtime: 'Browser Pengguna (Chrome / Edge / Safari / Ponsel)',
+    stack: 'React 19 · TypeScript · Tailwind CSS · Recharts · Vite SPA',
+    files:
+      'App.tsx · DashboardView.tsx · UploadAnalyzeView.tsx · RecordingsHistoryView.tsx · ModelComparisonView.tsx · lib/api.ts',
+    summary:
+      'Seluruh antarmuka berjalan sebagai Single-Page Application (SPA) di browser petugas atau dosen. Frontend bertugas mengelola interaksi pengguna, memvalidasi berkas sebelum dikirim, merender grafik Recharts, serta menormalisasi respons JSON dari API.',
+    whatHappens: [
+      {
+        heading: '1. Bootstrap SPA & Status Sistem (App.tsx)',
+        detail:
+          'Merender navigasi 5 tab tanpa memuat ulang halaman dan memanggil GET /api/v1/health untuk menampilkan status koneksi mongodb atau mongomock serta model aktif di bagian header.',
+      },
+      {
+        heading: '2. Dasbor Zona & Drill-down Lokasi (DashboardView.tsx, Noise24hChart.tsx)',
+        detail:
+          'Memanggil GET /api/v1/dashboard/summary sesuai filter zona (pasar, terminal, kawasan_wisata). Saat satu lokasi diklik, frontend memanggil dua endpoint paralel memakai Promise.all (GET /api/v1/dashboard/location/{id} dan GET /api/v1/recordings?location_id=...&limit=12) lalu menggambar grafik Recharts 24 jam bersama garis baku mutu 70,0 dB(A).',
+      },
+      {
+        heading: '3. Validasi Klien, Pratinjau Audio & Unggah FormData (UploadAnalyzeView.tsx, lib/api.ts)',
+        detail:
+          'Memvalidasi ekstensi berkas (.wav, .mp3, .ogg, .m4a, .webm), membuat pratinjau pemutar audio lokal lewat URL.createObjectURL(file), memanggil POST /api/v1/locations bila menambah lokasi kustom, lalu membungkus file, location_id, zone_type, recorded_at, dan model_type ke objek FormData dan mengirimkannya lewat fetch ke POST /api/v1/analyze.',
+      },
+      {
+        heading: '4. Normalisasi JSON & Render Hasil (normalizeRecording, SpectrogramModal.tsx)',
+        detail:
+          'Menormalisasi respons backend agar menampilkan label sumber suara berbahasa Indonesia, angka Leq dB(A), badge status NORMAL atau BISING, probabilitas 6 kelas, pemutar audio (/api/v1/recordings/{id}/audio), serta citra Mel-Spectrogram (/api/v1/recordings/{id}/spectrogram).',
+      },
+    ],
+    notResponsibleFor:
+      'Browser tidak menjalankan FFmpeg, filter pembobotan-A IEC 61672-1, ataupun inferensi model PyTorch dan scikit-learn agar perangkat lapangan atau ponsel tetap ringan.',
+    handshake:
+      'Kirim FormData & filter ke /api/v1/* → Terima JSON terstruktur, audio WAV, dan citra PNG spektrogram.',
+  },
+  {
+    id: 'nginx',
+    badge: 'Lapisan 2 · Gateway',
+    label: 'Nginx Reverse Proxy',
+    title: 'Yang Terjadi di Gerbang Lalu Lintas Web (Nginx Port 80)',
+    runtime: 'Kontainer frontend (nginx:alpine, Port 80)',
+    stack: 'Nginx · Gzip · Static Asset Caching · Reverse Proxy HTTP/1.1',
+    files: 'frontend/nginx.conf · frontend/Dockerfile',
+    summary:
+      'Nginx berdiri di depan sistem sebagai satu-satunya pintu publik pada deployment Coolify. Lapisan ini menyatukan berkas statis React SPA dan proxy menuju FastAPI dalam satu origin domain.',
+    whatHappens: [
+      {
+        heading: '1. Penyajian Bundel Statis SPA & Diagram Archify',
+        detail:
+          'Melayani bundel produksi React serta berkas /archify/*.html dari /usr/share/nginx/html dengan fallback try_files $uri $uri/ /index.html, kompresi gzip aktif, serta cache 30 hari untuk folder /assets/.',
+      },
+      {
+        heading: '2. Reverse Proxy Internal Tanpa Masalah CORS',
+        detail:
+          'Meneruskan jalur /api/, /docs, dan /openapi.json menggunakan proxy_pass http://backend:8000 di jaringan internal Docker sehingga browser dan API berada pada domain yang sama saat di-host di Coolify.',
+      },
+      {
+        heading: '3. Penjaga Ukuran Unggahan & Timeout Pemrosesan Audio',
+        detail:
+          'Menetapkan client_max_body_size 50M agar rekaman audio panjang lolos masuk, serta proxy_connect_timeout 30s, proxy_send_timeout 120s, dan proxy_read_timeout 120s guna memberi waktu transkode FFmpeg dan inferensi.',
+      },
+    ],
+    notResponsibleFor:
+      'Nginx tidak mengeksekusi kode Python, tidak menghitung dB(A) atau probabilitas AI, dan tidak berkomunikasi langsung dengan MongoDB.',
+    handshake:
+      'Terima HTTP/HTTPS publik → Layani aset statis SPA atau teruskan /api/ ke backend:8000.',
+  },
+  {
+    id: 'backend',
+    badge: 'Lapisan 3 · API Server',
+    label: 'Backend (FastAPI)',
+    title: 'Yang Terjadi di Layanan API & Orkestrator Audio (FastAPI :8000)',
+    runtime: 'Kontainer backend (Python 3.11 + Uvicorn, Port 8000 internal)',
+    stack: 'FastAPI · Uvicorn · Pydantic · FFmpeg CLI · Matplotlib Agg',
+    files: 'backend/app/main.py · backend/app/routes.py · backend/app/audio_utils.py · backend/app/schemas.py',
+    summary:
+      'FastAPI menjadi pusat kendali server yang memvalidasi masukan, mengoordinasikan konversi audio via FFmpeg, memanggil modul akustik serta AI di memori, lalu menyimpan hasil ke NoSQL dan disk.',
+    whatHappens: [
+      {
+        heading: '1. Inisialisasi Startup via lifespan (main.py)',
+        detail:
+          'Membuat folder uploads, memastikan indeks NoSQL, menanam 6 lokasi default, menyinkronkan metrik evaluasi model, memuat bobot 2D-CNN, SVM-RBF, dan Random Forest sekali ke RAM, serta menjalankan thread latar _run_background_auto_seed jika AUTO_SEED_FIELD_DATA=true dan koleksi recordings kosong.',
+      },
+      {
+        heading: '2. Validasi Berkas & Waktu ISO-8601 (audio_utils.py)',
+        detail:
+          'Memeriksa ekstensi yang diizinkan, menolak berkas 0 byte atau melebihi batas 50 MB, memvalidasi format waktu ISO-8601 lewat parse_recorded_at() untuk mengambil recorded_hour (0 sampai 23), serta menolak klip berdurasi di bawah 0,05 detik.',
+      },
+      {
+        heading: '3. Dekode Sinyal & Fallback Transkode FFmpeg',
+        detail:
+          'save_uploaded_audio() memuat sinyal menjadi mono 22.050 Hz. Jika format terkompresi ponsel gagal dibuka langsung, backend otomatis menjalankan fallback subprocess ffmpeg (-ac 1 -ar 22050 -acodec pcm_s16le), menulis WAV kanonik PCM 16-bit, lalu menghapus file sementara di blok finally.',
+      },
+      {
+        heading: '4. Render Spektrogram PNG & Respons Terstruktur',
+        detail:
+          'Merender citra Mel-Spectrogram PNG melalui Matplotlib FigureCanvasAgg (130 DPI, peta warna magma) yang dilindungi threading.Lock() (_PLOT_LOCK), menyimpan dokumen ke NoSQL, lalu mengembalikan JSON Pydantic bersama URL FileResponse untuk audio dan PNG.',
+      },
+    ],
+    notResponsibleFor:
+      'Backend tidak merender antarmuka React dan tidak melatih ulang bobot model saat permintaan analisis pengguna berlangsung.',
+    handshake:
+      'Terima request dari Nginx → Jalankan validasi, ffmpeg, modul ml/, dan db.py → Kembalikan JSON & FileResponse.',
+  },
+  {
+    id: 'ml',
+    badge: 'Lapisan 4 · DSP & AI',
+    label: 'DSP Akustik & Model AI',
+    title: 'Yang Terjadi di Modul Pemrosesan Sinyal & Klasifikasi (ml/)',
+    runtime: 'Modul Python in-process di memori Backend (CPU Inference)',
+    stack: 'PyTorch (2D-CNN) · scikit-learn (SVM-RBF & RF) · librosa · SciPy · NumPy',
+    files: 'ml/config.py · ml/features.py · ml/train_cnn.py · ml/train_classical.py · backend/app/inference.py',
+    summary:
+      'Seluruh perhitungan fisika akustik dan kecerdasan buatan dieksekusi di memori backend. Satu sinyal audio yang sama diproses secara deterministik untuk level kebisingan dan secara probabilistik untuk jenis sumber suara.',
+    whatHappens: [
+      {
+        heading: '1. Pembobotan-A IEC 61672-1 & Evaluasi Baku Mutu',
+        detail:
+          'Filter IIR Second-Order Sections dari design_a_weighting_sos() (dinormalisasi tepat 0,0 dB pada 1.000 Hz) dipakai estimate_noise_level() untuk menghitung Leq dB(A) dan nilai puncak (offset kalibrasi 94,0 dB) lalu membandingkannya dengan ambang 70,0 dB(A) KepmenLH No. 48 Tahun 1996.',
+      },
+      {
+        heading: '2. Pemotongan Jendela Geser 4,0 Detik',
+        detail:
+          'Audio di atas 4,0 detik dipotong ke segmen 4,0 detik (88.200 sampel) dengan langkah geser 1,0 detik serta satu jendela ekor bila sisa durasi minimal 0,25 detik, sedangkan klip di bawah 4,0 detik diberi right zero-padding.',
+      },
+      {
+        heading: '3. Ekstraksi Dua Cabang Fitur Audio',
+        detail:
+          'Cabang deep learning menghasilkan log-power Mel-Spectrogram 128 pita berdimensi (128 x 173), sementara cabang klasik mengekstrak 40 koefisien MFCC plus delta dan delta-2 beserta 4 fitur spektral menjadi vektor 244 dimensi.',
+      },
+      {
+        heading: '4. Inferensi UrbanNoiseCNN & Mean-Pooling Probabilitas',
+        detail:
+          'Model aktif UrbanNoiseCNN (4 blok konvolusi 32-64-128-256, ukuran 1,63 MB, latensi rata-rata 8,37 ms/klip, akurasi uji lapangan 70,00%) memprediksi probabilitas 6 kelas per jendela lalu merata-ratakannya menjadi satu label dominan dan skor kepercayaan.',
+      },
+    ],
+    notResponsibleFor:
+      'Modul AI tidak mengelola koneksi HTTP, tidak melakukan autentikasi, dan tidak menulis ke database; inputnya murni array float32 dan outputnya angka dB(A) serta probabilitas.',
+    handshake:
+      'Terima gelombang mono 22.050 Hz → Kembalikan Leq dB(A), status normal/bising, kelas dominan, dan 6 probabilitas.',
+  },
+  {
+    id: 'infra',
+    badge: 'Lapisan 5 · Data & Deploy',
+    label: 'NoSQL & Docker/Coolify',
+    title: 'Yang Terjadi di Basis Data NoSQL, Volume, & Orkestrasi Coolify',
+    runtime: 'Kontainer mongodb (mongo:7) + Docker Volumes (mongo_data & uploads_data)',
+    stack: 'MongoDB 7 · PyMongo · mongomock JSON Fallback · Docker Compose · Coolify',
+    files: 'backend/app/db.py · docker-compose.yml · backend/Dockerfile · frontend/Dockerfile',
+    summary:
+      'Seluruh metadata hasil klasifikasi disimpan dalam skema NoSQL yang diindeks agar agregasi dasbor berjalan cepat, sementara berkas audio WAV dan citra PNG tersimpan di volume terpisah dan diorkestrasi oleh Docker Compose.',
+    whatHappens: [
+      {
+        heading: '1. Penyimpanan Dokumen pada 3 Koleksi NoSQL Terindeks',
+        detail:
+          'Koleksi locations (6 lokasi awal), recordings (hasil analisis berikut peta probabilitas 6 kelas bersarang), dan model_evaluations diindeks berdasarkan location_id, zone_type, status, dan recorded_hour.',
+      },
+      {
+        heading: '2. Agregasi Dasbor Langsung di Engine Database',
+        detail:
+          'Pipeline agregasi ($match, $group, $sort) pada aggregate_peak_hour() dan aggregate_source_breakdown() menghitung profil 24 jam, jam paling bising, dan sumber suara dominan tanpa memuat ulang seluruh dokumen ke Python.',
+      },
+      {
+        heading: '3. Fallback mongomock Lokal & Volume Aset Terpisah',
+        detail:
+          'Saat MongoDB tidak tersedia di lingkungan pengembangan lokal, backend otomatis memakai fallback mongomock berbasis JSON, sedangkan berkas audio WAV kanonik dan gambar PNG tersimpan di volume uploads_data (/app/backend/uploads).',
+      },
+      {
+        heading: '4. Urutan Startup Sehat di docker-compose.yml (Coolify)',
+        detail:
+          'Orkestrasi menyalakan mongodb (image mongo:7 dengan healthcheck mongosh ping) terlebih dahulu, lalu backend (healthcheck GET /api/v1/health), kemudian frontend Nginx port 80 sebagai satu-satunya layanan yang diekspos ke publik.',
+      },
+    ],
+    notResponsibleFor:
+      'MongoDB tidak menyimpan sinyal gelombang mentah berukuran besar dan tidak menjalankan komputasi AI atau DSP.',
+    handshake:
+      'Terima CRUD & agregasi dari FastAPI → Kembalikan dokumen terindeks dan ringkasan dasbor 24 jam.',
+  },
+];
+
+const REQUEST_TRACE_HOPS: Array<{ step: string; actor: string; action: string }> = [
+  { step: '01', actor: 'Browser (React)', action: 'Validasi ekstensi & kirim FormData POST /api/v1/analyze' },
+  { step: '02', actor: 'Nginx :80', action: 'Izinkan hingga 50M & proxy_pass ke backend:8000' },
+  { step: '03', actor: 'FastAPI :8000', action: 'Dekode mono 22.050 Hz (fallback FFmpeg) & validasi waktu' },
+  { step: '04', actor: 'DSP & 2D-CNN', action: 'Hitung Leq dB(A) IEC 61672-1 & prediksi 6 kelas suara' },
+  { step: '05', actor: 'MongoDB + UI', action: 'Simpan recordings/PNG, lalu tampilkan badge & spektrogram' },
+];
 
 const ARCHIFY_DIAGRAMS: ArchifyDiagramSpec[] = [
   {
@@ -264,9 +475,12 @@ const NOSQL_COLLECTIONS = [
 ];
 
 export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWorksViewProps) {
+  const [selectedLayerId, setSelectedLayerId] = useState<string>(LAYER_BREAKDOWNS[0].id);
   const [selectedDiagramId, setSelectedDiagramId] = useState<string>(ARCHIFY_DIAGRAMS[0].id);
   const [selectedStageId, setSelectedStageId] = useState<string>(PIPELINE_STAGES[0].id);
 
+  const activeLayer =
+    LAYER_BREAKDOWNS.find((item) => item.id === selectedLayerId) ?? LAYER_BREAKDOWNS[0];
   const activeDiagram =
     ARCHIFY_DIAGRAMS.find((item) => item.id === selectedDiagramId) ?? ARCHIFY_DIAGRAMS[0];
   const activeStage =
@@ -334,6 +548,143 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
             <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
               Tiga koleksi MongoDB (<span className="font-measure">locations, recordings, model_evaluations</span>) menyimpan skor 6 kelas dan metrik akustik, lalu diagregasi menjadi profil 24 jam serta sumber dominan.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 1B. Pembagian Tanggung Jawab Tiap Lapisan Sistem */}
+      <section className="rounded-lg border border-border bg-surface p-5 shadow-2xs">
+        <div className="flex flex-col gap-2 border-b border-border pb-4 md:flex-row md:items-center md:justify-between">
+          <div>
+            <div className="flex items-center gap-2">
+              <Server className="h-4 w-4 text-accent" />
+              <h2 className="text-base font-bold text-ink">
+                Pembagian Tanggung Jawab Tiap Lapisan Sistem
+              </h2>
+            </div>
+            <p className="mt-0.5 text-xs text-ink-muted">
+              Pilih lapisan arsitektur untuk melihat apa yang berjalan di browser, Nginx gateway, FastAPI backend, modul DSP serta AI, hingga database dan Docker.
+            </p>
+          </div>
+          <span className="font-measure inline-flex w-fit items-center gap-1.5 rounded border border-border bg-surface-subtle px-2.5 py-1 text-[11px] font-medium text-ink-secondary">
+            <Globe className="h-3.5 w-3.5 text-accent" />
+            Single-Origin Proxy via Nginx :80
+          </span>
+        </div>
+
+        <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+          {LAYER_BREAKDOWNS.map((layer) => {
+            const active = layer.id === activeLayer.id;
+            return (
+              <button
+                key={layer.id}
+                type="button"
+                data-testid={`layer-tab-${layer.id}`}
+                aria-pressed={active}
+                onClick={() => setSelectedLayerId(layer.id)}
+                className={`rounded-md border p-3 text-left transition-colors ${
+                  active
+                    ? 'border-accent bg-accent text-white'
+                    : 'border-border bg-surface-subtle text-ink-secondary hover:border-border-strong hover:bg-surface-muted hover:text-ink'
+                }`}
+              >
+                <div
+                  className={`font-measure text-[10px] font-bold uppercase ${
+                    active ? 'text-white/85' : 'text-ink-muted'
+                  }`}
+                >
+                  {layer.badge}
+                </div>
+                <div className="mt-0.5 text-xs font-bold leading-snug">{layer.label}</div>
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          data-testid="layer-breakdown-panel"
+          className="mt-4 rounded-lg border border-border bg-surface-subtle p-4"
+        >
+          <div className="flex flex-col gap-2 border-b border-border pb-3 lg:flex-row lg:items-start lg:justify-between">
+            <div>
+              <div className="flex items-center gap-2">
+                <Monitor className="h-4 w-4 text-accent" />
+                <h3 className="text-sm font-bold text-ink">{activeLayer.title}</h3>
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
+                {activeLayer.summary}
+              </p>
+            </div>
+            <div className="shrink-0 rounded-md border border-border bg-surface px-3 py-2 text-[11px]">
+              <div className="font-semibold text-ink">{activeLayer.runtime}</div>
+              <div className="font-measure mt-0.5 text-[10px] text-ink-muted">
+                {activeLayer.stack}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-3 rounded border border-border bg-surface px-3 py-2">
+            <span className="text-[11px] font-bold uppercase tracking-wide text-ink-muted">
+              Berkas Sumber Terkait:{' '}
+            </span>
+            <span className="font-measure text-[11px] font-medium text-accent">
+              {activeLayer.files}
+            </span>
+          </div>
+
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            {activeLayer.whatHappens.map((item) => (
+              <div
+                key={item.heading}
+                className="rounded-md border border-border bg-surface p-3"
+              >
+                <div className="text-xs font-bold text-ink">{item.heading}</div>
+                <p className="mt-1 text-xs leading-relaxed text-ink-secondary">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-3 grid gap-3 lg:grid-cols-12">
+            <div className="rounded-md border border-amber-500/30 bg-amber-500/5 p-3 lg:col-span-6">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+                <AlertCircle className="h-3.5 w-3.5" />
+                Yang Tidak Dilakukan Lapisan Ini
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
+                {activeLayer.notResponsibleFor}
+              </p>
+            </div>
+
+            <div className="rounded-md border border-accent-border bg-accent-soft/60 p-3 lg:col-span-6">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-accent">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                Alur Input → Output Lapisan
+              </div>
+              <p className="font-measure mt-1 text-xs leading-relaxed text-ink">
+                {activeLayer.handshake}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-4 rounded-md border border-border bg-surface-muted p-3">
+          <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-ink-muted">
+            Alur Nyata 1 Permintaan Unggah Audio (Browser → Nginx :80 → FastAPI :8000 → DSP &amp; 2D-CNN → MongoDB → Browser)
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+            {REQUEST_TRACE_HOPS.map((hop) => (
+              <div
+                key={hop.step}
+                className="rounded border border-border bg-surface px-2.5 py-2"
+              >
+                <div className="font-measure text-[10px] font-bold text-accent">
+                  {hop.step} · {hop.actor}
+                </div>
+                <div className="mt-0.5 text-[11px] leading-snug text-ink-secondary">
+                  {hop.action}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

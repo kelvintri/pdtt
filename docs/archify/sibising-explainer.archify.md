@@ -14,6 +14,8 @@
 @source routes-py title="Endpoint POST /api/v1/analyze dan Layanan API" path=backend/app/routes.py lines=185:307
 @source db-py title="Koleksi NoSQL dan Pipeline Agregasi Jam Puncak serta Sumber Dominan" path=backend/app/db.py lines=433:543
 @source nginx-conf title="Nginx Reverse Proxy dan Batas Unggahan 50M" path=frontend/nginx.conf lines=1:35
+@source api-ts title="Klien API Frontend & Pengiriman FormData" path=frontend/src/lib/api.ts lines=491:507
+@source main-py title="Siklus Hidup Startup FastAPI & Preload Model" path=backend/app/main.py lines=33:53
 
 ## Bagaimana alur satu rekaman suara dianalisis hingga tampil di dasbor? {#alur-end-to-end}
 
@@ -44,6 +46,18 @@ Saat operator mengunggah rekaman suara beserta lokasi dan waktu rekam, permintaa
 
 @prose id=prose-ui
 Antarmuka web di `UploadAnalyzeView` mengirim `FormData` ke `/api/v1/analyze`. Di produksi Coolify, Nginx meneruskan permintaan tersebut langsung ke layanan FastAPI pada jaringan internal Docker.
+
+## Bagaimana pembagian kerja antara Frontend, Nginx, Backend, AI, dan Database? {#pembagian-lapisan}
+
+Sistem memisahkan antarmuka pengguna dari komputasi berat agar aplikasi tetap responsif di peramban seluler maupun komputer petugas. Kode React di klien memvalidasi berkas audio, memutar pratinjau `URL.createObjectURL`, mengirim `FormData` lewat `analyzeAudio`, lalu menampilkan grafik Recharts.[](source:api-ts) Di sisi server, Nginx meneruskan jalur `/api/` ke FastAPI yang telah memuat model serta indeks lewat `lifespan`. FastAPI lalu mendekode audio, menghitung dB(A) dan inferensi AI, kemudian menyimpannya ke MongoDB.[](source:main-py)
+
+| Lapisan Sistem | Lingkungan Eksekusi | Tanggung Jawab Utama | Keluaran yang Dihasilkan |
+| --- | --- | --- | --- |
+| Frontend (`React 19`) | Browser pengguna (Vite SPA) | Navigasi 5 tab, filter zona, pratinjau audio `URL.createObjectURL`, kirim `FormData`, normalisasi JSON, grafik Recharts | Permintaan `/api/v1/*`, tampilan dasbor 24 jam, dan pemutar spektrogram |
+| Reverse Proxy (`Nginx :80`) | Kontainer frontend (`nginx:alpine`) | Sajikan SPA `/archify/*.html` dengan `gzip`, arahkan `/api/` ke `backend:8000` (bebas CORS), batas unggah `50M`, timeout `120s` | Lalu lintas HTTP/HTTPS terpadu dalam satu domain produksi |
+| Backend API (`FastAPI :8000`) | Kontainer backend (Python 3.11 + Uvicorn) | Startup `lifespan` (preload model & auto-seed), validasi 50 MB & ISO-8601, dekode mono 22.050 Hz (fallback `ffmpeg`), render PNG `_PLOT_LOCK` | WAV kanonik 22.050 Hz, citra PNG Mel-Spectrogram, dan respons JSON |
+| DSP & AI (`ml/`) | In-process di memori Backend | Filter IIR IEC 61672-1 (`70,0 dB(A)`), jendela geser `4,0 s`, ekstraksi Mel-Spec `(128x173)` & MFCC 244-d, inferensi `UrbanNoiseCNN` | Nilai `Leq dB(A)`, status `normal`/`bising`, kelas dominan, dan 6 probabilitas |
+| Database & Infra (`MongoDB 7`) | Kontainer `mongo:7` & volume Docker | Simpan koleksi terindeks (`locations`, `recordings`, `model_evaluations`), pipeline agregasi 24 jam, fallback `mongomock` lokal | Profil jam paling bising, sumber dominan, dan persistensi volume `uploads_data` |
 
 ## Mengapa 2D-CNN dipilih sebagai model produksi alih-alih SVM-RBF? {#perbandingan-model}
 

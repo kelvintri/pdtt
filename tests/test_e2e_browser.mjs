@@ -217,9 +217,35 @@ async function main() {
     await page.getByRole("button", { name: /Perbandingan Model/i }).click();
     await page.waitForTimeout(600);
 
-    // 6. Visit Cara Kerja Sistem tab and verify Archify diagrams + 6-stage walkthrough
+    // 6. Visit Cara Kerja Sistem tab and verify 5-layer breakdown, Archify diagrams + 6-stage walkthrough
     await page.getByRole("button", { name: /Cara Kerja Sistem/i }).click();
     await page.getByRole("heading", { name: /Cara Kerja Sistem SiBising Kota/i }).waitFor({ timeout: 10000 });
+
+    const layerPanel = page.locator('[data-testid="layer-breakdown-panel"]');
+    await layerPanel.waitFor({ timeout: 10000 });
+    const frontendLayerText = await layerPanel.innerText();
+    assert.ok(frontendLayerText.includes("URL.createObjectURL"), "Expected URL.createObjectURL in Frontend layer");
+    assert.ok(frontendLayerText.includes("FormData"), "Expected FormData in Frontend layer");
+
+    await page.locator('[data-testid="layer-tab-nginx"]').click();
+    const nginxLayerText = await layerPanel.innerText();
+    assert.ok(nginxLayerText.includes("proxy_pass"), "Expected proxy_pass in Nginx layer");
+    assert.ok(nginxLayerText.includes("50M"), "Expected 50M in Nginx layer");
+
+    await page.locator('[data-testid="layer-tab-backend"]').click();
+    const backendLayerText = await layerPanel.innerText();
+    assert.ok(backendLayerText.includes("lifespan"), "Expected lifespan in Backend layer");
+    assert.ok(backendLayerText.includes("ffmpeg"), "Expected ffmpeg in Backend layer");
+
+    await page.locator('[data-testid="layer-tab-ml"]').click();
+    const mlLayerText = await layerPanel.innerText();
+    assert.ok(mlLayerText.includes("IEC 61672-1"), "Expected IEC 61672-1 in ML layer");
+    assert.ok(mlLayerText.includes("UrbanNoiseCNN"), "Expected UrbanNoiseCNN in ML layer");
+
+    await page.locator('[data-testid="layer-tab-infra"]').click();
+    const infraLayerText = await layerPanel.innerText();
+    assert.ok(infraLayerText.includes("mongo:7"), "Expected mongo:7 in Infra layer");
+    assert.ok(infraLayerText.includes("mongomock"), "Expected mongomock in Infra layer");
 
     const frame = page.locator('iframe[data-testid="archify-diagram-frame"]');
     await frame.waitFor({ timeout: 10000 });

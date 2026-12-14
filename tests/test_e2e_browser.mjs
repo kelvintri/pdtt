@@ -142,10 +142,13 @@ async function main() {
       }
     });
 
-    // 1. Load Dashboard Overview
+    // 1. Load Dashboard Overview & verify Option A dark observatory theme
     await page.goto(FRONTEND_URL, { waitUntil: "networkidle" });
     await page.getByText("SiBising Kota").first().waitFor({ timeout: 10000 });
     await page.locator("table tbody tr", { hasText: "Pasar Besar" }).waitFor({ timeout: 10000 });
+    const bodyBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    assert.equal(bodyBg, "rgb(11, 16, 21)", `Expected Option A dark obsidian canvas, got ${bodyBg}`);
+    await page.locator('[data-testid="telemetry-pill"]').waitFor({ state: "visible", timeout: 10000 });
 
     // 2. Test Zone Filter ("Pasar") on Dashboard
     const pasarBtn = page.getByRole("button", { name: /^Pasar$/i }).first();
@@ -220,8 +223,8 @@ async function main() {
     const headerHowItWorksBtn = page.locator('[data-testid="header-how-it-works-btn"]');
     await headerHowItWorksBtn.waitFor({ state: "visible", timeout: 10000 });
     assert.ok(
-      (await headerHowItWorksBtn.innerText()).includes("How It Works"),
-      "Expected How It Works button label in top header"
+      (await headerHowItWorksBtn.innerText()).includes("Cara Kerja Sistem"),
+      "Expected Cara Kerja Sistem tab button in top command bar"
     );
 
     // 6. Visit Cara Kerja Sistem tab and verify submenu, 5-layer breakdown, US8K learning, Archify diagrams + 6-stage walkthrough

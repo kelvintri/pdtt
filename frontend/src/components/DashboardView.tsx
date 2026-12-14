@@ -145,13 +145,13 @@ export function DashboardView({
 
   if (error && !summary && !detail) {
     return (
-      <div className="rounded-lg border border-bising-border bg-bising-bg p-6 text-ink">
+      <div className="rounded border border-bising-border bg-bising-bg p-6 text-ink">
         <h2 className="text-base font-semibold text-bising">Koneksi Server Pemantauan Terputus</h2>
         <p className="mt-1 text-sm text-ink-secondary">{error}</p>
         <button
           type="button"
           onClick={() => void loadData()}
-          className="mt-4 inline-flex items-center gap-2 rounded-md bg-accent px-3.5 py-2 text-sm font-medium text-white hover:bg-accent-hover"
+          className="mt-4 inline-flex items-center gap-2 rounded bg-accent px-3.5 py-2 text-sm font-bold text-accent-ink hover:bg-accent-hover"
         >
           <RefreshCw className="h-4 w-4" />
           Muat Ulang Data
@@ -170,12 +170,12 @@ export function DashboardView({
 
     return (
       <div className="space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-border bg-surface px-4 py-3">
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => onSelectLocation(null)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-ink hover:bg-surface-muted"
+              className="inline-flex items-center gap-1.5 rounded border border-border-strong bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-ink hover:bg-surface-muted"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Semua Lokasi
@@ -201,7 +201,7 @@ export function DashboardView({
               id="location-switcher"
               value={selectedLocationId}
               onChange={(e) => onSelectLocation(e.target.value || null)}
-              className="rounded-md border border-border bg-surface px-3 py-1.5 text-sm font-medium text-ink"
+              className="rounded border border-border-strong bg-surface-subtle px-3 py-1.5 text-sm font-medium text-ink"
             >
               {(summary?.locations ?? [loc]).map((item) => (
                 <option key={item.location_id} value={item.location_id}>
@@ -212,7 +212,7 @@ export function DashboardView({
             <button
               type="button"
               onClick={() => void loadData()}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink-secondary hover:bg-surface-muted"
+              className="inline-flex items-center gap-1.5 rounded border border-border-strong bg-surface-subtle px-3 py-1.5 text-xs font-medium text-ink-secondary hover:bg-surface-muted hover:text-ink"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
               Segarkan
@@ -221,7 +221,7 @@ export function DashboardView({
         </div>
 
         {/* Location Telemetry Strip */}
-        <div className="grid grid-cols-1 divide-y divide-border rounded-lg border border-border bg-surface sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+        <div className="grid grid-cols-1 divide-y divide-border rounded border border-border bg-surface sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
           <div className="p-4">
             <div className="flex items-center justify-between text-xs font-medium text-ink-muted">
               <span>Rata-rata Leq</span>
@@ -292,9 +292,9 @@ export function DashboardView({
 
         {/* Recorded-Hour Chart & Source Breakdown */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <section className="rounded-lg border border-border bg-surface p-4 lg:col-span-8">
-            <div className="mb-3 flex flex-wrap items-start justify-between gap-3 border-b border-border pb-3">
-              <div className="min-w-0 flex-1">
+          <section className="rounded border border-border bg-surface-subtle p-4 lg:col-span-8">
+            <div className="mb-3 flex flex-wrap items-start justify-between gap-2.5 border-b border-border pb-3">
+              <div className="min-w-[200px] flex-1">
                 <h3 className="text-sm font-semibold text-ink">
                   Kebisingan per Jam Rekam · {loc.location_name}
                 </h3>
@@ -317,7 +317,7 @@ export function DashboardView({
             />
           </section>
 
-          <section className="rounded-lg border border-border bg-surface p-4 lg:col-span-4">
+          <section className="rounded border border-border bg-surface-subtle p-4 lg:col-span-4">
             <div className="mb-3 flex items-center justify-between border-b border-border pb-3">
               <h3 className="text-sm font-semibold text-ink">Sumber Suara Dominan</h3>
               <span className="font-measure text-xs text-ink-muted">
@@ -332,7 +332,7 @@ export function DashboardView({
         </div>
 
         {/* Recent Bising Alerts / Location Recordings */}
-        <section className="rounded-lg border border-border bg-surface">
+        <section className="overflow-hidden rounded border border-border bg-surface">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
             <h3 className="text-sm font-semibold text-ink">
               {detail.recent_alerts.length > 0 ? 'Peringatan Bising Terbaru' : 'Rekaman Terbaru'}
@@ -340,7 +340,7 @@ export function DashboardView({
             <button
               type="button"
               onClick={onNavigateAnalyze}
-              className="rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-white hover:bg-accent-hover"
+              className="rounded bg-accent px-3 py-1.5 text-xs font-bold text-accent-ink hover:bg-accent-hover"
             >
               + Tambah Rekaman
             </button>
@@ -348,7 +348,7 @@ export function DashboardView({
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-border bg-surface-subtle text-xs font-semibold text-ink-secondary">
+                <tr className="border-b border-border bg-surface-muted text-xs font-semibold text-ink-secondary">
                   <th className="px-4 py-2.5">Waktu Rekam</th>
                   <th className="px-4 py-2.5">Sumber Suara</th>
                   <th className="px-4 py-2.5">Leq / Puncak</th>
@@ -416,11 +416,11 @@ export function DashboardView({
   const threshold = data.noise_threshold_db || 70;
 
   return (
-    <div className="space-y-5">
-      {/* Filter & Quick Location Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface px-4 py-3">
+    <div className="space-y-4">
+      {/* Zone Filter Pills & Quick Location Switcher (Option A Observatory) */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
             <SlidersHorizontal className="h-3.5 w-3.5 text-accent" />
             Zona
           </span>
@@ -431,10 +431,10 @@ export function DashboardView({
                 key={zf.key}
                 type="button"
                 onClick={() => setZoneFilter(zf.key)}
-                className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`rounded border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   active
-                    ? 'border-accent bg-accent text-white'
-                    : 'border-border bg-surface-subtle text-ink-secondary hover:bg-surface-muted hover:text-ink'
+                    ? 'border-accent bg-accent-soft text-accent shadow-[0_0_12px_rgba(16,217,160,0.16)]'
+                    : 'border-border bg-surface text-ink-secondary hover:border-border-strong hover:text-ink'
                 }`}
               >
                 {zf.label}
@@ -444,7 +444,7 @@ export function DashboardView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <label htmlFor="quick-location-select" className="text-xs font-medium text-ink-secondary">
+          <label htmlFor="quick-location-select" className="text-xs font-medium text-ink-muted">
             Lokasi
           </label>
           <select
@@ -453,7 +453,7 @@ export function DashboardView({
             onChange={(e) => {
               if (e.target.value) onSelectLocation(e.target.value);
             }}
-            className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-ink"
+            className="rounded border border-border-strong bg-surface px-2.5 py-1.5 text-xs font-medium text-ink"
           >
             <option value="">Pilih lokasi...</option>
             {data.locations.map((loc) => (
@@ -465,7 +465,7 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => void loadData()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:bg-surface-muted"
+            className="inline-flex items-center gap-1.5 rounded border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:border-border-strong hover:text-ink"
             aria-label="Segarkan dashboard"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -474,57 +474,60 @@ export function DashboardView({
         </div>
       </div>
 
-      {/* Operational KPI Telemetry Strip */}
-      <div className="grid grid-cols-1 divide-y divide-border rounded-lg border border-border bg-surface sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+      {/* 4-Column Hairline-Divided Obsidian KPI Strip */}
+      <div className="grid grid-cols-1 divide-y divide-border rounded border border-border bg-surface sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
         <div className="p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-ink-muted">
+          <div className="flex items-center justify-between text-[11px] font-semibold tracking-wider uppercase text-ink-muted">
             <span>Total Rekaman</span>
-            <MapPin className="h-4 w-4 text-accent" />
+            <MapPin className="h-3.5 w-3.5 text-accent" />
           </div>
           <div className="font-measure mt-1.5 text-2xl font-bold text-ink">
-            {data.total_recordings}
+            {data.total_recordings}{' '}
+            <span className="text-sm font-medium text-ink-muted">Rekaman</span>
           </div>
-          <div className="mt-1 text-xs text-ink-secondary">
-            <span className="font-measure font-semibold text-ink">{data.total_locations}</span> titik
-            pantau
+          <div className="mt-1 text-xs text-ink-muted">
+            <span className="font-measure font-semibold text-ink-secondary">
+              {data.total_locations}
+            </span>{' '}
+            lokasi pantau
           </div>
         </div>
 
         <div className="p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-ink-muted">
+          <div className="flex items-center justify-between text-[11px] font-semibold tracking-wider uppercase text-ink-muted">
             <span>Rata-rata Leq</span>
-            <Activity className="h-4 w-4 text-accent" />
+            <Activity className="h-3.5 w-3.5 text-accent" />
           </div>
           <div className="font-measure mt-1.5 text-2xl font-bold text-ink">
             {data.avg_db_overall.toFixed(1)}{' '}
             <span className="text-sm font-normal text-ink-muted">dB(A)</span>
           </div>
-          <div className="mt-1 text-xs text-ink-secondary">
-            Puncak{' '}
-            <span className="font-measure font-semibold text-ink">
+          <div className="mt-1 text-xs text-ink-muted">
+            Peak{' '}
+            <span className="font-measure font-semibold text-ink-secondary">
               {data.peak_db_overall.toFixed(1)} dB(A)
             </span>
           </div>
         </div>
 
         <div className="p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-ink-muted">
-            <span>Status Bising</span>
-            <AlertTriangle className="h-4 w-4 text-bising" />
+          <div className="flex items-center justify-between text-[11px] font-semibold tracking-wider uppercase text-ink-muted">
+            <span>Melebihi Baku Mutu</span>
+            <AlertTriangle className="h-3.5 w-3.5 text-bising" />
           </div>
           <div className="font-measure mt-1.5 flex items-baseline gap-2 text-2xl font-bold text-bising">
             <span>{data.bising_percentage.toFixed(1)}%</span>
-            <span className="text-xs font-medium text-ink-secondary">
-              ({data.bising_count}/{data.total_recordings})
-            </span>
+            <span className="text-xs font-semibold text-bising">Bising</span>
           </div>
-          <div className="mt-1 text-xs text-ink-secondary">{data.normal_count} klip normal</div>
+          <div className="font-measure mt-1 text-xs text-ink-muted">
+            ({data.bising_count}/{data.total_recordings} · {data.normal_count} normal)
+          </div>
         </div>
 
         <div className="p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-ink-muted">
-            <span>Puncak &amp; Dominan</span>
-            <Clock className="h-4 w-4 text-threshold" />
+          <div className="flex items-center justify-between text-[11px] font-semibold tracking-wider uppercase text-ink-muted">
+            <span>Waktu &amp; Sumber Puncak</span>
+            <Clock className="h-3.5 w-3.5 text-threshold" />
           </div>
           <div className="font-measure mt-1.5 text-lg font-bold text-ink">
             {formatHourRange(data.global_peak_hour)}
@@ -538,11 +541,11 @@ export function DashboardView({
         </div>
       </div>
 
-      {/* Main Charts Row */}
+      {/* Main 8/4 Analytical Charts Row */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <section className="rounded-lg border border-border bg-surface p-4 lg:col-span-8">
-          <div className="mb-3 flex flex-wrap items-start justify-between gap-3 border-b border-border pb-3">
-            <div className="min-w-0 flex-1">
+        <section className="rounded border border-border bg-surface-subtle p-4 lg:col-span-8">
+          <div className="mb-3 flex flex-wrap items-start justify-between gap-2.5 border-b border-border pb-3">
+            <div className="min-w-[200px] flex-1">
               <h2 className="text-sm font-semibold text-ink">
                 Kebisingan per Jam Rekam (dB(A))
               </h2>
@@ -568,7 +571,7 @@ export function DashboardView({
           />
         </section>
 
-        <section className="rounded-lg border border-border bg-surface p-4 lg:col-span-4">
+        <section className="rounded border border-border bg-surface-subtle p-4 lg:col-span-4">
           <div className="mb-3 flex items-center justify-between border-b border-border pb-3">
             <h2 className="text-sm font-semibold text-ink">Sumber Suara Dominan</h2>
             <span className="font-measure text-xs text-ink-muted">
@@ -583,26 +586,26 @@ export function DashboardView({
       </div>
 
       {/* Per-Location Matrix Table */}
-      <section className="rounded-lg border border-border bg-surface">
+      <section className="overflow-hidden rounded border border-border bg-surface">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
           <h2 className="text-sm font-semibold text-ink">Ringkasan Per Lokasi</h2>
           <span className="font-measure text-xs font-medium text-ink-muted">
-            {data.locations.length} lokasi
+            {data.locations.length} lokasi terpantau
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-border bg-surface-subtle text-xs font-semibold text-ink-secondary">
+              <tr className="border-b border-border bg-surface-muted text-xs font-semibold text-ink-secondary">
                 <th className="px-4 py-2.5">Lokasi</th>
                 <th className="px-4 py-2.5">Zona</th>
                 <th className="px-4 py-2.5 text-right">Rekaman</th>
-                <th className="px-4 py-2.5 text-right">Rata-rata</th>
-                <th className="px-4 py-2.5 text-right">Puncak</th>
+                <th className="px-4 py-2.5 text-right">Leq Rata-rata</th>
+                <th className="px-4 py-2.5 text-right">Peak dB(A)</th>
                 <th className="px-4 py-2.5">Jam Paling Bising</th>
                 <th className="px-4 py-2.5">Sumber Dominan</th>
-                <th className="px-4 py-2.5">Bising</th>
+                <th className="px-4 py-2.5">Status</th>
                 <th className="px-4 py-2.5 text-right">Aksi</th>
               </tr>
             </thead>
@@ -620,7 +623,7 @@ export function DashboardView({
                     <tr
                       key={loc.location_id}
                       onClick={() => onSelectLocation(loc.location_id)}
-                      className="cursor-pointer transition-colors hover:bg-accent-soft/45"
+                      className="cursor-pointer transition-colors hover:bg-surface-muted/60"
                     >
                       <td className="px-4 py-3">
                         <div className="font-semibold text-ink">{loc.location_name}</div>
@@ -655,12 +658,9 @@ export function DashboardView({
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
-                          <span
-                            className={`font-measure text-xs font-semibold ${
-                              loc.bising_count > 0 ? 'text-bising' : 'text-normal'
-                            }`}
-                          >
-                            {loc.bising_count}/{loc.total_recordings} ({loc.bising_rate_pct.toFixed(0)}%)
+                          <StatusBadge status={exceedsAvg ? 'bising' : 'normal'} compact />
+                          <span className="font-measure text-xs text-ink-muted">
+                            {loc.bising_count}/{loc.total_recordings}
                           </span>
                         </div>
                       </td>
@@ -671,7 +671,7 @@ export function DashboardView({
                             e.stopPropagation();
                             onSelectLocation(loc.location_id);
                           }}
-                          className="inline-flex items-center gap-1 rounded-md border border-accent-border bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent hover:bg-accent hover:text-white"
+                          className="inline-flex items-center gap-1 rounded border border-accent-border bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-accent-ink"
                         >
                           Detail
                           <ChevronRight className="h-3.5 w-3.5" />

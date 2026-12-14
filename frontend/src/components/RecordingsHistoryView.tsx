@@ -138,7 +138,7 @@ export function RecordingsHistoryView({
   return (
     <div className="space-y-4">
       {/* Filter Toolbar */}
-      <div className="rounded-lg border border-border bg-surface p-4">
+      <div className="rounded border border-border bg-surface p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-sm font-semibold text-ink">
             <Filter className="h-4 w-4 text-accent" />
@@ -175,7 +175,7 @@ export function RecordingsHistoryView({
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Cari file / lokasi..."
-              className="w-full rounded-md border border-border bg-surface py-1.5 pr-3 pl-8 text-xs text-ink"
+              className="w-full rounded border border-border-strong bg-surface-subtle py-1.5 pr-3 pl-8 text-xs text-ink placeholder:text-ink-muted"
             />
           </div>
 
@@ -183,7 +183,7 @@ export function RecordingsHistoryView({
             aria-label="Filter lokasi"
             value={locationFilter}
             onChange={(e) => setLocationFilter(e.target.value)}
-            className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs text-ink"
+            className="rounded border border-border-strong bg-surface-subtle px-2.5 py-1.5 text-xs text-ink"
           >
             <option value="all">Semua Lokasi</option>
             {locations.map((loc) => (
@@ -197,7 +197,7 @@ export function RecordingsHistoryView({
             aria-label="Filter zona"
             value={zoneFilter}
             onChange={(e) => setZoneFilter(e.target.value as ZoneType | 'all')}
-            className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs text-ink"
+            className="rounded border border-border-strong bg-surface-subtle px-2.5 py-1.5 text-xs text-ink"
           >
             <option value="all">Semua Zona</option>
             <option value="pasar">Pasar</option>
@@ -209,7 +209,7 @@ export function RecordingsHistoryView({
             aria-label="Filter status baku mutu"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as NoiseStatus | 'all')}
-            className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs text-ink"
+            className="rounded border border-border-strong bg-surface-subtle px-2.5 py-1.5 text-xs text-ink"
           >
             <option value="all">Semua Status</option>
             <option value="bising">BISING (&gt; 70 dB(A))</option>
@@ -220,7 +220,7 @@ export function RecordingsHistoryView({
             aria-label="Filter kelas sumber suara"
             value={classFilter}
             onChange={(e) => setClassFilter(e.target.value)}
-            className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs text-ink"
+            className="rounded border border-border-strong bg-surface-subtle px-2.5 py-1.5 text-xs text-ink"
           >
             <option value="all">Semua Sumber Suara</option>
             {SOUND_CLASS_ORDER.map((cls) => (
@@ -242,11 +242,11 @@ export function RecordingsHistoryView({
       )}
 
       {/* Recordings Table */}
-      <div className="overflow-hidden rounded-lg border border-border bg-surface">
+      <div className="overflow-hidden rounded border border-border bg-surface">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-border bg-surface-subtle text-xs font-semibold text-ink-secondary">
+              <tr className="border-b border-border bg-surface-muted text-xs font-semibold text-ink-secondary">
                 <th className="px-3 py-3">Waktu dan File</th>
                 <th className="px-3 py-3">Lokasi dan Zona</th>
                 <th className="px-3 py-3">Sumber Suara</th>
@@ -331,7 +331,7 @@ export function RecordingsHistoryView({
                                 type="button"
                                 disabled={isDeleting}
                                 onClick={() => void handleConfirmDelete(rec.recording_id)}
-                                className="inline-flex items-center gap-1 rounded border border-bising-border bg-bising px-2 py-1 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-60"
+                                className="inline-flex items-center gap-1 rounded border border-bising-border bg-[#DC2626] px-2 py-1 text-xs font-semibold text-white hover:bg-[#B91C1C] disabled:opacity-60"
                               >
                                 <Check className="h-3 w-3" />
                                 {isDeleting ? '...' : 'Ya'}

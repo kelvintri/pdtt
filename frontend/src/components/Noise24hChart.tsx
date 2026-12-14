@@ -35,7 +35,7 @@ function ChartTooltip({ active, payload, thresholdDb }: CustomTooltipProps) {
   const isExceeding = row.avg_db > thresholdDb;
 
   return (
-    <div className="rounded-md border border-border-strong bg-surface px-3 py-2 text-xs shadow-sm">
+    <div className="rounded border border-border-strong bg-surface px-3 py-2 text-xs shadow-xl">
       <div className="mb-1.5 flex items-center justify-between gap-4 border-b border-border pb-1">
         <span className="font-semibold text-ink">{formatHourRange(row.hour)}</span>
         <span className={`font-semibold ${isExceeding ? 'text-bising' : 'text-normal'}`}>
@@ -68,6 +68,37 @@ function ChartTooltip({ active, payload, thresholdDb }: CustomTooltipProps) {
   );
 }
 
+interface ThresholdPillLabelProps {
+  viewBox?: { x?: number; y?: number; width?: number; height?: number };
+  thresholdDb: number;
+}
+
+function ThresholdPillLabel({ viewBox, thresholdDb }: ThresholdPillLabelProps) {
+  if (!viewBox || viewBox.x === undefined || viewBox.y === undefined || viewBox.width === undefined) {
+    return null;
+  }
+  const pillW = 114;
+  const pillH = 20;
+  const rx = viewBox.x + viewBox.width - pillW - 6;
+  const ry = Math.max(4, viewBox.y - pillH / 2);
+
+  return (
+    <g aria-hidden="true">
+      <rect x={rx} y={ry} width={pillW} height={pillH} rx={4} fill="#F59E0B" />
+      <text
+        x={rx + pillW / 2}
+        y={ry + 13.5}
+        textAnchor="middle"
+        fill="#0B1015"
+        fontSize={10}
+        fontWeight={700}
+      >
+        {`Baku Mutu ${thresholdDb.toFixed(0)} dB(A)`}
+      </text>
+    </g>
+  );
+}
+
 export function Noise24hChart({
   data,
   thresholdDb,
@@ -80,7 +111,7 @@ export function Noise24hChart({
     return (
       <div
         data-testid="hourly-noise-chart"
-        className="flex items-center justify-center rounded-md border border-dashed border-border bg-surface-subtle text-sm text-ink-muted"
+        className="flex items-center justify-center rounded border border-dashed border-border bg-surface text-sm text-ink-muted"
         style={{ height }}
       >
         Belum ada rekaman pada filter ini.
@@ -95,47 +126,43 @@ export function Noise24hChart({
       <div style={{ width: '100%', height }}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={populated} margin={{ top: 18, right: 12, left: -10, bottom: 2 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#E4E8E5" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#1E2936" vertical={false} />
             <XAxis
               dataKey="label"
-              tick={{ fontSize: 11, fill: '#5C6770' }}
+              tick={{ fontSize: 11, fill: '#8294A7' }}
               tickLine={false}
-              axisLine={{ stroke: '#DCE1DD' }}
+              axisLine={{ stroke: '#1E2936' }}
               interval={populated.length <= 12 ? 0 : 'preserveStartEnd'}
             />
             <YAxis
-              domain={[40, 100]}
-              tick={{ fontSize: 11, fill: '#5C6770' }}
+              domain={[30, 100]}
+              tick={{ fontSize: 11, fill: '#8294A7' }}
               tickLine={false}
               axisLine={false}
               unit=" dB"
             />
-            <Tooltip content={<ChartTooltip thresholdDb={thresholdDb} />} />
+            <Tooltip
+              cursor={{ fill: 'rgba(148, 163, 184, 0.08)' }}
+              content={<ChartTooltip thresholdDb={thresholdDb} />}
+            />
 
             <ReferenceLine
               y={thresholdDb}
-              stroke="#B45309"
-              strokeDasharray="6 4"
+              stroke="#F59E0B"
+              strokeDasharray="5 4"
               strokeWidth={1.5}
-              label={{
-                value: `Baku Mutu ${thresholdDb.toFixed(0)} dB(A)`,
-                position: 'insideTopLeft',
-                fill: '#92400E',
-                fontSize: 11,
-                fontWeight: 600,
-                dy: -16,
-              }}
+              label={<ThresholdPillLabel thresholdDb={thresholdDb} />}
             />
 
-            <Bar dataKey="avg_db" radius={[4, 4, 0, 0]} maxBarSize={38} isAnimationActive={false}>
+            <Bar dataKey="avg_db" radius={[3, 3, 0, 0]} maxBarSize={36} isAnimationActive={false}>
               {populated.map((entry) => {
                 const isBising = (entry.avg_db ?? 0) > thresholdDb;
                 const isPeak = peakEntry?.hour === entry.hour;
                 return (
                   <Cell
                     key={entry.hour}
-                    fill={isBising ? '#B42318' : '#0F5E59'}
-                    stroke={isPeak ? '#11181C' : undefined}
+                    fill={isBising ? '#FF4D4F' : '#10D9A0'}
+                    stroke={isPeak ? '#F1F5F9' : undefined}
                     strokeWidth={isPeak ? 1.5 : 0}
                   />
                 );
@@ -148,11 +175,11 @@ export function Noise24hChart({
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2 text-[11px] text-ink-muted">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-xs bg-accent" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-normal" aria-hidden="true" />
             Normal ≤ {thresholdDb.toFixed(0)} dB
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-xs bg-bising" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-[#FF4D4F]" aria-hidden="true" />
             Bising &gt; {thresholdDb.toFixed(0)} dB
           </span>
           {peakEntry && (

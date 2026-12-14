@@ -15,42 +15,42 @@ export const SOUND_CLASSES: Record<
     label: 'Klakson Kendaraan',
     shortLabel: 'Klakson',
     description: 'Bunyi klakson mobil, motor, atau angkutan umum di persimpangan',
-    color: '#0F5E59',
+    color: '#FF5A5F',
   },
   siren: {
     id: 1,
     label: 'Sirene Darurat',
     shortLabel: 'Sirene',
     description: 'Sirene ambulans, pemadam kebakaran, atau kendaraan patroli',
-    color: '#B42318',
+    color: '#FB7185',
   },
   engine_idling: {
     id: 2,
     label: 'Mesin Kendaraan',
     shortLabel: 'Mesin',
     description: 'Deru mesin kendaraan berat, bus terminal, atau generator stasioner',
-    color: '#2B6CB0',
+    color: '#F59E0B',
   },
   street_music: {
     id: 3,
     label: 'Musik Jalanan',
     shortLabel: 'Musik',
     description: 'Pengeras suara jalanan, pengamen, atau hiburan kawasan wisata',
-    color: '#9A6700',
+    color: '#38BDF8',
   },
   jackhammer: {
     id: 4,
     label: 'Alat Berat / Konstruksi',
     shortLabel: 'Konstruksi',
     description: 'Bor beton, alat konstruksi jalan, atau pemecah aspal',
-    color: '#6E40C9',
+    color: '#A78BFA',
   },
   children_playing: {
     id: 5,
     label: 'Keramaian / Pengunjung',
     shortLabel: 'Keramaian',
     description: 'Aktivitas kerumunan pengunjung, pedagang pasar, atau taman wisata',
-    color: '#1F7A5C',
+    color: '#10D9A0',
   },
 };
 
@@ -139,9 +139,9 @@ export function getSoundClassLabel(key: string | null | undefined): string {
 }
 
 export function getSoundClassColor(key: string | null | undefined): string {
-  if (!key) return '#5C6770';
+  if (!key) return '#8294A7';
   const normalized = key.trim().toLowerCase() as SoundClassKey;
-  return SOUND_CLASSES[normalized]?.color ?? '#434E56';
+  return SOUND_CLASSES[normalized]?.color ?? '#8294A7';
 }
 
 export function getZoneLabel(zone: string | null | undefined): string {

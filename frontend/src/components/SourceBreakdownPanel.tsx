@@ -23,11 +23,11 @@ export function SourceBreakdownPanel({ items, totalRecordings }: SourceBreakdown
         const isTop = idx === 0;
         return (
           <div key={item.source_class} className="space-y-1.5">
-            <div className="flex items-center justify-between gap-2 text-sm">
+            <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
               <div className="flex min-w-0 items-center gap-2">
                 <span
                   className="h-2.5 w-2.5 shrink-0 rounded-full"
-                  style={{ backgroundColor: color }}
+                  style={{ backgroundColor: color, boxShadow: isTop ? `0 0 8px ${color}66` : undefined }}
                   aria-hidden="true"
                 />
                 <span className={`truncate ${isTop ? 'font-semibold text-ink' : 'font-medium text-ink-secondary'}`}>
@@ -39,7 +39,7 @@ export function SourceBreakdownPanel({ items, totalRecordings }: SourceBreakdown
                   <span className="font-measure text-ink-muted">{item.avg_db.toFixed(1)} dB</span>
                 )}
                 <span className="font-measure font-semibold text-ink">
-                  {item.count} ({pct.toFixed(0)}%)
+                  {pct.toFixed(1)}% <span className="font-normal text-ink-muted">/ {item.count}</span>
                 </span>
               </div>
             </div>
@@ -49,6 +49,7 @@ export function SourceBreakdownPanel({ items, totalRecordings }: SourceBreakdown
                 style={{
                   width: `${Math.min(100, Math.max(pct, 2))}%`,
                   backgroundColor: color,
+                  boxShadow: isTop ? `0 0 8px ${color}55` : undefined,
                 }}
               />
             </div>

@@ -93,11 +93,11 @@ export function SpectrogramModal({ recording, onClose }: SpectrogramModalProps) 
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-md border border-border bg-surface-muted">
+        <div className="overflow-hidden rounded border border-border bg-surface-muted">
           <img
             src={recording.spectrogram_url}
             alt={`Mel-Spectrogram ${recording.filename}`}
-            className="h-auto max-h-72 w-full object-contain bg-[#101417]"
+            className="h-auto max-h-72 w-full bg-[#070B0F] object-contain"
           />
         </div>
 

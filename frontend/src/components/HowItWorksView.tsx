@@ -290,28 +290,28 @@ const ARCHIFY_DIAGRAMS: ArchifyDiagramSpec[] = [
     id: 'arch',
     label: 'Arsitektur Sistem',
     title: 'Diagram Arsitektur Sistem SiBising Kota',
-    src: '/archify/01-arsitektur.html',
+    src: '/archify/01-arsitektur.html?theme=dark',
     caption: 'Topologi layanan Docker Compose dari browser, Nginx, FastAPI, modul ML, hingga MongoDB.',
   },
   {
     id: 'seq',
     label: 'Alur Analisis Audio',
     title: 'Diagram Urutan Analisis POST /api/v1/analyze',
-    src: '/archify/02-alur-analisis-sequence.html',
+    src: '/archify/02-alur-analisis-sequence.html?theme=dark',
     caption: 'Urutan eksekusi unggah audio sampai dB(A), label AI, dan spektrogram PNG tersimpan.',
   },
   {
     id: 'df',
     label: 'Pipeline Audio dan AI',
     title: 'Diagram Aliran Data Pelatihan dan Inferensi Audio',
-    src: '/archify/03-pipeline-ml-dataflow.html',
+    src: '/archify/03-pipeline-ml-dataflow.html?theme=dark',
     caption: 'Aliran UrbanSound8K 100% latih serta 60 klip uji menuju cabang MFCC dan Mel-Spectrogram.',
   },
   {
     id: 'erd',
     label: 'Skema NoSQL MongoDB',
     title: 'Diagram Entitas 3 Koleksi NoSQL MongoDB',
-    src: '/archify/04-skema-nosql-erd.html',
+    src: '/archify/04-skema-nosql-erd.html?theme=dark',
     caption: 'Relasi dokumen locations, recordings, dan model_evaluations beserta indeks query 24 jam.',
   },
   {
@@ -442,7 +442,7 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
       <nav
         data-testid="how-it-works-submenu"
         aria-label="Navigasi bab How It Works"
-        className="sticky top-[57px] z-10 flex flex-wrap items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 shadow-2xs"
+        className="sticky top-16 z-10 flex flex-wrap items-center gap-1.5 rounded border border-border bg-surface/95 px-3 py-2 backdrop-blur-sm"
       >
         <span className="inline-flex items-center gap-1.5 pr-1 text-xs font-semibold text-ink-muted">
           <BookOpen className="h-3.5 w-3.5 text-accent" />
@@ -455,9 +455,9 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
               key={chap.id}
               type="button"
               onClick={() => handleJumpSection(chap.id)}
-              className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors ${
+              className={`rounded border px-2.5 py-1 text-xs font-semibold transition-colors ${
                 active
-                  ? 'border-accent bg-accent text-white'
+                  ? 'border-accent bg-accent font-bold text-accent-ink'
                   : 'border-border bg-surface-subtle text-ink-secondary hover:border-border-strong hover:bg-surface-muted hover:text-ink'
               }`}
             >
@@ -468,7 +468,7 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
       </nav>
 
       {/* Strip Fakta Inti (4 KPI Ringkas) */}
-      <div className="grid divide-y divide-border rounded-lg border border-border bg-surface shadow-2xs sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+      <div className="grid divide-y divide-border rounded border border-border bg-surface sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
         {KPI_STRIP.map((item) => (
           <div key={item.title} className="px-4 py-3">
             <div className="font-measure text-sm font-bold text-ink">{item.title}</div>
@@ -480,7 +480,7 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
       {/* 1. Alur Lapisan Frontend hingga Backend */}
       <section
         id="sec-lapisan"
-        className="scroll-mt-20 rounded-lg border border-border bg-surface p-5 shadow-2xs"
+        className="scroll-mt-32 rounded border border-border bg-surface p-5"
       >
         <div className="flex flex-col gap-2 border-b border-border pb-3 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-2">
@@ -502,9 +502,9 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
                 data-testid={`layer-tab-${layer.id}`}
                 aria-pressed={active}
                 onClick={() => setSelectedLayerId(layer.id)}
-                className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`rounded border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   active
-                    ? 'border-accent bg-accent text-white'
+                    ? 'border-accent bg-accent font-bold text-accent-ink'
                     : 'border-border bg-surface-subtle text-ink-secondary hover:border-border-strong hover:bg-surface-muted hover:text-ink'
                 }`}
               >
@@ -558,7 +558,7 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
       </section>
 
       {/* Animasi Pembuatan Model AI */}
-      <section id="sec-animasi" className="scroll-mt-20">
+      <section id="sec-animasi" className="scroll-mt-32">
         <ModelTrainingAnimation />
       </section>
 
@@ -566,7 +566,7 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
       <section
         id="sec-learning"
         data-testid="us8k-learning-section"
-        className="scroll-mt-20 rounded-lg border border-border bg-surface p-5 shadow-2xs"
+        className="scroll-mt-32 rounded border border-border bg-surface p-5"
       >
         <div className="flex flex-col gap-2 border-b border-border pb-3 md:flex-row md:items-center md:justify-between">
           <div>
@@ -659,7 +659,7 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
                   <td className="whitespace-nowrap px-3 py-2 text-ink">
                     {row.model}
                     {row.isActive && (
-                      <span className="font-measure ml-2 rounded bg-accent px-1.5 py-0.5 text-[10px] font-bold text-white">
+                      <span className="font-measure ml-2 rounded bg-accent px-1.5 py-0.5 text-[10px] font-bold text-accent-ink">
                         AKTIF
                       </span>
                     )}
@@ -696,7 +696,7 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
       {/* 3. Eksplorator Diagram Interaktif Archify */}
       <section
         id="sec-diagram"
-        className="scroll-mt-20 rounded-lg border border-border bg-surface p-5 shadow-2xs"
+        className="scroll-mt-32 rounded border border-border bg-surface p-5"
       >
         <div className="flex flex-col gap-2 border-b border-border pb-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
@@ -708,7 +708,7 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
             href={activeDiagram.src}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-fit items-center gap-1.5 rounded-md border border-border bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent"
+            className="inline-flex w-fit items-center gap-1.5 rounded border border-border bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent"
           >
             Buka di Tab Baru
             <ExternalLink className="h-3.5 w-3.5" />
@@ -725,9 +725,9 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedDiagramId(diag.id)}
-                className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`rounded border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   active
-                    ? 'border-accent bg-accent text-white'
+                    ? 'border-accent bg-accent font-bold text-accent-ink'
                     : 'border-border bg-surface-subtle text-ink-secondary hover:border-border-strong hover:bg-surface-muted hover:text-ink'
                 }`}
               >
@@ -739,12 +739,19 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
 
         <p className="mt-2.5 text-xs text-ink-muted">{activeDiagram.caption}</p>
 
-        <div className="mt-2.5 overflow-hidden rounded-lg border border-border bg-white">
+        <div className="mt-2.5 overflow-hidden rounded border border-border bg-[#0B1015]">
           <iframe
             key={activeDiagram.src}
             data-testid="archify-diagram-frame"
             src={activeDiagram.src}
             title={activeDiagram.title}
+            onLoad={(e) => {
+              try {
+                e.currentTarget.contentDocument?.documentElement.setAttribute('data-theme', 'dark');
+              } catch {
+                // Ignore if unavailable
+              }
+            }}
             className="h-[640px] w-full border-0"
           />
         </div>
@@ -753,7 +760,7 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
       {/* 4. Pipeline Audio 6 Tahap */}
       <section
         id="sec-pipeline"
-        className="scroll-mt-20 rounded-lg border border-border bg-surface p-5 shadow-2xs"
+        className="scroll-mt-32 rounded border border-border bg-surface p-5"
       >
         <div className="flex items-center gap-2 border-b border-border pb-3">
           <Workflow className="h-4 w-4 text-accent" />
@@ -803,8 +810,8 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
       </section>
 
       {/* 5. API v1 dan 3 Koleksi NoSQL */}
-      <section id="sec-api-nosql" className="scroll-mt-20 grid gap-5 lg:grid-cols-12">
-        <div className="rounded-lg border border-border bg-surface p-5 shadow-2xs lg:col-span-7">
+      <section id="sec-api-nosql" className="scroll-mt-32 grid gap-5 lg:grid-cols-12">
+        <div className="rounded border border-border bg-surface p-5 lg:col-span-7">
           <h2 className="border-b border-border pb-2.5 text-base font-bold text-ink">
             Endpoint REST API v1 (FastAPI)
           </h2>
@@ -828,7 +835,7 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
           </div>
         </div>
 
-        <div className="rounded-lg border border-border bg-surface p-5 shadow-2xs lg:col-span-5">
+        <div className="rounded border border-border bg-surface p-5 lg:col-span-5">
           <h2 className="border-b border-border pb-2.5 text-base font-bold text-ink">
             3 Koleksi NoSQL MongoDB
           </h2>
@@ -849,7 +856,7 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
       </section>
 
       {/* 6. CTA Uji Coba Langsung */}
-      <section className="flex flex-col justify-between gap-3 rounded-lg border border-accent-border bg-accent-soft/50 px-5 py-4 sm:flex-row sm:items-center">
+      <section className="flex flex-col justify-between gap-3 rounded border border-accent-border bg-accent-soft/50 px-5 py-4 sm:flex-row sm:items-center">
         <p className="text-xs font-semibold text-ink">
           Ingin menguji klasifikasi audio dan nilai dB(A) secara langsung?
         </p>
@@ -858,7 +865,7 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
           <button
             type="button"
             onClick={onNavigateAnalyze}
-            className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
+            className="inline-flex items-center gap-1.5 rounded bg-accent px-3.5 py-2 text-xs font-bold text-accent-ink transition-colors hover:bg-accent-hover"
           >
             <Activity className="h-3.5 w-3.5" />
             Uji Unggah Audio
@@ -868,7 +875,7 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
           <button
             type="button"
             onClick={onNavigateModels}
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-border-strong hover:bg-surface-muted"
+            className="inline-flex items-center gap-1.5 rounded border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-border-strong hover:bg-surface-muted"
           >
             <Cpu className="h-3.5 w-3.5 text-accent" />
             Perbandingan Model

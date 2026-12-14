@@ -182,7 +182,7 @@ export function ModelTrainingAnimation() {
     <div
       ref={rootRef}
       data-testid="model-training-animation"
-      className="rounded-lg border border-border bg-surface p-5 shadow-2xs"
+      className="rounded border border-border bg-surface p-5"
     >
       {/* Header + Playback Controls */}
       <div className="flex flex-col gap-3 border-b border-border pb-3 sm:flex-row sm:items-center sm:justify-between">
@@ -198,7 +198,7 @@ export function ModelTrainingAnimation() {
             type="button"
             data-testid="anim-play-toggle"
             onClick={() => setIsPlaying((p) => !p)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-accent-border bg-accent-soft px-2.5 py-1.5 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded border border-accent-border bg-accent-soft px-2.5 py-1.5 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-accent-ink"
           >
             {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
             {isPlaying ? 'Jeda' : 'Putar'}
@@ -252,9 +252,9 @@ export function ModelTrainingAnimation() {
                 data-testid={`anim-step-${st.id}`}
                 aria-pressed={active}
                 onClick={() => selectStep(idx)}
-                className={`rounded-md border px-2.5 py-1.5 text-left text-xs font-semibold transition-colors ${
+                className={`rounded border px-2.5 py-1.5 text-left text-xs font-semibold transition-colors ${
                   active
-                    ? 'border-accent bg-accent text-white'
+                    ? 'border-accent bg-accent font-bold text-accent-ink'
                     : 'border-border bg-surface-subtle text-ink-secondary hover:border-border-strong hover:bg-surface-muted hover:text-ink'
                 }`}
               >
@@ -301,7 +301,7 @@ export function ModelTrainingAnimation() {
                         key={fold}
                         className={`rounded border px-2 py-3 text-center ${
                           isTrain
-                            ? 'border-accent bg-accent text-white'
+                            ? 'border-accent bg-accent font-bold text-accent-ink'
                             : isVal
                               ? 'border-threshold-border bg-threshold-bg text-threshold'
                               : 'border-border-strong bg-surface text-ink'
@@ -347,11 +347,11 @@ export function ModelTrainingAnimation() {
                     role="img"
                     aria-label="Gelombang audio mono 22050 Hz dipindai sliding window 4 detik"
                   >
-                    <line x1="0" y1="48" x2="600" y2="48" stroke="#DCE1DD" strokeWidth="1" />
+                    <line x1="0" y1="48" x2="600" y2="48" stroke="#1E2936" strokeWidth="1" />
                     <path
                       d="M0,48 L18,44 L28,24 L36,72 L46,32 L58,64 L70,40 L84,56 L96,22 L108,76 L120,30 L132,62 L148,18 L160,78 L174,26 L186,66 L202,38 L216,58 L230,28 L244,70 L258,34 L274,60 L290,20 L306,80 L320,30 L334,66 L348,26 L362,68 L378,36 L392,58 L408,22 L422,74 L438,28 L452,64 L468,36 L484,54 L500,42 L516,52 L534,46 L552,48 L600,48"
                       fill="none"
-                      stroke="#0F5E59"
+                      stroke="#10D9A0"
                       strokeWidth="2"
                     />
                   </svg>
@@ -361,7 +361,7 @@ export function ModelTrainingAnimation() {
                     className="mt-scan-x pointer-events-none absolute inset-y-2 left-3 w-[35%] rounded border-2 border-threshold bg-threshold/10"
                     style={pauseStyle}
                   >
-                    <span className="font-measure inline-block rounded-br bg-threshold px-1.5 py-0.5 text-[10px] font-bold text-white">
+                    <span className="font-measure inline-block rounded-br bg-threshold px-1.5 py-0.5 text-[10px] font-bold text-threshold-ink">
                       Window 4,0 s · 88.200 samples
                     </span>
                   </div>
@@ -391,7 +391,7 @@ export function ModelTrainingAnimation() {
                     <path
                       d="M0,45 C45,45 55,20 120,20"
                       fill="none"
-                      stroke="#434E56"
+                      stroke="#8294A7"
                       strokeWidth="2"
                       className="mt-flow-dash"
                       style={pauseStyle}
@@ -399,7 +399,7 @@ export function ModelTrainingAnimation() {
                     <path
                       d="M0,45 C45,45 55,70 120,70"
                       fill="none"
-                      stroke="#0F5E59"
+                      stroke="#10D9A0"
                       strokeWidth="2.2"
                       className="mt-flow-dash"
                       style={pauseStyle}
@@ -426,7 +426,7 @@ export function ModelTrainingAnimation() {
                           width="5"
                           height={h}
                           rx="1"
-                          fill="#434E56"
+                          fill="#8294A7"
                         />
                       ))}
                     </svg>
@@ -446,16 +446,16 @@ export function ModelTrainingAnimation() {
                       className="h-11 w-28 shrink-0 rounded border border-border"
                       aria-hidden="true"
                     >
-                      <rect x="0" y="0" width="112" height="42" fill="#18222F" />
-                      <rect x="6" y="18" width="100" height="8" rx="1" fill="#E97D32" opacity="0.6" />
-                      <rect x="18" y="8" width="76" height="6" rx="1" fill="#F6C365" opacity="0.55" />
+                      <rect x="0" y="0" width="112" height="42" fill="#0B1015" />
+                      <rect x="6" y="18" width="100" height="8" rx="1" fill="#F59E0B" opacity="0.7" />
+                      <rect x="18" y="8" width="76" height="6" rx="1" fill="#10D9A0" opacity="0.7" />
                       {/* SpecAugment time & frequency masks */}
                       <rect
                         x="36"
                         y="0"
                         width="12"
                         height="42"
-                        fill="#0B0F14"
+                        fill="#060A0E"
                         className="mt-spec-mask"
                         style={pauseStyle}
                       />
@@ -464,7 +464,7 @@ export function ModelTrainingAnimation() {
                         y="16"
                         width="112"
                         height="6"
-                        fill="#0B0F14"
+                        fill="#060A0E"
                         className="mt-spec-mask"
                         style={pauseStyle}
                       />
@@ -515,33 +515,33 @@ export function ModelTrainingAnimation() {
                     role="img"
                     aria-label="Kurva pelatihan CNN mencapai Macro-F1 terbaik 79,7 persen pada Epoch 35"
                   >
-                    <line x1="36" y1="22" x2="320" y2="22" stroke="#EEF1EE" strokeWidth="1" />
-                    <line x1="36" y1="69" x2="320" y2="69" stroke="#EEF1EE" strokeWidth="1" />
-                    <line x1="36" y1="116" x2="320" y2="116" stroke="#DCE1DD" strokeWidth="1" />
+                    <line x1="36" y1="22" x2="320" y2="22" stroke="#1E2936" strokeWidth="1" />
+                    <line x1="36" y1="69" x2="320" y2="69" stroke="#1E2936" strokeWidth="1" />
+                    <line x1="36" y1="116" x2="320" y2="116" stroke="#2D3B4C" strokeWidth="1" />
 
-                    <text x="6" y="26" fontSize="9" fill="#5C6770">
+                    <text x="6" y="26" fontSize="9" fill="#8294A7">
                       90%
                     </text>
-                    <text x="6" y="73" fontSize="9" fill="#5C6770">
+                    <text x="6" y="73" fontSize="9" fill="#8294A7">
                       58%
                     </text>
-                    <text x="6" y="118" fontSize="9" fill="#5C6770">
+                    <text x="6" y="118" fontSize="9" fill="#8294A7">
                       25%
                     </text>
-                    <text x="34" y="128" fontSize="9" fill="#5C6770">
+                    <text x="34" y="128" fontSize="9" fill="#8294A7">
                       Ep 1
                     </text>
-                    <text x="218" y="128" fontSize="9" fill="#0F5E59" fontWeight="bold">
+                    <text x="218" y="128" fontSize="9" fill="#10D9A0" fontWeight="bold">
                       Ep 35
                     </text>
-                    <text x="300" y="128" fontSize="9" fill="#5C6770">
+                    <text x="300" y="128" fontSize="9" fill="#8294A7">
                       Ep 50
                     </text>
 
                     <polyline
                       points={curve.polyline}
                       fill="none"
-                      stroke="#0F5E59"
+                      stroke="#10D9A0"
                       strokeWidth="2.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -554,12 +554,12 @@ export function ModelTrainingAnimation() {
                       y1="22"
                       x2={curve.bestX}
                       y2="116"
-                      stroke="#B45309"
+                      stroke="#F59E0B"
                       strokeDasharray="3 3"
                       strokeWidth="1"
                     />
-                    <circle cx={curve.bestX} cy={curve.bestY} r="4" fill="#B45309" />
-                    <circle cx={curve.endX} cy={curve.endY} r="3" fill="#0F5E59" />
+                    <circle cx={curve.bestX} cy={curve.bestY} r="4" fill="#F59E0B" />
+                    <circle cx={curve.endX} cy={curve.endY} r="3" fill="#10D9A0" />
                   </svg>
                 </div>
               </div>
@@ -575,7 +575,7 @@ export function ModelTrainingAnimation() {
                       onClick={() => setDomainMode('us8k')}
                       className={`rounded border px-2.5 py-1 text-xs font-semibold transition-colors ${
                         domainMode === 'us8k'
-                          ? 'border-accent bg-accent text-white'
+                          ? 'border-accent bg-accent font-bold text-accent-ink'
                           : 'border-border bg-surface text-ink-secondary hover:bg-surface-muted'
                       }`}
                     >
@@ -586,7 +586,7 @@ export function ModelTrainingAnimation() {
                       onClick={() => setDomainMode('field')}
                       className={`rounded border px-2.5 py-1 text-xs font-semibold transition-colors ${
                         domainMode === 'field'
-                          ? 'border-accent bg-accent text-white'
+                          ? 'border-accent bg-accent font-bold text-accent-ink'
                           : 'border-border bg-surface text-ink-secondary hover:bg-surface-muted'
                       }`}
                     >
@@ -656,7 +656,7 @@ export function ModelTrainingAnimation() {
                       y1="10"
                       x2="60"
                       y2="10"
-                      stroke="#0F5E59"
+                      stroke="#10D9A0"
                       strokeWidth="2.5"
                       className="mt-flow-dash"
                       style={pauseStyle}
@@ -680,7 +680,7 @@ export function ModelTrainingAnimation() {
                       y1="10"
                       x2="60"
                       y2="10"
-                      stroke="#0F5E59"
+                      stroke="#10D9A0"
                       strokeWidth="2.5"
                       className="mt-flow-dash"
                       style={pauseStyle}

@@ -184,7 +184,7 @@ export function UploadAnalyzeView({
       {/* Left: Upload & Metadata Form */}
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-lg border border-border bg-surface p-5 lg:col-span-5"
+        className="space-y-4 rounded border border-border bg-surface p-5 lg:col-span-5"
       >
         <div className="border-b border-border pb-3">
           <h2 className="text-base font-bold text-ink">Unggah Rekaman Audio Lapangan</h2>
@@ -290,7 +290,7 @@ export function UploadAnalyzeView({
               value={customLocationName}
               onChange={(e) => setCustomLocationName(e.target.value)}
               placeholder="Contoh: Pasar Baru Selatan"
-              className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-ink"
+              className="w-full rounded border border-border-strong bg-surface-subtle px-3 py-2 text-sm text-ink"
               required
             />
           ) : (
@@ -298,7 +298,7 @@ export function UploadAnalyzeView({
               id="upload-location-select"
               value={locationId}
               onChange={(e) => handleLocationChange(e.target.value)}
-              className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-ink"
+              className="w-full rounded border border-border-strong bg-surface-subtle px-3 py-2 text-sm text-ink"
             >
               {locations.length > 0 ? (
                 locations.map((loc) => (
@@ -330,7 +330,7 @@ export function UploadAnalyzeView({
               id="upload-zone-select"
               value={zoneType}
               onChange={(e) => setZoneType(e.target.value as ZoneType)}
-              className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-ink"
+              className="w-full rounded border border-border-strong bg-surface-subtle px-3 py-2 text-sm text-ink"
             >
               <option value="pasar">Pasar (70 dB(A))</option>
               <option value="terminal">Terminal (70 dB(A))</option>
@@ -347,7 +347,7 @@ export function UploadAnalyzeView({
               type="datetime-local"
               value={recordedAt}
               onChange={(e) => setRecordedAt(e.target.value)}
-              className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-ink"
+              className="w-full rounded border border-border-strong bg-surface-subtle px-3 py-2 text-sm text-ink"
               required
             />
           </div>
@@ -398,7 +398,7 @@ export function UploadAnalyzeView({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded bg-accent px-4 py-2.5 text-sm font-bold text-accent-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? (
             <>
@@ -417,7 +417,7 @@ export function UploadAnalyzeView({
       {/* Right: Analysis Result Panel */}
       <div className="space-y-4 lg:col-span-7">
         {!result ? (
-          <div className="flex h-full flex-col justify-between rounded-lg border border-border bg-surface p-6">
+          <div className="flex h-full flex-col justify-between rounded border border-border bg-surface p-6">
             <div>
               <h2 className="text-base font-bold text-ink">
                 Hasil Klasifikasi Sumber Suara dan Baku Mutu
@@ -463,7 +463,7 @@ export function UploadAnalyzeView({
         ) : (
           <div
             data-testid="analysis-result-panel"
-            className="space-y-4 rounded-lg border border-border bg-surface p-5"
+            className="space-y-4 rounded border border-border bg-surface p-5"
           >
             {/* Verdict Header */}
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
@@ -523,7 +523,7 @@ export function UploadAnalyzeView({
 
               {/* Scale Meter 35..105 dB(A) */}
               <div className="mt-4">
-                <div className="relative h-3 w-full rounded-full bg-border">
+                <div className="relative h-3 w-full rounded-full bg-surface-muted">
                   <div
                     className={`h-full rounded-full transition-all duration-200 ${
                       result.status === 'bising' ? 'bg-bising' : 'bg-normal'
@@ -592,7 +592,7 @@ export function UploadAnalyzeView({
                   <img
                     src={result.spectrogram_url}
                     alt={`Mel-Spectrogram ${result.filename}`}
-                    className="h-44 w-full bg-[#101417] object-contain"
+                    className="h-44 w-full bg-[#070B0F] object-contain"
                   />
                 </div>
                 <div className="rounded-md border border-border bg-surface-subtle p-3">

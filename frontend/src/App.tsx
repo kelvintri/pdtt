@@ -134,110 +134,126 @@ export function App() {
   };
 
   const pageHeader = VIEW_TITLES[activeTab];
+  const dbBackendLabel = (health?.db_backend ?? 'MONGODB').toUpperCase().replace('-JSON', '');
 
   return (
-    <div className="flex min-h-screen bg-canvas text-ink">
-      {/* Desktop Left Sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-border bg-surface-muted lg:flex">
-        <div className="flex items-center gap-3 border-b border-border px-5 py-4">
-          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-accent text-white">
-            <Radio className="h-5 w-5" />
-          </div>
-          <div className="min-w-0">
-            <div className="truncate text-base font-bold tracking-tight text-ink">SiBising Kota</div>
-            <div className="truncate text-[11px] font-medium text-ink-muted">
-              Satpol PP dan DLH Kota
-            </div>
-          </div>
-        </div>
+    <div className="flex min-h-screen flex-col bg-canvas text-ink">
+      {/* Top Horizontal Command Bar (Option A: Civic Acoustic Observatory) */}
+      <header className="sticky top-0 z-30 h-14 border-b border-border bg-[#121821]/95 backdrop-blur-sm">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="flex h-full shrink-0 items-center gap-3 lg:gap-4">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="inline-flex h-8 w-8 items-center justify-center rounded border border-border bg-surface text-ink hover:border-border-strong lg:hidden"
+              aria-label="Buka navigasi"
+            >
+              <Menu className="h-4 w-4" />
+            </button>
 
-        <nav className="flex-1 space-y-1 p-3" aria-label="Navigasi utama">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleSelectNav(item.id)}
-                className={`flex w-full items-start gap-3 rounded-md border px-3 py-2.5 text-left transition-colors ${
-                  active
-                    ? 'border-accent-border bg-surface text-accent shadow-2xs'
-                    : 'border-transparent text-ink-secondary hover:bg-surface/70 hover:text-ink'
-                }`}
-              >
-                <Icon
-                  className={`mt-0.5 h-4 w-4 shrink-0 ${
-                    active ? 'text-accent' : 'text-ink-muted'
-                  }`}
-                />
-                <div className="min-w-0">
-                  <div className={`text-sm leading-tight ${active ? 'font-bold' : 'font-medium'}`}>
+            <button
+              type="button"
+              onClick={() => handleSelectNav('dashboard')}
+              className="flex shrink-0 items-center gap-2 text-left"
+            >
+              <span className="flex h-7 w-7 items-center justify-center rounded border border-accent-border bg-accent-soft text-accent shadow-[0_0_12px_rgba(16,217,160,0.25)]">
+                <Activity className="h-4 w-4" />
+              </span>
+              <span className="truncate text-[15px] font-bold tracking-tight text-ink">
+                SiBising Kota
+              </span>
+            </button>
+
+            <nav aria-label="Navigasi utama" className="hidden h-full shrink-0 items-center gap-0.5 lg:flex">
+              {NAV_ITEMS.map((item) => {
+                const active = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    data-testid={item.id === 'how-it-works' ? 'header-how-it-works-btn' : undefined}
+                    onClick={() => handleSelectNav(item.id)}
+                    className={`relative flex h-full items-center whitespace-nowrap border-b-2 px-2.5 text-[12.5px] transition-colors ${
+                      active
+                        ? 'border-accent font-semibold text-ink'
+                        : 'border-transparent font-medium text-ink-muted hover:text-ink'
+                    }`}
+                  >
                     {item.label}
-                  </div>
-                  <div className="mt-0.5 truncate text-[11px] text-ink-muted">
-                    {item.description}
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-        </nav>
-
-        <div className="space-y-2.5 border-t border-border p-4 text-xs">
-          <div className="rounded-md border border-border bg-surface p-3">
-            <div className="flex items-center gap-1.5 font-semibold text-ink">
-              <ShieldCheck className="h-4 w-4 text-accent" />
-              KepmenLH No. 48/1996
-            </div>
-            <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">
-              Ambang baku tingkat kebisingan untuk zona Pasar, Terminal, dan Kawasan Wisata sebesar{' '}
-              <span className="font-measure font-semibold text-ink">70.0 dB(A)</span>.
-            </p>
+                  </button>
+                );
+              })}
+            </nav>
           </div>
 
-          <div className="flex items-center justify-between gap-2 px-1 text-[11px] text-ink-muted">
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <div className="flex shrink-0 items-center gap-2">
+            <div
+              data-testid="telemetry-pill"
+              className="font-measure hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-border-strong bg-surface-subtle px-2.5 py-1 text-[11px] text-ink-secondary xl:inline-flex"
+            >
               <span
                 className={`h-2 w-2 shrink-0 rounded-full ${
-                  healthError ? 'bg-bising' : health ? 'bg-normal' : 'bg-threshold'
+                  healthError
+                    ? 'bg-bising shadow-[0_0_6px_rgba(255,90,95,0.65)]'
+                    : health
+                      ? 'bg-normal shadow-[0_0_6px_rgba(16,217,160,0.65)]'
+                      : 'bg-threshold'
                 }`}
               />
-              {healthError ? 'Server Terputus' : health ? 'Layanan API Aktif' : 'Menghubungkan...'}
-            </span>
-            {health?.db_backend && (
-              <span className="font-measure shrink-0 uppercase">{health.db_backend}</span>
+              {healthError ? (
+                <span className="font-semibold text-bising">API TERPUTUS</span>
+              ) : (
+                <span>
+                  API · {dbBackendLabel} · <span className="hidden 2xl:inline">2D-CNN </span>
+                  <span className="font-semibold text-accent">8.37ms</span>
+                </span>
+              )}
+            </div>
+
+            {activeTab !== 'upload' && (
+              <button
+                type="button"
+                onClick={() => handleSelectNav('upload')}
+                className="inline-flex items-center gap-1.5 rounded bg-accent px-3 py-1.5 text-xs font-bold text-accent-ink transition-colors hover:bg-accent-hover"
+              >
+                <Activity className="h-3.5 w-3.5" />
+                Analisis Audio
+              </button>
             )}
           </div>
         </div>
-      </aside>
+      </header>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-40 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-ink/40"
+            className="fixed inset-0 bg-black/75 backdrop-blur-xs"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-50 flex w-64 flex-col border-r border-border bg-surface">
+          <aside className="relative z-50 flex w-72 flex-col border-r border-border bg-surface">
             <div className="flex items-center justify-between border-b border-border px-4 py-3.5">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-md bg-accent text-white">
+                <div className="flex h-8 w-8 items-center justify-center rounded border border-accent-border bg-accent-soft text-accent">
                   <Radio className="h-4 w-4" />
                 </div>
-                <span className="text-sm font-bold text-ink">SiBising Kota</span>
+                <div>
+                  <div className="text-sm font-bold text-ink">SiBising Kota</div>
+                  <div className="text-[11px] text-ink-muted">Satpol PP &amp; DLH</div>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded p-1 text-ink-secondary hover:bg-surface-muted"
+                className="rounded p-1 text-ink-secondary hover:bg-surface-muted hover:text-ink"
                 aria-label="Tutup menu"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <nav className="flex-1 space-y-1 p-3">
+
+            <nav className="flex-1 space-y-1 p-3" aria-label="Navigasi seluler">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const active = activeTab === item.id;
@@ -246,112 +262,103 @@ export function App() {
                     key={item.id}
                     type="button"
                     onClick={() => handleSelectNav(item.id)}
-                    className={`flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm ${
+                    className={`flex w-full items-start gap-3 rounded border px-3 py-2.5 text-left transition-colors ${
                       active
-                        ? 'bg-accent-soft font-semibold text-accent'
-                        : 'text-ink-secondary hover:bg-surface-muted'
+                        ? 'border-accent-border bg-accent-soft text-accent'
+                        : 'border-transparent text-ink-secondary hover:bg-surface-muted hover:text-ink'
                     }`}
                   >
-                    <Icon className="h-4 w-4" />
-                    {item.label}
+                    <Icon className="mt-0.5 h-4 w-4 shrink-0" />
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold">{item.label}</div>
+                      <div className="truncate text-[11px] text-ink-muted">{item.description}</div>
+                    </div>
                   </button>
                 );
               })}
             </nav>
+
+            <div className="space-y-2.5 border-t border-border p-4 text-xs">
+              <div className="rounded border border-border bg-surface-subtle p-3">
+                <div className="flex items-center gap-1.5 font-semibold text-ink">
+                  <ShieldCheck className="h-4 w-4 text-accent" />
+                  KepmenLH No. 48/1996
+                </div>
+                <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">
+                  Ambang baku zona Pasar, Terminal, dan Wisata{' '}
+                  <span className="font-measure font-semibold text-threshold">70.0 dB(A)</span>.
+                </p>
+              </div>
+              <div className="font-measure flex items-center justify-between text-[11px] text-ink-muted">
+                <span className="inline-flex items-center gap-1.5">
+                  <span
+                    className={`h-2 w-2 rounded-full ${
+                      healthError ? 'bg-bising' : health ? 'bg-normal' : 'bg-threshold'
+                    }`}
+                  />
+                  {healthError ? 'Server Terputus' : health ? 'API Aktif' : 'Menghubungkan...'}
+                </span>
+                <span>{dbBackendLabel}</span>
+              </div>
+            </div>
           </aside>
         </div>
       )}
 
       {/* Main Content Area */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-border bg-surface px-4 py-3 sm:px-6">
-          <div className="flex min-w-0 items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-surface text-ink lg:hidden"
-              aria-label="Buka navigasi"
-            >
-              <Menu className="h-4 w-4" />
-            </button>
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-5 sm:px-6">
+        {activeTab === 'dashboard' ? (
+          <h1 className="sr-only">{pageHeader.title}</h1>
+        ) : (
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
             <div className="min-w-0">
-              <h1 className="truncate text-base font-bold text-ink sm:text-lg">
+              <h1 className="truncate text-lg font-bold tracking-tight text-ink sm:text-xl">
                 {pageHeader.title}
               </h1>
-              <p className="hidden truncate text-xs text-ink-muted sm:block">
-                {pageHeader.subtitle}
-              </p>
+              <p className="mt-0.5 truncate text-xs text-ink-muted">{pageHeader.subtitle}</p>
             </div>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-2.5">
-            <div className="hidden items-center gap-1.5 rounded-md border border-threshold-border bg-threshold-bg px-2.5 py-1 text-xs font-semibold text-threshold md:inline-flex">
+            <div className="inline-flex shrink-0 items-center gap-1.5 rounded border border-threshold-border bg-threshold-bg px-2.5 py-1 text-xs font-semibold text-threshold">
               <BarChart3 className="h-3.5 w-3.5" />
               <span className="font-measure">Baku Mutu 70.0 dB(A)</span>
             </div>
-
-            {activeTab !== 'how-it-works' && (
-              <button
-                type="button"
-                data-testid="header-how-it-works-btn"
-                onClick={() => handleSelectNav('how-it-works')}
-                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent"
-              >
-                <BookOpen className="h-3.5 w-3.5 text-accent" />
-                How It Works
-              </button>
-            )}
-
-            {activeTab !== 'upload' && (
-              <button
-                type="button"
-                onClick={() => handleSelectNav('upload')}
-                className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
-              >
-                <Activity className="h-3.5 w-3.5" />
-                Analisis Audio Baru
-              </button>
-            )}
           </div>
-        </header>
+        )}
 
-        <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6">
-          {activeTab === 'dashboard' && (
-            <DashboardView
-              selectedLocationId={selectedLocationId}
-              onSelectLocation={handleSelectLocation}
-              onOpenSpectrogram={setModalRecording}
-              onNavigateAnalyze={() => handleSelectNav('upload')}
-            />
-          )}
+        {activeTab === 'dashboard' && (
+          <DashboardView
+            selectedLocationId={selectedLocationId}
+            onSelectLocation={handleSelectLocation}
+            onOpenSpectrogram={setModalRecording}
+            onNavigateAnalyze={() => handleSelectNav('upload')}
+          />
+        )}
 
-          {activeTab === 'upload' && (
-            <UploadAnalyzeView
-              onAnalysisSaved={() => {
-                setRefreshTrigger((n) => n + 1);
-              }}
-              onNavigateHistory={() => handleSelectNav('recordings')}
-            />
-          )}
+        {activeTab === 'upload' && (
+          <UploadAnalyzeView
+            onAnalysisSaved={() => {
+              setRefreshTrigger((n) => n + 1);
+            }}
+            onNavigateHistory={() => handleSelectNav('recordings')}
+          />
+        )}
 
-          {activeTab === 'recordings' && (
-            <RecordingsHistoryView
-              refreshTrigger={refreshTrigger}
-              onOpenSpectrogram={setModalRecording}
-              onRecordDeleted={() => setRefreshTrigger((n) => n + 1)}
-            />
-          )}
+        {activeTab === 'recordings' && (
+          <RecordingsHistoryView
+            refreshTrigger={refreshTrigger}
+            onOpenSpectrogram={setModalRecording}
+            onRecordDeleted={() => setRefreshTrigger((n) => n + 1)}
+          />
+        )}
 
-          {activeTab === 'models' && <ModelComparisonView />}
+        {activeTab === 'models' && <ModelComparisonView />}
 
-          {activeTab === 'how-it-works' && (
-            <HowItWorksView
-              onNavigateAnalyze={() => handleSelectNav('upload')}
-              onNavigateModels={() => handleSelectNav('models')}
-            />
-          )}
-        </main>
-      </div>
+        {activeTab === 'how-it-works' && (
+          <HowItWorksView
+            onNavigateAnalyze={() => handleSelectNav('upload')}
+            onNavigateModels={() => handleSelectNav('models')}
+          />
+        )}
+      </main>
 
       <SpectrogramModal
         recording={modalRecording}

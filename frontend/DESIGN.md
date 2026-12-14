@@ -1,24 +1,27 @@
-# SiBising Kota — Design System (Operate Mode)
+# SiBising Kota — Design System (Option A: Civic Acoustic Observatory)
 
 ## Arah Visual & Kontrak
-- **Mode**: Operate (Aplikasi operasional Satpol PP & Dinas Lingkungan Hidup untuk pemantauan kebisingan kota berbasis KepmenLH No. 48 Tahun 1996).
+- **Mode**: Operate dalam palet **Civic Acoustic Observatory** gelap yang presisi untuk pemantauan kebisingan operasional Satpol PP & Dinas Lingkungan Hidup berdasarkan KepmenLH No. 48 Tahun 1996.
 - **Latar & Permukaan**:
-  - Canvas utama: `#F6F7F5` (`--color-canvas`)
-  - Panel instrumen: `#FFFFFF` (`--color-surface`) dengan garis batas 1px `#DCE1DD` (`--color-border`)
-  - Sidebar & well sekunder: `#EEF1EE` (`--color-surface-muted`)
+  - Canvas obsidian utama: `#0B1015` (`--color-canvas`)
+  - Panel instrumen & pita KPI: `#131920` (`--color-surface`) dengan garis batas 1px `#1E2936` (`--color-border`)
+  - Panel grafik analitis & input form: `#101822` (`--color-surface-subtle`)
+  - Bar header tabel & rel progres: `#19212D` (`--color-surface-muted`)
+  - Top command bar: `#121821`
 - **Tinta & Kontras**:
-  - Primer: `#11181C` (`--color-ink`), Sekunder: `#434E56`, Redup: `#5C6770` (seluruh rasio kontras ≥ 4.5:1)
+  - Primer: `#F1F5F9` (`--color-ink`), Sekunder: `#B0BECB` (`--color-ink-secondary`), Redup: `#8294A7` (`--color-ink-muted`)
+  - Tombol solid aksen zamrud (`#10D9A0`) memakai tinta gelap `#061A14` (`--color-accent-ink`) agar rasio kontras selalu memenuhi standar keterbacaan tinggi.
 - **Aksen & Semantik Akustik**:
-  - Aksen primer dinas kota: `#0F5E59` (`--color-accent`)
-  - Normal (≤ 70.0 dB(A)): `#116B45` pada latar `#E8F5EE`
-  - Bising (> 70.0 dB(A)): `#B42318` pada latar `#FDECEC`
-  - Garis batas ambang baku mutu: `#B45309` (`--color-threshold`)
+  - Aksen zamrud akustik & status normal (`<= 70.0 dB(A)`): `#10D9A0` pada latar `#0D2923` (`--color-normal-bg`)
+  - Status bising (`> 70.0 dB(A)`): `#FF5A5F` (`--color-bising`, bar `#FF4D4F`) pada latar `#2B1418`
+  - Garis batas & lencana ambang baku mutu: `#F59E0B` (`--color-threshold`, tinta `#0B1015`)
 - **Tipografi**:
   - UI & label: `Public Sans` (dibundel lokal via `@fontsource/public-sans`)
-  - Pengukuran akustik (`dB(A)`, waktu jam, probabilitas, metrik model): `JetBrains Mono` dengan `tabular-nums` (`.font-measure`)
+  - Pengukuran akustik (`dB(A)`, rentang jam, probabilitas, metrik model): `JetBrains Mono` dengan `tabular-nums` (`.font-measure`)
 - **Komponen Utama**:
-  - Shell navigasi kiri tetap (`256px` desktop, drawer responsif pada layar kecil) + header operasional
-  - `DashboardView`: filter zona, strip telemetri 4 kolom, grafik profil 24 jam (`Noise24hChart`), komposisi 6 kelas sumber (`SourceBreakdownPanel`), matriks lokasi + halaman detail per lokasi
-  - `UploadAnalyzeView`: dropzone audio multi-format + indikator skala dB(A) terhadap batas 70.0 dB(A) + probabilitas 6 kelas + Mel-Spectrogram & HTML5 audio
-  - `RecordingsHistoryView`: tabel filterable dengan pemutar audio inline, dialog spektrogram (`<dialog>`), dan konfirmasi hapus dua langkah
-  - `ModelComparisonView`: perbandingan benchmark RF vs SVM vs 2D-CNN + tabel rujukan KepmenLH No. 48 Tahun 1996
+  - Bilah komando horizontal atas (`56px` / `h-14`) berisi 5 tab navigasi utama, pil telemetri (`API · DB · 2D-CNN 8.37ms`), tombol CTA `Analisis Audio`, serta drawer responsif untuk layar kecil.
+  - `DashboardView`: filter pill zona, strip telemetri 4 kolom bersekat hairline, grafik profil per jam (`Noise24hChart`) dengan garis batas `Baku Mutu 70 dB(A)`, komposisi 6 kelas sumber (`SourceBreakdownPanel`), matriks lokasi, dan halaman detail per lokasi.
+  - `UploadAnalyzeView`: dropzone audio multi-format, indikator skala `dB(A)` terhadap batas `70.0 dB(A)`, probabilitas 6 kelas, serta preview Mel-Spectrogram dan pemutar audio.
+  - `RecordingsHistoryView`: tabel terfilter dengan pemutar audio inline, dialog spektrogram (`<dialog>`), serta konfirmasi hapus dua langkah.
+  - `ModelComparisonView`: perbandingan benchmark Random Forest vs SVM-RBF vs 2D-CNN dan tabel rujukan KepmenLH No. 48 Tahun 1996.
+  - `HowItWorksView`: submenu sticky, breakdown 5 lapisan sistem, animasi interaktif 6 tahap pembuatan model (`ModelTrainingAnimation`), statistik pelatihan UrbanSound8K, diagram Archify tema gelap, endpoint API, dan skema koleksi NoSQL.

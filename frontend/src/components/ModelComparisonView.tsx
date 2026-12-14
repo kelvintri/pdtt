@@ -174,13 +174,13 @@ export function ModelComparisonView() {
 
   if (error && !metrics) {
     return (
-      <div className="rounded-lg border border-bising-border bg-bising-bg p-6">
+      <div className="rounded border border-bising-border bg-bising-bg p-6">
         <h2 className="text-base font-bold text-bising">Gagal Memuat Data Uji Banding Model</h2>
         <p className="mt-1 text-sm text-ink-secondary">{error}</p>
         <button
           type="button"
           onClick={() => void loadMetrics()}
-          className="mt-4 inline-flex items-center gap-2 rounded-md bg-accent px-3.5 py-2 text-sm font-medium text-white"
+          className="mt-4 inline-flex items-center gap-2 rounded bg-accent px-3.5 py-2 text-sm font-bold text-accent-ink hover:bg-accent-hover"
         >
           <RefreshCw className="h-4 w-4" />
           Coba Lagi
@@ -194,7 +194,7 @@ export function ModelComparisonView() {
   return (
     <div className="space-y-5">
       {/* Split Selector Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-border bg-surface px-4 py-3">
         <div>
           <h2 className="text-base font-bold text-ink">
             Uji Banding Model Klasifikasi: Random Forest, SVM RBF, dan 2D-CNN
@@ -210,10 +210,10 @@ export function ModelComparisonView() {
                 key={tab.key}
                 type="button"
                 onClick={() => setSplit(tab.key)}
-                className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`rounded border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   active
-                    ? 'border-accent bg-accent text-white'
-                    : 'border-border bg-surface-subtle text-ink-secondary hover:bg-surface-muted hover:text-ink'
+                    ? 'border-accent bg-accent font-bold text-accent-ink'
+                    : 'border-border bg-surface-subtle text-ink-secondary hover:border-border-strong hover:bg-surface-muted hover:text-ink'
                 }`}
               >
                 {tab.label}
@@ -224,7 +224,7 @@ export function ModelComparisonView() {
       </div>
 
       {/* Benchmark Table */}
-      <section className="overflow-hidden rounded-lg border border-border bg-surface">
+      <section className="overflow-hidden rounded border border-border bg-surface">
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <div className="flex items-center gap-2 text-sm font-semibold text-ink">
             <Cpu className="h-4 w-4 text-accent" />
@@ -238,7 +238,7 @@ export function ModelComparisonView() {
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-border bg-surface-subtle text-xs font-semibold text-ink-secondary">
+              <tr className="border-b border-border bg-surface-muted text-xs font-semibold text-ink-secondary">
                 <th className="px-4 py-2.5">Model Klasifikasi</th>
                 <th className="px-4 py-2.5">Representasi Fitur</th>
                 <th className="px-4 py-2.5 text-right">Akurasi</th>
@@ -308,7 +308,7 @@ export function ModelComparisonView() {
 
       {/* Visual Comparison Charts */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <section className="rounded-lg border border-border bg-surface p-4 lg:col-span-6">
+        <section className="rounded border border-border bg-surface-subtle p-4 lg:col-span-6">
           <div className="mb-3 border-b border-border pb-2.5">
             <h3 className="text-sm font-semibold text-ink">
               Perbandingan Akurasi dan Macro F1 (%)
@@ -318,21 +318,32 @@ export function ModelComparisonView() {
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 12, right: 16, left: -12, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E4E8E5" vertical={false} />
-                <XAxis dataKey="shortName" tick={{ fontSize: 12, fill: '#434E56' }} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: '#5C6770' }} unit="%" />
-                <Tooltip />
-                <Legend wrapperStyle={{ fontSize: 12 }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#1E2936" vertical={false} />
+                <XAxis dataKey="shortName" tick={{ fontSize: 12, fill: '#B0BECB' }} axisLine={{ stroke: '#1E2936' }} tickLine={false} />
+                <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: '#8294A7' }} axisLine={false} tickLine={false} unit="%" />
+                <Tooltip
+                  cursor={{ fill: 'rgba(148, 163, 184, 0.08)' }}
+                  contentStyle={{
+                    backgroundColor: '#131920',
+                    border: '1px solid #2D3B4C',
+                    borderRadius: '6px',
+                    color: '#F1F5F9',
+                    fontSize: '12px',
+                  }}
+                  itemStyle={{ color: '#F1F5F9' }}
+                  labelStyle={{ color: '#B0BECB', fontWeight: 600 }}
+                />
+                <Legend wrapperStyle={{ fontSize: 12, color: '#B0BECB' }} />
                 <Bar
                   dataKey="Akurasi"
-                  fill="#0F5E59"
-                  radius={[4, 4, 0, 0]}
+                  fill="#10D9A0"
+                  radius={[3, 3, 0, 0]}
                   isAnimationActive={false}
                 />
                 <Bar
                   dataKey="Macro F1"
-                  fill="#2B6CB0"
-                  radius={[4, 4, 0, 0]}
+                  fill="#38BDF8"
+                  radius={[3, 3, 0, 0]}
                   isAnimationActive={false}
                 />
               </BarChart>
@@ -340,7 +351,7 @@ export function ModelComparisonView() {
           </div>
         </section>
 
-        <section className="rounded-lg border border-border bg-surface p-4 lg:col-span-6">
+        <section className="rounded border border-border bg-surface-subtle p-4 lg:col-span-6">
           <div className="mb-3 border-b border-border pb-2.5">
             <h3 className="text-sm font-semibold text-ink">
               F1-Score Per Kelas Sumber Suara (%)
@@ -357,18 +368,31 @@ export function ModelComparisonView() {
                   layout="vertical"
                   margin={{ top: 6, right: 20, left: 20, bottom: 4 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E4E8E5" horizontal={false} />
-                  <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11, fill: '#5C6770' }} unit="%" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#1E2936" horizontal={false} />
+                  <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11, fill: '#8294A7' }} axisLine={{ stroke: '#1E2936' }} tickLine={false} unit="%" />
                   <YAxis
                     type="category"
                     dataKey="kelas"
                     width={132}
-                    tick={{ fontSize: 11, fill: '#434E56' }}
+                    tick={{ fontSize: 11, fill: '#B0BECB' }}
+                    axisLine={false}
+                    tickLine={false}
                   />
-                  <Tooltip />
-                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <Tooltip
+                    cursor={{ fill: 'rgba(148, 163, 184, 0.08)' }}
+                    contentStyle={{
+                      backgroundColor: '#131920',
+                      border: '1px solid #2D3B4C',
+                      borderRadius: '6px',
+                      color: '#F1F5F9',
+                      fontSize: '12px',
+                    }}
+                    itemStyle={{ color: '#F1F5F9' }}
+                    labelStyle={{ color: '#B0BECB', fontWeight: 600 }}
+                  />
+                  <Legend wrapperStyle={{ fontSize: 11, color: '#B0BECB' }} />
                   {(metrics?.models ?? []).map((m, idx) => {
-                    const colors = ['#5C6770', '#2B6CB0', '#0F5E59'];
+                    const colors = ['#64748B', '#38BDF8', '#10D9A0'];
                     return (
                       <Bar
                         key={m.model_key}
@@ -383,7 +407,7 @@ export function ModelComparisonView() {
               </ResponsiveContainer>
             </div>
           ) : (
-            <div className="flex h-72 items-center justify-center rounded border border-dashed border-border bg-surface-subtle text-xs text-ink-muted">
+            <div className="flex h-72 items-center justify-center rounded border border-dashed border-border bg-surface text-xs text-ink-muted">
               Data F1 per kelas belum tersedia pada pembagian data ini.
             </div>
           )}
@@ -391,7 +415,7 @@ export function ModelComparisonView() {
       </div>
 
       {/* Statutory Reference: KepmenLH 48/1996 */}
-      <section className="overflow-hidden rounded-lg border border-border bg-surface">
+      <section className="overflow-hidden rounded border border-border bg-surface">
         <div className="flex items-center gap-2 border-b border-border px-4 py-3">
           <ShieldAlert className="h-4 w-4 text-threshold" />
           <h3 className="text-sm font-semibold text-ink">
@@ -401,7 +425,7 @@ export function ModelComparisonView() {
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-border bg-surface-subtle font-semibold text-ink-secondary">
+              <tr className="border-b border-border bg-surface-muted font-semibold text-ink-secondary">
                 <th className="px-4 py-2.5">Peruntukan Kawasan / Lingkungan Kegiatan</th>
                 <th className="px-4 py-2.5 text-right">Baku Mutu dB(A)</th>
                 <th className="px-4 py-2.5">Keterangan Operasional</th>

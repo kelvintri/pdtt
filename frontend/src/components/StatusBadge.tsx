@@ -26,7 +26,7 @@ export function StatusBadge({ status, compact = false }: { status: NoiseStatus; 
 
 export function ZoneTag({ zone }: { zone: string }) {
   return (
-    <span className="inline-flex items-center whitespace-nowrap rounded border border-border bg-surface-muted px-2 py-0.5 text-xs font-medium text-ink-secondary">
+    <span className="inline-flex items-center whitespace-nowrap rounded border border-border-strong bg-surface-muted px-2 py-0.5 text-xs font-medium text-ink-secondary">
       {getZoneLabel(zone)}
     </span>
   );
@@ -45,7 +45,7 @@ export function SourcePill({
     <span className="inline-flex items-center gap-2 text-sm font-medium text-ink">
       <span
         className="h-2.5 w-2.5 shrink-0 rounded-full"
-        style={{ backgroundColor: color }}
+        style={{ backgroundColor: color, boxShadow: `0 0 6px ${color}66` }}
         aria-hidden="true"
       />
       <span className="truncate">{text}</span>

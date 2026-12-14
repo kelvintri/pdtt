@@ -36,3 +36,7 @@ reports/_audit*/
 # OS artifacts
 .DS_Store
 Thumbs.db
+
+# Local agent skills & plugins
+.agents/
+skills-lock.json

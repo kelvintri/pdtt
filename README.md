@@ -1,7 +1,7 @@
 # SiBising Kota: Sistem Klasifikasi dan Pemantauan Kebisingan Kota
 
 **Kasus 6 Pengolahan Data Tidak Terstruktur (PDTT)**  
-**Repositori:** [https://github.com/kelvintri/pdtt-urban-noise-classification](https://github.com/kelvintri/pdtt-urban-noise-classification)
+**Repositori:** [https://github.com/kelvintri/pdtt](https://github.com/kelvintri/pdtt)
 
 **SiBising Kota** adalah sistem pemantauan dan klasifikasi sumber kebisingan perkotaan menyeluruh (*end-to-end*) untuk mendukung pengawasan ketertiban dan baku mutu lingkungan oleh **Satpol PP** dan **Dinas Lingkungan Hidup (DLH)**. Sistem ini memadukan pemodelan kecerdasan buatan pada audio tidak terstruktur (**2D-CNN + SpecAugment** pada *Mel-Spectrogram* serta **Random Forest** dan **SVM-RBF** pada MFCC 244 dimensi), estimasi tingkat tekanan suara terbobot-A ($L_{eq}$ dB(A)) sesuai standar **IEC 61672-1**, dan evaluasi kepatuhan terhadap **KepmenLH No. 48 Tahun 1996** (`70.0 dB(A)` untuk kawasan pasar, terminal, dan kawasan wisata). Seluruh hasil analisis disimpan dalam basis data dokumen **NoSQL MongoDB** (dengan cadangan persisten `mongomock` berbasis JSON), dilayani melalui antarmuka pemrograman REST **FastAPI**, serta disajikan pada aplikasi web **React, TypeScript, dan Recharts**.
 

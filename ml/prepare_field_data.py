@@ -98,7 +98,7 @@ except Exception:
 DURATION_SEC = 5.0
 TARGET_SAMPLES = int(round(DURATION_SEC * SAMPLE_RATE))
 WIKIMEDIA_API = "https://commons.wikimedia.org/w/api.php"
-USER_AGENT = "PDTT-UrbanNoise-Classifier/1.0 (https://github.com/kelvintri/pdtt-urban-noise-classification)"
+USER_AGENT = "PDTT-UrbanNoise-Classifier/1.0 (https://github.com/kelvintri/pdtt)"
 ESC50_REPO = "ashraq/esc50"
 ESC50_REVISION = "refs/convert/parquet"
 

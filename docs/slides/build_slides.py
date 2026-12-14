@@ -313,7 +313,7 @@ def build_slides_data(ctx: dict[str, Any]) -> list[dict[str, Any]]:
             "meta_lines": [
                 f"Dosen Pengampu: {meta.get('DosenPengampu', '[Nama Dosen Pengampu]')}",
                 f"{meta.get('ProgramStudi', '[Program Studi]')}, {meta.get('Universitas', '[Nama Universitas]')}",
-                f"Repositori: {meta.get('GitHubURL', 'https://github.com/kelvintri/pdtt-urban-noise-classification')}",
+                f"Repositori: {meta.get('GitHubURL', 'https://github.com/kelvintri/pdtt')}",
             ],
             "members": members,
             "notes": (
@@ -567,7 +567,7 @@ def build_slides_data(ctx: dict[str, Any]) -> list[dict[str, Any]]:
                 "Aplikasi web React, FastAPI, dan MongoDB siap mendukung pengawasan kebisingan kota berbasis data.",
             ],
             "members": members,
-            "repo_url": meta.get("GitHubURL", "https://github.com/kelvintri/pdtt-urban-noise-classification"),
+            "repo_url": meta.get("GitHubURL", "https://github.com/kelvintri/pdtt"),
             "notes": (
                 "Sebagai penutup, seluruh modul SiBising Kota dari pelatihan model hingga dasbor web sudah terintegrasi dan "
                 "teruji pada kasus kebisingan enam zona pantau. Kode sumber, notebook Colab, laporan akhir, serta artikel ilmiah "

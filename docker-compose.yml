@@ -1,10 +1,7 @@
 services:
   mongodb:
     image: mongo:7
-    container_name: pdtt-mongodb
     restart: unless-stopped
-    ports:
-      - "27017:27017"
     environment:
       MONGO_INITDB_DATABASE: pdtt_noise_db
     volumes:
@@ -14,16 +11,13 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-      start_period: 10s
+      start_period: 15s
 
   backend:
     build:
       context: .
       dockerfile: backend/Dockerfile
-    container_name: pdtt-backend
     restart: unless-stopped
-    ports:
-      - "8000:8000"
     depends_on:
       mongodb:
         condition: service_healthy
@@ -31,12 +25,37 @@ services:
       MONGODB_URI: mongodb://mongodb:27017
       MONGODB_DB: pdtt_noise_db
       PYTHONPATH: /app
+      AUTO_SEED_FIELD_DATA: "true"
     volumes:
-      - ./models:/app/models:ro
-      - ./reports:/app/reports:ro
-      - ./data/field_recordings:/app/data/field_recordings:ro
-      - ./backend/uploads:/app/backend/uploads
+      - uploads_data:/app/backend/uploads
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: /api/v1
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    expose:
+      - "80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:80/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 
 volumes:
   mongo_data:
-    driver: local
+  uploads_data:

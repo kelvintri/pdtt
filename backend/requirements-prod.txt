@@ -1,0 +1,28 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Deep Learning & Audio Processing (CPU-only for cloud VPS deployment)
+torch==2.11.0+cpu
+librosa==1.0.1
+soundfile==0.14.0
+pydub==0.25.1
+audioop-lts>=0.2.1; python_version >= "3.13"
+
+# Scientific Computing & Classical ML
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+scikit-learn==1.9.1
+joblib==1.6.0
+tqdm==4.70.1
+
+# Visualization
+matplotlib==3.11.2
+pillow==13.0.0
+
+# Backend API & NoSQL Persistence
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+python-multipart==0.0.34
+pydantic==2.14.4
+pymongo==4.20.2
+mongomock==4.3.0

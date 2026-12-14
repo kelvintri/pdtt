@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import threading
 from contextlib import asynccontextmanager
 from typing import AsyncIterator
 
@@ -14,6 +16,20 @@ from backend.app.inference import get_inference_service
 from backend.app.routes import router as api_v1_router
 
 
+def _run_background_auto_seed() -> None:
+    """Seed initial 60 field clips in the background when recordings collection is empty."""
+    try:
+        from backend.seed_field_data import seed_field_recordings
+
+        result = seed_field_recordings(reset_existing_seed=False)
+        print(
+            f"[AutoSeed] Seeded {result['seeded_count']} recordings "
+            f"(db={result['db_backend']}, accuracy={result['accuracy']:.4f})."
+        )
+    except Exception as exc:
+        print(f"[AutoSeed] Skipped or failed: {exc}")
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     """Initialize upload directories, NoSQL indexes/locations, and preload ML models."""
@@ -23,6 +39,15 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     db.ensure_default_locations()
     db.sync_model_evaluations()
     get_inference_service().load_available_models()
+
+    auto_seed = os.getenv("AUTO_SEED_FIELD_DATA", "false").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+    }
+    if auto_seed and db.recordings.count_documents({}) == 0:
+        threading.Thread(target=_run_background_auto_seed, daemon=True).start()
+
     yield
     db.close()
 

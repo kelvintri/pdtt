@@ -3,12 +3,14 @@ import {
   Activity,
   AlertCircle,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Cpu,
   Database,
   ExternalLink,
   FileAudio,
   Globe,
+  GraduationCap,
   Layers,
   Monitor,
   Server,
@@ -249,6 +251,134 @@ const REQUEST_TRACE_HOPS: Array<{ step: string; actor: string; action: string }>
   { step: '05', actor: 'MongoDB + UI', action: 'Simpan recordings/PNG, lalu tampilkan badge & spektrogram' },
 ];
 
+const SUBMENU_CHAPTERS: Array<{ id: string; label: string }> = [
+  { id: 'sec-pilar', label: 'Ringkasan & 4 Pilar' },
+  { id: 'sec-lapisan', label: 'Frontend & Backend' },
+  { id: 'sec-learning', label: 'Learning UrbanSound8K' },
+  { id: 'sec-diagram', label: 'Diagram Archify' },
+  { id: 'sec-pipeline', label: '6 Tahap Pipeline' },
+  { id: 'sec-api-nosql', label: 'API & NoSQL' },
+];
+
+const US8K_SPLITS: Array<{ label: string; count: string; role: string; accent?: boolean }> = [
+  {
+    label: 'Train · Fold 1–7',
+    count: '3.892 klip',
+    role: 'Satu-satunya data untuk melatih RF, SVM-RBF, bobot 2D-CNN, serta menghitung mel_mean dan mel_std (0 kebocoran fsID).',
+    accent: true,
+  },
+  {
+    label: 'Validasi · Fold 8',
+    count: '473 klip',
+    role: 'Dipakai mencari hyperparameter terbaik model klasik (Macro-F1) dan menentukan EarlyStopping pada pelatihan 2D-CNN.',
+  },
+  {
+    label: 'Uji Standar · Fold 9–10',
+    count: '990 klip',
+    role: 'Terkunci hingga pelatihan usai untuk mengukur akurasi in-domain UrbanSound8K tanpa penyetelan ulang parameter.',
+  },
+  {
+    label: 'Uji Lapangan · Non-Latih',
+    count: '60 klip 5,0 s',
+    role: 'Rekaman ponsel nyata di pasar, terminal, dan kawasan wisata; 0 klip masuk ke pelatihan, murni untuk uji lapangan dan data awal.',
+  },
+];
+
+const US8K_CLASS_COUNTS: Array<{
+  key: string;
+  label: string;
+  train: number;
+  val: number;
+  test: number;
+  field: number;
+}> = [
+  { key: 'car_horn', label: 'Klakson Kendaraan', train: 334, val: 30, test: 65, field: 11 },
+  { key: 'siren', label: 'Sirene Darurat', train: 684, val: 80, test: 165, field: 9 },
+  { key: 'engine_idling', label: 'Mesin Kendaraan', train: 730, val: 85, test: 182, field: 10 },
+  { key: 'street_music', label: 'Musik Jalanan', train: 700, val: 100, test: 200, field: 10 },
+  { key: 'jackhammer', label: 'Alat Berat / Konstruksi', train: 744, val: 78, test: 178, field: 8 },
+  { key: 'children_playing', label: 'Keramaian / Pengunjung', train: 700, val: 100, test: 200, field: 12 },
+];
+
+const US8K_TRAINING_MODELS: Array<{
+  name: string;
+  inputFeature: string;
+  sourceFile: string;
+  details: string[];
+  badge: string;
+}> = [
+  {
+    name: 'Random Forest + MFCC',
+    inputFeature: 'Vektor MFCC 244 dimensi (40 MFCC + delta + delta-2 + 4 spektral)',
+    sourceFile: 'ml/train_classical.py (tune_random_forest)',
+    badge: '2,15 s latih · 14,63 MB · 50,18 ms/klip',
+    details: [
+      'Memakai class_weight="balanced" untuk menyeimbangkan proporsi kelas (mis. car_horn lebih sedikit).',
+      'Grid search pada Fold 8 memilih n_estimators=200, max_depth=30, min_samples_leaf=1, max_features=0.25.',
+    ],
+  },
+  {
+    name: 'SVM-RBF + MFCC',
+    inputFeature: 'Vektor MFCC 244 dimensi melalui pipeline StandardScaler + SVC',
+    sourceFile: 'ml/train_classical.py (tune_svm_rbf)',
+    badge: '2,38 s latih · 4,33 MB · 15,14 ms/klip',
+    details: [
+      'Menstandarkan fitur dengan StandardScaler sebelum melatih SVC(kernel="rbf", probability=True, class_weight="balanced").',
+      'Grid search pada Fold 8 memilih C=3.0 dan gamma=0.003 dengan akurasi uji US8K tertinggi (87,37%).',
+    ],
+  },
+  {
+    name: '2D-CNN (UrbanNoiseCNN) + Mel-Spec',
+    inputFeature: 'Tensor log-power Mel-Spectrogram berukuran (128 x 173)',
+    sourceFile: 'ml/train_cnn.py (UrbanNoiseCNN, train_cnn_model)',
+    badge: '210,12 s latih (RTX 4050) · 1,63 MB · 8,37 ms/klip',
+    details: [
+      'Arsitektur 4 blok konvolusi (32-64-128-256), BatchNorm2d, MaxPool2d, Dropout2d, serta AdaptiveAvgPool2d.',
+      'Normalisasi mel_mean/mel_std hanya dari Fold 1–7, augmentasi SpecAugment (prob=0,85, freq=16, time=24), CrossEntropyLoss berbobot + label_smoothing=0,05, AdamW (lr=0,001, weight_decay=0,0001), CosineAnnealingLR (maks 60 epoch, batch_size=64), dan early stopping patience=15 (terbaik di epoch 35).',
+    ],
+  },
+];
+
+const US8K_COMPARISON_ROWS: Array<{
+  model: string;
+  features: string;
+  valAcc: string;
+  testAcc: string;
+  fieldAcc: string;
+  latency: string;
+  size: string;
+  isActive?: boolean;
+}> = [
+  {
+    model: 'Random Forest',
+    features: 'MFCC 244 dim',
+    valAcc: '73,15% (F1 72,35%)',
+    testAcc: '85,45% (F1 85,24%)',
+    fieldAcc: '60,00% (F1 59,52%)',
+    latency: '50,18 ms',
+    size: '14,63 MB',
+  },
+  {
+    model: 'SVM-RBF',
+    features: 'MFCC 244 dim',
+    valAcc: '80,34% (F1 80,92%)',
+    testAcc: '87,37% (F1 87,61%)',
+    fieldAcc: '58,33% (F1 58,50%)',
+    latency: '15,14 ms',
+    size: '4,33 MB',
+  },
+  {
+    model: '2D-CNN (UrbanNoiseCNN)',
+    features: 'Mel-Spec 128 x 173',
+    valAcc: '79,49% (F1 79,65%)',
+    testAcc: '81,41% (F1 82,06%)',
+    fieldAcc: '70,00% (F1 63,87%)',
+    latency: '8,37 ms',
+    size: '1,63 MB',
+    isActive: true,
+  },
+];
+
 const ARCHIFY_DIAGRAMS: ArchifyDiagramSpec[] = [
   {
     id: 'arch',
@@ -284,9 +414,9 @@ const ARCHIFY_DIAGRAMS: ArchifyDiagramSpec[] = [
     summary:
       'Menunjukkan cabang pengolahan data tidak terstruktur dari korpus UrbanSound8K dan 60 klip lapangan menuju fitur MFCC 244 dimensi, Mel-Spectrogram, dan dB(A).',
     focusPoints: [
-      'Partisi UrbanSound8K mengisolasi fold 1 sampai 7 (latih), 8 (validasi), dan 9 sampai 10 (uji) dengan nol tumpang tindih fsID.',
+      'Seluruh pelatihan murni memakai UrbanSound8K (Fold 1 sampai 7 latih, 8 validasi, 9 sampai 10 uji) dengan nol tumpang tindih fsID.',
       'Klasik (RF dan SVM-RBF) membaca ringkasan MFCC 244 dimensi, sedangkan 2D-CNN membaca tensor 128 x 173.',
-      '2D-CNN dipilih sebagai model aktif karena meraih akurasi uji lapangan tertinggi (70,00%) dalam 8,37 ms.',
+      'Sebanyak 60 klip lapangan hanya dipakai sebagai uji pergeseran domain dan data awal; 2D-CNN menang dengan akurasi lapangan 70,00% dalam 8,37 ms.',
     ],
   },
   {
@@ -475,9 +605,15 @@ const NOSQL_COLLECTIONS = [
 ];
 
 export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWorksViewProps) {
+  const [activeSectionId, setActiveSectionId] = useState<string>(SUBMENU_CHAPTERS[0].id);
   const [selectedLayerId, setSelectedLayerId] = useState<string>(LAYER_BREAKDOWNS[0].id);
   const [selectedDiagramId, setSelectedDiagramId] = useState<string>(ARCHIFY_DIAGRAMS[0].id);
   const [selectedStageId, setSelectedStageId] = useState<string>(PIPELINE_STAGES[0].id);
+
+  const handleJumpSection = (sectionId: string) => {
+    setActiveSectionId(sectionId);
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const activeLayer =
     LAYER_BREAKDOWNS.find((item) => item.id === selectedLayerId) ?? LAYER_BREAKDOWNS[0];
@@ -488,8 +624,37 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
 
   return (
     <div className="space-y-6">
+      {/* Sub-Menu Navigasi Bab How It Works */}
+      <nav
+        data-testid="how-it-works-submenu"
+        aria-label="Navigasi bab How It Works"
+        className="sticky top-[57px] z-10 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface/95 p-2.5 shadow-2xs backdrop-blur"
+      >
+        <span className="inline-flex items-center gap-1.5 px-2 text-[11px] font-bold uppercase tracking-wide text-ink-muted">
+          <BookOpen className="h-3.5 w-3.5 text-accent" />
+          Menu Bab
+        </span>
+        {SUBMENU_CHAPTERS.map((chap) => {
+          const active = chap.id === activeSectionId;
+          return (
+            <button
+              key={chap.id}
+              type="button"
+              onClick={() => handleJumpSection(chap.id)}
+              className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors ${
+                active
+                  ? 'border-accent bg-accent text-white'
+                  : 'border-border bg-surface-subtle text-ink-secondary hover:border-border-strong hover:bg-surface-muted hover:text-ink'
+              }`}
+            >
+              {chap.label}
+            </button>
+          );
+        })}
+      </nav>
+
       {/* 1. Ringkasan 4 Pilar Sistem */}
-      <section className="rounded-lg border border-border bg-surface p-5 shadow-2xs">
+      <section id="sec-pilar" className="scroll-mt-20 rounded-lg border border-border bg-surface p-5 shadow-2xs">
         <div className="flex flex-col gap-2 border-b border-border pb-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-base font-bold text-ink">
@@ -512,8 +677,9 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
               Menerima format <span className="font-measure">.wav, .mp3, .ogg, .m4a, .webm</span> hingga 50 MB dan menstandardisasinya ke mono{' '}
-              <span className="font-measure">22.050 Hz</span>. Pelatihan memakai <span className="font-measure">5.355</span> klip UrbanSound8K serta{' '}
-              <span className="font-measure">60</span> klip lapangan 5 detik.
+              <span className="font-measure">22.050 Hz</span>. Seluruh pelatihan model murni memakai{' '}
+              <span className="font-measure">5.355</span> klip UrbanSound8K (Fold 1–7 latih, Fold 8 validasi, Fold 9–10 uji). Sebanyak{' '}
+              <span className="font-measure">60</span> klip lapangan 5 detik hanya dipakai untuk evaluasi uji lapangan dan data awal dasbor.
             </p>
           </div>
 
@@ -553,7 +719,7 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
       </section>
 
       {/* 1B. Pembagian Tanggung Jawab Tiap Lapisan Sistem */}
-      <section className="rounded-lg border border-border bg-surface p-5 shadow-2xs">
+      <section id="sec-lapisan" className="scroll-mt-20 rounded-lg border border-border bg-surface p-5 shadow-2xs">
         <div className="flex flex-col gap-2 border-b border-border pb-4 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex items-center gap-2">
@@ -689,8 +855,146 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
         </div>
       </section>
 
+      {/* 1C. Proses Pelatihan Model (100% UrbanSound8K) */}
+      <section
+        id="sec-learning"
+        data-testid="us8k-learning-section"
+        className="scroll-mt-20 rounded-lg border border-border bg-surface p-5 shadow-2xs"
+      >
+        <div className="flex flex-col gap-2 border-b border-border pb-4 md:flex-row md:items-center md:justify-between">
+          <div>
+            <div className="flex items-center gap-2">
+              <GraduationCap className="h-4 w-4 text-accent" />
+              <h2 className="text-base font-bold text-ink">
+                Proses Pelatihan Model (100% Dataset UrbanSound8K)
+              </h2>
+            </div>
+            <p className="mt-0.5 text-xs text-ink-muted">
+              Seluruh pelatihan bobot RF, SVM-RBF, dan 2D-CNN dilakukan murni pada UrbanSound8K tanpa memasukkan satu pun rekaman lapangan ke fase learning.
+            </p>
+          </div>
+          <span className="font-measure inline-flex w-fit items-center rounded border border-accent-border bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-accent">
+            100% UrbanSound8K · 0 Klip Lapangan di Training
+          </span>
+        </div>
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {US8K_SPLITS.map((split) => (
+            <div
+              key={split.label}
+              className={`rounded-md border p-3.5 ${
+                split.accent
+                  ? 'border-accent-border bg-accent-soft/50'
+                  : 'border-border bg-surface-subtle'
+              }`}
+            >
+              <div className="font-measure text-[11px] font-bold uppercase text-accent">
+                {split.label}
+              </div>
+              <div className="mt-0.5 text-base font-bold text-ink">{split.count}</div>
+              <p className="mt-1 text-xs leading-relaxed text-ink-secondary">{split.role}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4 rounded-md border border-border bg-surface-subtle p-3.5">
+          <div className="text-xs font-bold text-ink">
+            Distribusi 6 Kelas UrbanSound8K (Train / Val / Test vs Lapangan)
+          </div>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {US8K_CLASS_COUNTS.map((cls) => (
+              <div
+                key={cls.key}
+                className="flex items-center justify-between gap-2 rounded border border-border bg-surface px-2.5 py-2 text-xs"
+              >
+                <div className="min-w-0">
+                  <div className="truncate font-semibold text-ink">{cls.label}</div>
+                  <div className="font-measure text-[10px] text-ink-muted">{cls.key}</div>
+                </div>
+                <div className="font-measure shrink-0 text-right text-[11px] text-ink-secondary">
+                  <div>
+                    {cls.train} / {cls.val} / {cls.test}
+                  </div>
+                  <div className="text-[10px] text-ink-muted">lapangan {cls.field}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-4 grid gap-3 lg:grid-cols-3">
+          {US8K_TRAINING_MODELS.map((m) => (
+            <div
+              key={m.name}
+              className="flex flex-col justify-between rounded-md border border-border bg-surface-subtle p-4"
+            >
+              <div>
+                <div className="text-sm font-bold text-ink">{m.name}</div>
+                <div className="mt-1 text-xs font-medium text-ink-secondary">{m.inputFeature}</div>
+                <div className="font-measure mt-1 text-[10px] text-accent">{m.sourceFile}</div>
+                <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-ink-secondary">
+                  {m.details.map((line) => (
+                    <li key={line} className="rounded border border-border bg-surface p-2">
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="font-measure mt-3 rounded border border-accent-border bg-accent-soft px-2.5 py-1.5 text-[11px] font-semibold text-accent">
+                {m.badge}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4 overflow-x-auto rounded-md border border-border">
+          <table className="w-full border-collapse text-left text-xs">
+            <thead className="bg-surface-muted text-[11px] uppercase text-ink-muted">
+              <tr className="border-b border-border">
+                <th className="px-3 py-2 font-semibold">Model</th>
+                <th className="px-3 py-2 font-semibold">Fitur Masukan</th>
+                <th className="px-3 py-2 font-semibold">Val Fold 8</th>
+                <th className="px-3 py-2 font-semibold">Uji US8K Fold 9–10</th>
+                <th className="px-3 py-2 font-semibold">Uji Lapangan (60 Klip)</th>
+                <th className="px-3 py-2 font-semibold">Latensi</th>
+                <th className="px-3 py-2 font-semibold">Ukuran</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border bg-surface">
+              {US8K_COMPARISON_ROWS.map((row) => (
+                <tr
+                  key={row.model}
+                  className={row.isActive ? 'bg-accent-soft/40 font-semibold text-ink' : 'text-ink-secondary'}
+                >
+                  <td className="whitespace-nowrap px-3 py-2 text-ink">
+                    {row.model}
+                    {row.isActive && (
+                      <span className="font-measure ml-2 rounded bg-accent px-1.5 py-0.5 text-[10px] font-bold text-white">
+                        AKTIF
+                      </span>
+                    )}
+                  </td>
+                  <td className="font-measure whitespace-nowrap px-3 py-2">{row.features}</td>
+                  <td className="font-measure whitespace-nowrap px-3 py-2">{row.valAcc}</td>
+                  <td className="font-measure whitespace-nowrap px-3 py-2">{row.testAcc}</td>
+                  <td className="font-measure whitespace-nowrap px-3 py-2 text-ink">
+                    {row.fieldAcc}
+                  </td>
+                  <td className="font-measure whitespace-nowrap px-3 py-2">{row.latency}</td>
+                  <td className="font-measure whitespace-nowrap px-3 py-2">{row.size}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="mt-3 rounded-md border border-accent-border bg-accent-soft/60 p-3 text-xs leading-relaxed text-ink">
+          Kesimpulan pemilihan model produksi pada sistem ini tetap konsisten dengan benchmark nyata. Meskipun SVM-RBF mencetak akurasi tertinggi pada uji in-domain UrbanSound8K Fold 9–10 (87,37%), 2D-CNN bertahan paling tinggi saat menghadapi pergeseran domain pada 60 klip lapangan (70,00% vs 58,33%), memiliki latensi inferensi tercepat (8,37 ms), dan berukuran paling ringkas (1,63 MB).
+        </div>
+      </section>
+
       {/* 2. Eksplorator Diagram Interaktif Archify */}
-      <section className="rounded-lg border border-border bg-surface p-5 shadow-2xs">
+      <section id="sec-diagram" className="scroll-mt-20 rounded-lg border border-border bg-surface p-5 shadow-2xs">
         <div className="flex flex-col gap-3 border-b border-border pb-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="flex items-center gap-2">
@@ -764,7 +1068,7 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
       </section>
 
       {/* 3. Alur Kerja Langkah demi Langkah (6 Tahapan) */}
-      <section className="rounded-lg border border-border bg-surface p-5 shadow-2xs">
+      <section id="sec-pipeline" className="scroll-mt-20 rounded-lg border border-border bg-surface p-5 shadow-2xs">
         <div className="border-b border-border pb-4">
           <div className="flex items-center gap-2">
             <Workflow className="h-4 w-4 text-accent" />
@@ -855,7 +1159,7 @@ export function HowItWorksView({ onNavigateAnalyze, onNavigateModels }: HowItWor
       </section>
 
       {/* 4. Peta API v1 dan Desain 3 Koleksi NoSQL */}
-      <section className="grid gap-6 lg:grid-cols-12">
+      <section id="sec-api-nosql" className="scroll-mt-20 grid gap-6 lg:grid-cols-12">
         <div className="rounded-lg border border-border bg-surface p-5 shadow-2xs lg:col-span-7">
           <h2 className="text-base font-bold text-ink">Peta Endpoint REST API v1 (FastAPI)</h2>
           <p className="mt-0.5 text-xs text-ink-muted">

@@ -25,8 +25,8 @@
       "id": "us8k",
       "type": "database",
       "label": "UrbanSound8K 6 Kelas",
-      "sublabel": "5.355 klip (f1-7 / f8 / f9-10)",
-      "tag": "0 fsID leak",
+      "sublabel": "5.355 klip · 100% data latih",
+      "tag": "f1-7 / f8 / f9-10",
       "stage": 0,
       "row": 0,
       "sources": [
@@ -38,7 +38,7 @@
       "type": "external",
       "label": "Audio Lapangan / Upload",
       "sublabel": "60 klip 5s + unggahan user",
-      "tag": "pasar/terminal/wisata",
+      "tag": "evaluasi saja (non-latih)",
       "stage": 0,
       "row": 2
     },
@@ -130,8 +130,8 @@
     }
   ],
   "flows": [
-    { "id": "f-us8k", "from": "us8k", "to": "windowing", "label": "klip terpartisi", "variant": "default" },
-    { "id": "f-field", "from": "field60", "to": "windowing", "label": "audio 5s / upload", "variant": "emphasis" },
+    { "id": "f-us8k", "from": "us8k", "to": "windowing", "label": "100% latih/val/uji", "variant": "default" },
+    { "id": "f-field", "from": "field60", "to": "windowing", "label": "evaluasi & inferensi", "variant": "emphasis" },
     { "id": "f-mfcc", "from": "windowing", "to": "mfcc", "label": "sinyal 4,0s", "variant": "default" },
     { "id": "f-mel", "from": "windowing", "to": "melspec", "label": "sinyal 4,0s", "variant": "emphasis" },
     { "id": "f-aw", "from": "windowing", "to": "aweight", "label": "waveform penuh", "variant": "security" },

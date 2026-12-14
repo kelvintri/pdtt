@@ -69,6 +69,8 @@ xychart-beta
   bar "Uji Lapangan 60 Klip" [60.00, 58.33, 70.00]
 ```
 
+Seluruh pelatihan model (`RF`, `SVM-RBF`, dan `2D-CNN`) memakai *UrbanSound8K*, yaitu **3.892 klip** latih Fold 1–7 dan **473 klip** validasi Fold 8. Sebanyak **60 klip lapangan** hanya dipakai untuk evaluasi luar domain dan tidak pernah masuk proses pelatihan.
+
 Pada uji standar *UrbanSound8K* (*fold* 9 dan 10 tanpa tumpang tindih `fsID`), `SVM-RBF` berbasis 244 fitur MFCC mencapai akurasi tertinggi sebesar **87,37%**. Namun saat diuji pada **60 rekaman lapangan nyata 5,0 detik** dari sumber akustik berbeda, kedua model klasik mengalami penurunan akurasi tajam akibat pergeseran domain. Sementara itu, **2D-CNN** bertahan paling tinggi pada **70,00%** sekaligus paling ringan dan cepat dijalankan di server produksi.[](source:metrics-json)
 
 | Kriteria Evaluasi | Random Forest (MFCC 244-d) | SVM-RBF (MFCC 244-d) | 2D-CNN (Mel-Spec 128x173) |

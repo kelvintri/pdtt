@@ -56,10 +56,21 @@ const NAV_ITEMS: Array<{
   {
     id: 'how-it-works',
     label: 'Cara Kerja Sistem',
-    description: 'Arsitektur, alur AI, dan NoSQL',
+    description: 'How It Works · AI, Web & NoSQL',
     icon: BookOpen,
   },
 ];
+
+const VALID_TABS: NavTab[] = ['dashboard', 'upload', 'recordings', 'models', 'how-it-works'];
+
+function resolveInitialTab(): NavTab {
+  if (typeof window === 'undefined') return 'dashboard';
+  const hashVal = window.location.hash.replace(/^#\/?/, '').trim() as NavTab;
+  if (VALID_TABS.includes(hashVal)) return hashVal;
+  const slug = window.location.pathname.replace(/^\/+|\/+$/g, '') as NavTab;
+  if (VALID_TABS.includes(slug)) return slug;
+  return 'dashboard';
+}
 
 const VIEW_TITLES: Record<NavTab, { title: string; subtitle: string }> = {
   dashboard: {
@@ -85,7 +96,7 @@ const VIEW_TITLES: Record<NavTab, { title: string; subtitle: string }> = {
 };
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<NavTab>('dashboard');
+  const [activeTab, setActiveTab] = useState<NavTab>(resolveInitialTab);
   const [selectedLocationId, setSelectedLocationId] = useState<string | null>(null);
   const [modalRecording, setModalRecording] = useState<RecordingItem | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -108,6 +119,10 @@ export function App() {
     setActiveTab(tab);
     if (tab !== 'dashboard') {
       setSelectedLocationId(null);
+    }
+    if (typeof window !== 'undefined') {
+      const nextUrl = tab === 'dashboard' ? window.location.pathname : `#${tab}`;
+      window.history.replaceState(null, '', nextUrl);
     }
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -274,6 +289,18 @@ export function App() {
               <BarChart3 className="h-3.5 w-3.5" />
               <span className="font-measure">Baku Mutu 70.0 dB(A)</span>
             </div>
+
+            {activeTab !== 'how-it-works' && (
+              <button
+                type="button"
+                data-testid="header-how-it-works-btn"
+                onClick={() => handleSelectNav('how-it-works')}
+                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent"
+              >
+                <BookOpen className="h-3.5 w-3.5 text-accent" />
+                How It Works
+              </button>
+            )}
 
             {activeTab !== 'upload' && (
               <button

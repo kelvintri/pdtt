@@ -217,9 +217,31 @@ async function main() {
     await page.getByRole("button", { name: /Perbandingan Model/i }).click();
     await page.waitForTimeout(600);
 
-    // 6. Visit Cara Kerja Sistem tab and verify 5-layer breakdown, Archify diagrams + 6-stage walkthrough
+    const headerHowItWorksBtn = page.locator('[data-testid="header-how-it-works-btn"]');
+    await headerHowItWorksBtn.waitFor({ state: "visible", timeout: 10000 });
+    assert.ok(
+      (await headerHowItWorksBtn.innerText()).includes("How It Works"),
+      "Expected How It Works button label in top header"
+    );
+
+    // 6. Visit Cara Kerja Sistem tab and verify submenu, 5-layer breakdown, US8K learning, Archify diagrams + 6-stage walkthrough
     await page.getByRole("button", { name: /Cara Kerja Sistem/i }).click();
     await page.getByRole("heading", { name: /Cara Kerja Sistem SiBising Kota/i }).waitFor({ timeout: 10000 });
+
+    const submenu = page.locator('[data-testid="how-it-works-submenu"]');
+    await submenu.waitFor({ state: "visible", timeout: 10000 });
+    assert.ok(
+      (await submenu.innerText()).includes("Learning UrbanSound8K"),
+      "Expected Learning UrbanSound8K item in How It Works submenu"
+    );
+
+    const us8kSection = page.locator('[data-testid="us8k-learning-section"]');
+    await us8kSection.waitFor({ state: "visible", timeout: 10000 });
+    const us8kText = await us8kSection.innerText();
+    assert.ok(us8kText.includes("3.892"), "Expected 3.892 train clips in US8K learning section");
+    assert.ok(us8kText.includes("UrbanSound8K"), "Expected UrbanSound8K in US8K learning section");
+    assert.ok(us8kText.includes("SpecAugment"), "Expected SpecAugment in US8K learning section");
+    assert.ok(us8kText.includes("70,00%"), "Expected 70,00% field accuracy in US8K learning section");
 
     const layerPanel = page.locator('[data-testid="layer-breakdown-panel"]');
     await layerPanel.waitFor({ timeout: 10000 });

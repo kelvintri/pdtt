@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "5430e693-4f67-4d67-9b97-a0f75ef33416",
+  "deliveryReceiptId": "aa71cda9-0159-4bf3-94cb-e2d59eb60625",
   "artifact": {
     "path": "D:\\Project\\pdtt\\frontend\\public\\archify\\03-pipeline-ml-dataflow.html",
-    "sha256": "0a1952adea724808b23c65b6af00835af200fa6bb2a0f1692f895916ca9e6e61",
-    "bytes": 941780
+    "sha256": "95b1bf11143fd8ebb695bb897167710828d0266bf0172bc896e3a109cba4999b",
+    "bytes": 941843
   },
   "state": {
     "detail": "read",
@@ -59,7 +59,7 @@
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "5.355 klip (f1-7 / f8 / f9-10)",
+        "minimumProjectedNodeText": "5.355 klip · 100% data latih",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -113,7 +113,7 @@
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "5.355 klip (f1-7 / f8 / f9-10)",
+        "minimumProjectedNodeText": "5.355 klip · 100% data latih",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -167,7 +167,7 @@
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "5.355 klip (f1-7 / f8 / f9-10)",
+        "minimumProjectedNodeText": "5.355 klip · 100% data latih",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -221,7 +221,7 @@
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "5.355 klip (f1-7 / f8 / f9-10)",
+        "minimumProjectedNodeText": "5.355 klip · 100% data latih",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -328,7 +328,7 @@
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "5.355 klip (f1-7 / f8 / f9-10)",
+        "minimumProjectedNodeText": "5.355 klip · 100% data latih",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -382,7 +382,7 @@
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "5.355 klip (f1-7 / f8 / f9-10)",
+        "minimumProjectedNodeText": "5.355 klip · 100% data latih",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -436,7 +436,7 @@
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "5.355 klip (f1-7 / f8 / f9-10)",
+        "minimumProjectedNodeText": "5.355 klip · 100% data latih",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -490,7 +490,7 @@
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "5.355 klip (f1-7 / f8 / f9-10)",
+        "minimumProjectedNodeText": "5.355 klip · 100% data latih",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -549,7 +549,7 @@
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "5.355 klip (f1-7 / f8 / f9-10)",
+        "minimumProjectedNodeText": "5.355 klip · 100% data latih",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -603,7 +603,7 @@
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "5.355 klip (f1-7 / f8 / f9-10)",
+        "minimumProjectedNodeText": "5.355 klip · 100% data latih",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -657,7 +657,7 @@
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "5.355 klip (f1-7 / f8 / f9-10)",
+        "minimumProjectedNodeText": "5.355 klip · 100% data latih",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -711,7 +711,7 @@
         "minimumProjectedNodeTextPx": 7,
         "minimumProjectedNonEdgeTextPx": 7,
         "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "5.355 klip (f1-7 / f8 / f9-10)",
+        "minimumProjectedNodeText": "5.355 klip · 100% data latih",
         "minimumProjectedNodeTextDetail": "context",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
@@ -739,6 +739,7 @@
     "contactSheet": null
   },
   "sidecars": {
+    "directory": "D:\\Project\\pdtt\\docs\\archify\\receipts",
     "receipt": "03-pipeline-ml-dataflow.browser-check.json",
     "files": []
   }
